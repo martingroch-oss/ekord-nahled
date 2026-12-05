@@ -67,10 +67,30 @@ section{padding-block:clamp(88px,11vw,180px)}
 .menu[aria-expanded=true] i:first-child{top:21px;transform:rotate(45deg)}.menu[aria-expanded=true] i:last-child{top:21px;transform:rotate(-45deg)}
 
 /* úvod */
-.hero{position:relative;height:100svh;min-height:600px;color:#fff;overflow:hidden;background:var(--night);padding:0}
+.hero{position:relative;height:70svh;min-height:460px;color:#fff;overflow:hidden;background:var(--night);padding:0}
 .hero .media{position:absolute;inset:0;z-index:0}
 .hero .media img,.hero .media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
-.hero .media img{animation:kb 22s ease-out both}
+.hero .media figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.4s ease}
+.hero .media figure.on{opacity:1}
+.hero .ctl{display:flex;align-items:center;gap:6px}
+.hero .ctl button{width:36px;height:36px;border:1px solid rgba(255,255,255,.45);background:rgba(0,0,0,.18);color:#fff;font:inherit;font-size:15px;cursor:pointer}
+.hero .ctl button:hover{background:rgba(255,255,255,.16)}
+.hero .note a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)}
+.hero .note a:hover{border-color:#fff}
+.hero .meta{display:flex;align-items:center;gap:18px}
+/* všechny domy pod úvodem: malé obrázky podle plochy */
+.houses{padding-block:clamp(28px,4vw,56px)}
+.houses .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-bottom:18px}
+.houses .head a{font-size:15px;color:var(--ink-2)}
+.houses ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px 10px}
+.houses li a{display:block;text-decoration:none}
+.houses .im{aspect-ratio:4/3;background:var(--bg-2);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.houses .im img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.houses .im img.plan{object-fit:contain;padding:6px;mix-blend-mode:multiply}
+.houses li a:hover .im img{transform:scale(1.04)}
+.houses b{display:block;font-size:14px;font-weight:500;margin-top:6px;line-height:1.25}
+.houses span{display:block;font-size:12px;color:var(--mute)}
+@media (max-width:760px){.houses ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}.houses b{font-size:12px}}
 @keyframes kb{from{transform:scale(1.12)}to{transform:scale(1.02)}}
 .hero .media video{opacity:0;transition:opacity 1.6s}.hero .media video.ready{opacity:1}
 .hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.34) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 40%,rgba(0,0,0,.66) 100%)}
@@ -84,10 +104,10 @@ section{padding-block:clamp(88px,11vw,180px)}
 .cue{position:absolute;left:50%;bottom:18px;z-index:2;width:1px;height:44px;background:rgba(255,255,255,.3);overflow:hidden}
 .cue::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:#fff;animation:cue 2.2s var(--ease) infinite}
 @keyframes cue{to{top:110%}}
-.lines>span{display:block;overflow:hidden;padding-bottom:.06em}.lines>span>span{display:inline-block;transform:translateY(108%);animation:up 1.25s var(--ease) forwards}
+.lines>span{display:block;overflow:hidden;padding-bottom:.06em}.lines>span>span{display:inline-block}
 .lines>span:nth-child(2)>span{animation-delay:.12s}.lines>span:nth-child(3)>span{animation-delay:.24s}
 @keyframes up{to{transform:none}}
-.fadein{opacity:0;animation:fi 1.2s .6s var(--ease) forwards}@keyframes fi{to{opacity:1}}
+.fadein{opacity:1}@keyframes fi{to{opacity:1}}
 
 /* úvodní věta */
 .intro{padding-block:clamp(110px,14vw,220px) clamp(70px,9vw,130px)}
@@ -294,7 +314,6 @@ section{padding-block:clamp(88px,11vw,180px)}
       <a href="#den">Dům</a>
       <a href="#vyhledy">Výhledy</a>
       <a href="#slunce">Slunce</a>
-      <a href="#prohlidka">Prohlídka</a>
       <a href="#postaveno">Realizace</a>
       <a href="domy.html">Všechny domy</a>
       <a class="btn" href="#kontakt">Napsat</a>
@@ -304,19 +323,119 @@ section{padding-block:clamp(88px,11vw,180px)}
 
 <main>
 <section class="hero" aria-label="Úvod">
-  <div class="media">
-    <img src="img/terasa_zlata.jpg" alt="Bungalov 182j47 ze zahrady, terasa ve večerním světle">
-    <video muted loop playsinline autoplay preload="auto" poster="img/terasa_zlata.jpg" src="3d/hero.mp4" aria-hidden="true"></video>
+  <div class="media" id="slides">
+    <figure data-href="dum/s75gzy.html" data-cap="Dům S 75gZY · 75 m²" class="on"><img src="img/domy/render/s75gzy_terasa_zlata.jpg" alt="Dům S 75gZY od zahrady, vizualizace" fetchpriority="high"></figure>
+    <figure data-href="dum/s78gzy.html" data-cap="Dům S 78gZY · 78 m²"><img data-src="img/domy/render/s78gzy_terasa_zlata.jpg" alt="Dům S 78gZY od zahrady, vizualizace"></figure>
+    <figure data-href="dum/b93g8y.html" data-cap="Dům B 93g8Y · 93 m²"><img data-src="img/domy/render/b93g8y_terasa_zlata.jpg" alt="Dům B 93g8Y od zahrady, vizualizace"></figure>
+    <figure data-href="dum/104g29-flexi.html" data-cap="Dům 104g29-flexi · 104 m²"><img data-src="img/domy/render/104g29-flexi_terasa_zlata.jpg" alt="Dům 104g29-flexi od zahrady, vizualizace"></figure>
+    <figure data-href="dum/s104gzy.html" data-cap="Dům S 104gZY · 104 m²"><img data-src="img/domy/render/s104gzy_terasa_zlata.jpg" alt="Dům S 104gZY od zahrady, vizualizace"></figure>
+    <figure data-href="dum/110g78-flexi.html" data-cap="Dům 110g78-flexi · 110 m²"><img data-src="img/domy/render/110g78-flexi_terasa_zlata.jpg" alt="Dům 110g78-flexi od zahrady, vizualizace"></figure>
+    <figure data-href="dum/120a51.html" data-cap="Dům 120a51 · 120 m²"><img data-src="img/domy/render/120a51_terasa_zlata.jpg" alt="Dům 120a51 od zahrady, vizualizace"></figure>
+    <figure data-href="dum/s120gzy.html" data-cap="Dům S 120gZY · 120 m²"><img data-src="img/domy/render/s120gzy_terasa_zlata.jpg" alt="Dům S 120gZY od zahrady, vizualizace"></figure>
+    <figure data-href="dum/126g3y.html" data-cap="Dům 126g3Y · 126 m²"><img data-src="img/domy/render/126g3y_terasa_zlata.jpg" alt="Dům 126g3Y od zahrady, vizualizace"></figure>
+    <figure data-href="dum/133h6z.html" data-cap="Dům 133h6Z · 133 m²"><img data-src="img/domy/render/133h6z_terasa_zlata.jpg" alt="Dům 133h6Z od zahrady, vizualizace"></figure>
+    <figure data-href="dum/135h9y.html" data-cap="Dům 135h9Y · 135 m²"><img data-src="img/domy/render/135h9y_terasa_zlata.jpg" alt="Dům 135h9Y od zahrady, vizualizace"></figure>
+    <figure data-href="dum/137g79z.html" data-cap="Dům 137g79z · 137 m²"><img data-src="img/domy/render/137g79z_terasa_zlata.jpg" alt="Dům 137g79z od zahrady, vizualizace"></figure>
+    <figure data-href="dum/s139gzy.html" data-cap="Dům S 139gZY · 139 m²"><img data-src="img/domy/render/s139gzy_terasa_zlata.jpg" alt="Dům S 139gZY od zahrady, vizualizace"></figure>
+    <figure data-href="dum/141gyx-flexi.html" data-cap="Dům 141gYX-flexi · 141 m²"><img data-src="img/domy/render/141gyx-flexi_terasa_zlata.jpg" alt="Dům 141gYX-flexi od zahrady, vizualizace"></figure>
+    <figure data-href="dum/150g9z.html" data-cap="Dům 150g9Z · 150 m²"><img data-src="img/domy/render/150g9z_terasa_zlata.jpg" alt="Dům 150g9Z od zahrady, vizualizace"></figure>
+    <figure data-href="dum/s153gzy.html" data-cap="Dům S 153gZY · 153 m²"><img data-src="img/domy/render/s153gzy_terasa_zlata.jpg" alt="Dům S 153gZY od zahrady, vizualizace"></figure>
+    <figure data-href="dum/156a40.html" data-cap="Dům 156a40 · 156 m²"><img data-src="img/domy/render/156a40_terasa_zlata.jpg" alt="Dům 156a40 od zahrady, vizualizace"></figure>
+    <figure data-href="dum/168j45.html" data-cap="Dům 168j45 · 168 m²"><img data-src="img/domy/render/168j45_terasa_zlata.jpg" alt="Dům 168j45 od zahrady, vizualizace"></figure>
+    <figure data-href="dum/170g78-flexi.html" data-cap="Dům 170g78-flexi · 170 m²"><img data-src="img/domy/render/170g78-flexi_terasa_zlata.jpg" alt="Dům 170g78-flexi od zahrady, vizualizace"></figure>
+    <figure data-href="dum/174g54.html" data-cap="Dům 174g54 · 174 m²"><img data-src="img/domy/render/174g54_terasa_zlata.jpg" alt="Dům 174g54 od zahrady, vizualizace"></figure>
+    <figure data-href="dum/180ax1.html" data-cap="Dům 180aX1 · 180 m²"><img data-src="img/domy/render/180ax1_terasa_zlata.jpg" alt="Dům 180aX1 od zahrady, vizualizace"></figure>
+    <figure data-href="dum/182j47.html" data-cap="Dům 182j47 · 182 m²"><img data-src="img/terasa_zlata.jpg" alt="Dům 182j47 od zahrady, vizualizace"></figure>
+    <figure data-href="dum/184jz3.html" data-cap="Dům 184jZ3 · 184 m²"><img data-src="img/domy/render/184jz3_terasa_zlata.jpg" alt="Dům 184jZ3 od zahrady, vizualizace"></figure>
+    <figure data-href="dum/s186gzy.html" data-cap="Dům S 186gZY · 186 m²"><img data-src="img/domy/render/s186gzy_terasa_zlata.jpg" alt="Dům S 186gZY od zahrady, vizualizace"></figure>
+    <figure data-href="dum/bl187gxy.html" data-cap="Dům B L187gXY · 187 m²"><img data-src="img/domy/render/bl187gxy_terasa_zlata.jpg" alt="Dům B L187gXY od zahrady, vizualizace"></figure>
+    <figure data-href="dum/190h314.html" data-cap="Dům 190h314 · 190 m²"><img data-src="img/domy/render/190h314_terasa_zlata.jpg" alt="Dům 190h314 od zahrady, vizualizace"></figure>
+    <figure data-href="dum/195a29.html" data-cap="Dům 195a29 · 195 m²"><img data-src="img/domy/render/195a29_terasa_zlata.jpg" alt="Dům 195a29 od zahrady, vizualizace"></figure>
+    <figure data-href="dum/200g78-flexi.html" data-cap="Dům 200g78-flexi · 200 m²"><img data-src="img/domy/render/200g78-flexi_terasa_zlata.jpg" alt="Dům 200g78-flexi od zahrady, vizualizace"></figure>
+    <figure data-href="dum/232j67.html" data-cap="Dům 232j67 · 232 m²"><img data-src="img/domy/render/232j67_terasa_zlata.jpg" alt="Dům 232j67 od zahrady, vizualizace"></figure>
+    <figure data-href="dum/235ax0.html" data-cap="Dům 235aX0 · 235 m²"><img data-src="img/domy/render/235ax0_terasa_zlata.jpg" alt="Dům 235aX0 od zahrady, vizualizace"></figure>
+    <figure data-href="dum/277hxz.html" data-cap="Dům 277hXZ · 277 m²"><img data-src="img/domy/render/277hxz_terasa_zlata.jpg" alt="Dům 277hXZ od zahrady, vizualizace"></figure>
+    <figure data-href="dum/286j46-187.html" data-cap="Dům 286j46-187 · 286 m²"><img data-src="img/domy/render/286j46-187_terasa_zlata.jpg" alt="Dům 286j46-187 od zahrady, vizualizace"></figure>
+    <figure data-href="dum/296j56-185.html" data-cap="Dům 296j56-185 · 296 m²"><img data-src="img/domy/render/296j56-185_terasa_zlata.jpg" alt="Dům 296j56-185 od zahrady, vizualizace"></figure>
+    <figure data-href="dum/319j46-200.html" data-cap="Dům 319j46-200 · 319 m²"><img data-src="img/domy/render/319j46-200_terasa_zlata.jpg" alt="Dům 319j46-200 od zahrady, vizualizace"></figure>
   </div>
   <div class="cap wrap">
     <p class="eyebrow fadein">EKORD · Ing. Marian Groch</p>
     <h1 class="lines"><span><span>Přízemní domy</span></span><span><span><em>pro konkrétní</em></span></span><span><span>pozemek</span></span></h1>
     <div class="row fadein">
-      <div class="acts"><a class="btn light" href="#prohlidka">Projít dům <span class="ar">→</span></a><a class="btn ghost" href="#kontakt">Napsat o&nbsp;pozemku</a></div>
-      <p class="note">Bungalov 182j47 ze zahrady. Vizualizace z&nbsp;projektové dokumentace.</p>
+      <div class="acts"><a class="btn light" href="#domy">Všechny domy <span class="ar">→</span></a><a class="btn ghost" href="#kontakt">Napsat o&nbsp;pozemku</a></div>
+      <div class="meta"><p class="note" id="slcap"><a href="dum/s75gzy.html">Dům S 75gZY · 75 m²</a></p><div class="ctl"><button type="button" data-s="-1" aria-label="Předchozí dům">←</button><button type="button" id="slp" aria-label="Zastavit střídání" aria-pressed="false">Ⅱ</button><button type="button" data-s="1" aria-label="Další dům">→</button></div></div>
     </div>
   </div>
-  <span class="cue" aria-hidden="true"></span>
+</section>
+
+<section class="wrap houses" id="domy" aria-label="Všechny domy">
+  <div class="head"><h2>Všechny domy EKORD</h2><a href="domy.html">Katalog podle řad →</a></div>
+  <ul>
+    <li><a href="dum/b58g1z.html"><div class="im"><img src="img/domy/male/b58g1z.jpg" alt="" loading="lazy"></div><b>B 58g1Z</b><span>58 m²</span></a></li>
+    <li><a href="dum/72a96.html"><div class="im"><img src="img/domy/male/72a96.jpg" alt="" loading="lazy"></div><b>72a96</b><span>72 m²</span></a></li>
+    <li><a href="dum/s75gzy.html"><div class="im"><img src="img/domy/male/s75gzy.jpg" alt="" loading="lazy"></div><b>S 75gZY</b><span>75 m²</span></a></li>
+    <li><a href="dum/s78gzy.html"><div class="im"><img src="img/domy/male/s78gzy.jpg" alt="" loading="lazy"></div><b>S 78gZY</b><span>78 m²</span></a></li>
+    <li><a href="dum/86a63.html"><div class="im"><img src="img/domy/male/86a63.jpg" alt="" loading="lazy"></div><b>86a63</b><span>86 m²</span></a></li>
+    <li><a href="dum/90a63.html"><div class="im"><img src="img/domy/male/90a63.jpg" alt="" loading="lazy"></div><b>90a63</b><span>90 m²</span></a></li>
+    <li><a href="dum/b93g8y.html"><div class="im"><img src="img/domy/male/b93g8y.jpg" alt="" loading="lazy"></div><b>B 93g8Y</b><span>93 m²</span></a></li>
+    <li><a href="dum/b99a53.html"><div class="im"><img src="img/domy/male/b99a53.jpg" alt="" loading="lazy"></div><b>B 99a53</b><span>99 m²</span></a></li>
+    <li><a href="dum/101a21.html"><div class="im"><img src="img/domy/male/101a21.jpg" alt="" loading="lazy"></div><b>101a21</b><span>101 m²</span></a></li>
+    <li><a href="dum/104g29-flexi.html"><div class="im"><img src="img/domy/male/104g29-flexi.jpg" alt="" loading="lazy"></div><b>104g29-flexi</b><span>104 m²</span></a></li>
+    <li><a href="dum/s104gzy.html"><div class="im"><img src="img/domy/male/s104gzy.jpg" alt="" loading="lazy"></div><b>S 104gZY</b><span>104 m²</span></a></li>
+    <li><a href="dum/108ay1.html"><div class="im"><img src="img/domy/male/108ay1.jpg" alt="" loading="lazy"></div><b>108aY1</b><span>108 m²</span></a></li>
+    <li><a href="dum/110g78-flexi.html"><div class="im"><img src="img/domy/male/110g78-flexi.jpg" alt="" loading="lazy"></div><b>110g78-flexi</b><span>110 m²</span></a></li>
+    <li><a href="dum/111g23.html"><div class="im"><img src="img/domy/male/111g23.jpg" alt="" loading="lazy"></div><b>111g23</b><span>111 m²</span></a></li>
+    <li><a href="dum/b113g17.html"><div class="im"><img src="img/domy/male/b113g17.jpg" alt="" loading="lazy"></div><b>B113g17</b><span>113 m²</span></a></li>
+    <li><a href="dum/120a51.html"><div class="im"><img src="img/domy/male/120a51.jpg" alt="" loading="lazy"></div><b>120a51</b><span>120 m²</span></a></li>
+    <li><a href="dum/s120gzy.html"><div class="im"><img src="img/domy/male/s120gzy.jpg" alt="" loading="lazy"></div><b>S 120gZY</b><span>120 m²</span></a></li>
+    <li><a href="dum/122b12.html"><div class="im"><img src="img/domy/male/122b12.jpg" alt="" loading="lazy"></div><b>122b12</b><span>122 m²</span></a></li>
+    <li><a href="dum/e123.html"><div class="im"><img src="img/domy/e123_vykres.jpg" alt="" class="plan" loading="lazy"></div><b>E 123</b><span>123 m²</span></a></li>
+    <li><a href="dum/126g3y.html"><div class="im"><img src="img/domy/male/126g3y.jpg" alt="" loading="lazy"></div><b>126g3Y</b><span>126 m²</span></a></li>
+    <li><a href="dum/133h6z.html"><div class="im"><img src="img/domy/male/133h6z.jpg" alt="" loading="lazy"></div><b>133h6Z</b><span>133 m²</span></a></li>
+    <li><a href="dum/133j94.html"><div class="im"><img src="img/domy/male/133j94.jpg" alt="" loading="lazy"></div><b>133j94</b><span>133 m²</span></a></li>
+    <li><a href="dum/135b35.html"><div class="im"><img src="img/domy/male/135b35.jpg" alt="" loading="lazy"></div><b>135b35</b><span>135 m²</span></a></li>
+    <li><a href="dum/135h9y.html"><div class="im"><img src="img/domy/male/135h9y.jpg" alt="" loading="lazy"></div><b>135h9Y</b><span>135 m²</span></a></li>
+    <li><a href="dum/137g79z.html"><div class="im"><img src="img/domy/male/137g79z.jpg" alt="" loading="lazy"></div><b>137g79z</b><span>137 m²</span></a></li>
+    <li><a href="dum/s139gzy.html"><div class="im"><img src="img/domy/male/s139gzy.jpg" alt="" loading="lazy"></div><b>S 139gZY</b><span>139 m²</span></a></li>
+    <li><a href="dum/141gyx-flexi.html"><div class="im"><img src="img/domy/male/141gyx-flexi.jpg" alt="" loading="lazy"></div><b>141gYX-flexi</b><span>141 m²</span></a></li>
+    <li><a href="dum/146g69z.html"><div class="im"><img src="img/domy/male/146g69z.jpg" alt="" loading="lazy"></div><b>146g69z</b><span>146 m²</span></a></li>
+    <li><a href="dum/150g9z.html"><div class="im"><img src="img/domy/male/150g9z.jpg" alt="" loading="lazy"></div><b>150g9Z</b><span>150 m²</span></a></li>
+    <li><a href="dum/s153gzy.html"><div class="im"><img src="img/domy/male/s153gzy.jpg" alt="" loading="lazy"></div><b>S 153gZY</b><span>153 m²</span></a></li>
+    <li><a href="dum/156a40.html"><div class="im"><img src="img/domy/male/156a40.jpg" alt="" loading="lazy"></div><b>156a40</b><span>156 m²</span></a></li>
+    <li><a href="dum/156i83.html"><div class="im"><img src="img/domy/male/156i83.jpg" alt="" loading="lazy"></div><b>156i83</b><span>156 m²</span></a></li>
+    <li><a href="dum/160jy7.html"><div class="im"><img src="img/domy/male/160jy7.jpg" alt="" loading="lazy"></div><b>160jY7</b><span>160 m²</span></a></li>
+    <li><a href="dum/168j45.html"><div class="im"><img src="img/domy/male/168j45.jpg" alt="" loading="lazy"></div><b>168j45</b><span>168 m²</span></a></li>
+    <li><a href="dum/170g78-flexi.html"><div class="im"><img src="img/domy/male/170g78-flexi.jpg" alt="" loading="lazy"></div><b>170g78-flexi</b><span>170 m²</span></a></li>
+    <li><a href="dum/174c92a.html"><div class="im"><img src="img/domy/male/174c92a.jpg" alt="" loading="lazy"></div><b>174c92a</b><span>174 m²</span></a></li>
+    <li><a href="dum/174g54.html"><div class="im"><img src="img/domy/male/174g54.jpg" alt="" loading="lazy"></div><b>174g54</b><span>174 m²</span></a></li>
+    <li><a href="dum/177g45.html"><div class="im"><img src="img/domy/male/177g45.jpg" alt="" loading="lazy"></div><b>177g45</b><span>177 m²</span></a></li>
+    <li><a href="dum/180ax1.html"><div class="im"><img src="img/domy/male/180ax1.jpg" alt="" loading="lazy"></div><b>180aX1</b><span>180 m²</span></a></li>
+    <li><a href="dum/182j47.html"><div class="im"><img src="img/domy/male/182j47.jpg" alt="" loading="lazy"></div><b>182j47</b><span>182 m²</span></a></li>
+    <li><a href="dum/184jz3.html"><div class="im"><img src="img/domy/male/184jz3.jpg" alt="" loading="lazy"></div><b>184jZ3</b><span>184 m²</span></a></li>
+    <li><a href="dum/s186gzy.html"><div class="im"><img src="img/domy/male/s186gzy.jpg" alt="" loading="lazy"></div><b>S 186gZY</b><span>186 m²</span></a></li>
+    <li><a href="dum/bl187gxy.html"><div class="im"><img src="img/domy/male/bl187gxy.jpg" alt="" loading="lazy"></div><b>B L187gXY</b><span>187 m²</span></a></li>
+    <li><a href="dum/190gx4.html"><div class="im"><img src="img/domy/male/190gx4.jpg" alt="" loading="lazy"></div><b>190gX4</b><span>190 m²</span></a></li>
+    <li><a href="dum/190h314.html"><div class="im"><img src="img/domy/male/190h314.jpg" alt="" loading="lazy"></div><b>190h314</b><span>190 m²</span></a></li>
+    <li><a href="dum/195a29.html"><div class="im"><img src="img/domy/male/195a29.jpg" alt="" loading="lazy"></div><b>195a29</b><span>195 m²</span></a></li>
+    <li><a href="dum/195a60.html"><div class="im"><img src="img/domy/male/195a60.jpg" alt="" loading="lazy"></div><b>195a60</b><span>195 m²</span></a></li>
+    <li><a href="dum/200g78-flexi.html"><div class="im"><img src="img/domy/male/200g78-flexi.jpg" alt="" loading="lazy"></div><b>200g78-flexi</b><span>200 m²</span></a></li>
+    <li><a href="dum/200t55.html"><div class="im"><img src="img/domy/male/200t55.jpg" alt="" loading="lazy"></div><b>200t55</b><span>200 m²</span></a></li>
+    <li><a href="dum/201a72.html"><div class="im"><img src="img/domy/male/201a72.jpg" alt="" loading="lazy"></div><b>201a72</b><span>201 m²</span></a></li>
+    <li><a href="dum/211a14.html"><div class="im"><img src="img/domy/male/211a14.jpg" alt="" loading="lazy"></div><b>211a14</b><span>211 m²</span></a></li>
+    <li><a href="dum/s211gzy.html"><div class="im"><img src="img/domy/male/s211gzy.jpg" alt="" loading="lazy"></div><b>S 211gZY</b><span>211 m²</span></a></li>
+    <li><a href="dum/215a51.html"><div class="im"><img src="img/domy/male/215a51.jpg" alt="" loading="lazy"></div><b>215a51</b><span>215 m²</span></a></li>
+    <li><a href="dum/232j67.html"><div class="im"><img src="img/domy/male/232j67.jpg" alt="" loading="lazy"></div><b>232j67</b><span>232 m²</span></a></li>
+    <li><a href="dum/235ax0.html"><div class="im"><img src="img/domy/male/235ax0.jpg" alt="" loading="lazy"></div><b>235aX0</b><span>235 m²</span></a></li>
+    <li><a href="dum/243j85.html"><div class="im"><img src="img/domy/male/243j85.jpg" alt="" loading="lazy"></div><b>243j85</b><span>243 m²</span></a></li>
+    <li><a href="dum/267a50.html"><div class="im"><img src="img/domy/male/267a50.jpg" alt="" loading="lazy"></div><b>267a50</b><span>267 m²</span></a></li>
+    <li><a href="dum/277hxz.html"><div class="im"><img src="img/domy/male/277hxz.jpg" alt="" loading="lazy"></div><b>277hXZ</b><span>277 m²</span></a></li>
+    <li><a href="dum/286j46-187.html"><div class="im"><img src="img/domy/male/286j46-187.jpg" alt="" loading="lazy"></div><b>286j46-187</b><span>286 m²</span></a></li>
+    <li><a href="dum/296j56-185.html"><div class="im"><img src="img/domy/male/296j56-185.jpg" alt="" loading="lazy"></div><b>296j56-185</b><span>296 m²</span></a></li>
+    <li><a href="dum/319j46-200.html"><div class="im"><img src="img/domy/male/319j46-200.jpg" alt="" loading="lazy"></div><b>319j46-200</b><span>319 m²</span></a></li>
+    <li><a href="dum/330a62.html"><div class="im"><img src="img/domy/male/330a62.jpg" alt="" loading="lazy"></div><b>330a62</b><span>330 m²</span></a></li>
+    <li><a href="dum/331az6.html"><div class="im"><img src="img/domy/male/331az6.jpg" alt="" loading="lazy"></div><b>331aZ6</b><span>331 m²</span></a></li>
+  </ul>
 </section>
 
 <section class="wrap intro" aria-label="Jak navrhujeme">
@@ -426,26 +545,6 @@ section{padding-block:clamp(88px,11vw,180px)}
   </div>
 </section>
 
-<section class="tour" id="prohlidka" aria-label="Prohlídka domu">
-  <div class="wrap">
-    <div class="head">
-      <div><p class="eyebrow rv">Prohlídka</p><h2 class="rv d1" style="margin-top:16px">Projděte si dům</h2></div>
-      <div class="seg" role="tablist" aria-label="Způsob prohlídky">
-        <button role="tab" aria-selected="true" data-t="walk">Procházka</button>
-        <button role="tab" aria-selected="false" data-t="model">3D model</button>
-        <button role="tab" aria-selected="false" data-t="pano">360°</button>
-        <button role="tab" aria-selected="false" data-t="fly">Průlet</button>
-      </div>
-    </div>
-    <div class="screen">
-      <div class="pane on" id="t-walk"><div class="cover"><img src="img/interier_obyvak.jpg" alt=""><h3>Vejděte dovnitř</h3><p>Choďte domem jako na prohlídce. Na počítači klávesy W&nbsp;A&nbsp;S&nbsp;D a myš, na telefonu prst.</p><button class="btn light" type="button" data-open="walk">Vstoupit <span class="ar">→</span></button></div></div>
-      <div class="pane" id="t-model"><div class="cover"><img src="img/model_poster.jpg" alt=""><h3>Dům jako model</h3><p>Otáčejte, přibližujte, sundejte střechu.</p><button class="btn light" type="button" data-open="model">Otevřít model <span class="ar">→</span></button></div></div>
-      <div class="pane" id="t-pano"><div class="cover"><img src="img/interier_knihovna.jpg" alt=""><h3>Rozhlédněte se</h3><p>Snímky 360° z&nbsp;obývacího pokoje, ložnice a terasy.</p><button class="btn light" type="button" data-open="pano">Otevřít <span class="ar">→</span></button></div></div>
-      <div class="pane" id="t-fly"><video controls preload="none" playsinline poster="img/okruh_poster.jpg" src="3d/182j47_okruh.mp4"></video></div>
-    </div>
-    <p class="help" id="help">Procházka běží přímo v&nbsp;prohlížeči. <a href="walk.html" target="_blank" rel="noopener">Otevřít na celou obrazovku</a></p>
-  </div>
-</section>
 
 <section class="wrap built" id="postaveno" aria-label="Postavené domy">
   <div class="head">
@@ -457,18 +556,6 @@ section{padding-block:clamp(88px,11vw,180px)}
     <figure><img src="img/realizace_vyhled.jpg" alt="Obývací pokoj s panoramatickým oknem do krajiny" loading="lazy"><figcaption>Výhled z&nbsp;obývacího pokoje. Foto Robert Virt</figcaption></figure>
     <figure><img src="img/realizace_terasa.jpg" alt="Terasa bungalovu EKORD do zahrady" loading="lazy"><figcaption>Terasa do zahrady. Foto Robert Virt</figcaption></figure>
     <figure><img src="img/realizace_cihla.jpg" alt="Bungalov EKORD s cihlovou fasádou" loading="lazy"><figcaption>Cihlová fasáda</figcaption></figure>
-  </div>
-  <div class="index">
-    <h3 class="rv">Další domy EKORD</h3>
-    <ul>
-<li><a href="dum/168j45.html"><div class="pl"><img src="img/domy/168j45_nahled.svg" alt="Půdorys domu 168j45" loading="lazy"></div><b>168j45</b><span>168 m² · až pro 6 osob</span></a></li>
-<li><a href="dum/174g54.html"><div class="pl"><img src="img/domy/174g54_nahled.svg" alt="Půdorys domu 174g54" loading="lazy"></div><b>174g54</b><span>174 m² · až pro 6 osob</span></a></li>
-<li><a href="dum/184jz3.html"><div class="pl"><img src="img/domy/184jz3_nahled.svg" alt="Půdorys domu 184jZ3" loading="lazy"></div><b>184jZ3</b><span>184 m² · až pro 6 osob</span></a></li>
-<li><a href="dum/190h314.html"><div class="pl"><img src="img/domy/190h314_nahled.svg" alt="Půdorys domu 190h314" loading="lazy"></div><b>190h314</b><span>190 m² · až pro 6 osob</span></a></li>
-<li><a href="dum/286j46-187.html"><div class="pl"><img src="img/domy/286j46-187_nahled.svg" alt="Půdorys domu 286j46-187" loading="lazy"></div><b>286j46-187</b><span>286 m² · až pro 6 osob</span></a></li>
-<li><a href="dum/319j46-200.html"><div class="pl"><img src="img/domy/319j46-200_nahled.svg" alt="Půdorys domu 319j46-200" loading="lazy"></div><b>319j46-200</b><span>319 m²</span></a></li>
-    </ul>
-    <div class="all"><nav class="ser" aria-label="Řady domů"><a href="domy.html#3-1">3+1</a><a href="domy.html#4-1">4+1</a><a href="domy.html#5-1">5+1</a><a href="domy.html#6-1">6+1 a více</a><a href="domy.html#mini">EKORD mini</a><a href="domy.html#z">EKORD Z (zelené domy)</a><a href="domy.html#s">EKORD S (sedlová střecha)</a><a href="domy.html#b">EKORD B (z buněk)</a><a href="domy.html#e">EKORD E (easy)</a><a href="domy.html#jine">Jiné přízemní domy</a></nav><a class="btn" href="domy.html">Všech 63 domů <span class="ar">→</span></a></div>
   </div>
 </section>
 
@@ -540,7 +627,17 @@ mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttr
 nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');mb.setAttribute('aria-expanded',false)}});
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 // video v úvodu se ukáže, až je připravené
-const hv=$('.hero video');if(hv){if(RM){hv.remove()}else{hv.addEventListener('playing',()=>hv.classList.add('ready'),{once:true});hv.play&&hv.play().catch(()=>{})}}
+// úvod: pohledy na jednotlivé domy se střídají (šipky, zastavit); obrázek se načte až před zobrazením
+const sl=$$('#slides figure'),cap=$('#slcap'),slp=$('#slp');let si=0,st=null;
+const pre=k=>{const im=sl[k]&&sl[k].querySelector('img');if(im&&im.dataset.src){im.src=im.dataset.src;delete im.dataset.src}};
+const showS=k=>{si=(k+sl.length)%sl.length;pre(si);pre((si+1)%sl.length);sl.forEach((f,i)=>{f.classList.toggle('on',i===si);f.setAttribute('aria-hidden',String(i!==si))});
+  const f=sl[si];cap.innerHTML='<a href="'+f.dataset.href+'">'+f.dataset.cap+'</a>'};
+const runS=()=>{clearInterval(st);st=null;if(sl.length>1&&slp.getAttribute('aria-pressed')!=='true')st=setInterval(()=>showS(si+1),6000)};
+$$('.hero .ctl [data-s]').forEach(b=>b.addEventListener('click',()=>{showS(si+ +b.dataset.s);runS()}));
+slp.addEventListener('click',()=>{const p=slp.getAttribute('aria-pressed')!=='true';slp.setAttribute('aria-pressed',String(p));slp.textContent=p?'▶':'Ⅱ';slp.setAttribute('aria-label',p?'Spustit střídání':'Zastavit střídání');runS()});
+if(RM){slp.setAttribute('aria-pressed','true');slp.textContent='▶'}
+document.addEventListener('visibilitychange',()=>document.hidden?(clearInterval(st),st=null):runS());
+if(sl.length){showS(0);runS()}
 // odhalování
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
 $$('.rv,.process').forEach(el=>RM?el.classList.add('in'):io.observe(el));

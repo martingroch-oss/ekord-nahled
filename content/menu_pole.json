@@ -13,10 +13,6 @@
    "href": "#slunce"
   },
   {
-   "text": "Prohlídka",
-   "href": "#prohlidka"
-  },
-  {
    "text": "Realizace",
    "href": "#postaveno"
   },
@@ -48,6 +44,10 @@
  ],
  "odkazy": [
   {
+   "href": "#domy",
+   "label": "Všechny domy"
+  },
+  {
    "href": "#den",
    "label": "Den v domě"
   },
@@ -58,10 +58,6 @@
   {
    "href": "#slunce",
    "label": "Slunce a přesah střechy"
-  },
-  {
-   "href": "#prohlidka",
-   "label": "Prohlídka domu"
   },
   {
    "href": "#postaveno",

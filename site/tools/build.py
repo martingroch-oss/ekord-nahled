@@ -62,14 +62,17 @@ import json as _j
 _load = lambda f: _j.load(open(os.path.join(H, f))) if os.path.exists(os.path.join(H, f)) else None
 TEXTS = _load("content/uvod.json") or {}
 MENU = _load("content/menu.json") or {}
+sys.path.insert(0, T)
+import catalog as _cat
+if not _cat.SHOW_3D:   # 3D prohlídka vypnutá: sekce i položka lišty se na web nedostanou (v src.html zůstávají)
+    s = re.sub(r'\n<section class="tour" id="prohlidka".*?</section>\n', "\n", s, flags=re.S)
+    s = re.sub(r'\s*<a href="#prohlidka">[^<]*</a>', "", s)
 s, _fields = cms_texts(s, TEXTS)
 
 # horní lišta úvodní stránky: výchozí položky ze src.html, z redakce content/menu.json {"uvod": [...], "podstranky": [...]}
 _nav = re.search(r'(<nav class="nav" id="nav">)(.*?)(</nav>)', s, re.S)
 MENU_HOME = [dict(text=_html.unescape(re.sub(r"<[^>]+>", "", t)).strip(), href=h, **({"button": True} if 'class="btn"' in a else {}))
              for a, h, t in re.findall(r'<a([^>]*?)href="([^"]+)"[^>]*>(.*?)</a>', _nav.group(2), re.S)]
-sys.path.insert(0, T)
-import catalog as _cat
 _cat.TXT, _cat.MENU = TEXTS, MENU
 if MENU.get("uvod"):
     s = s[:_nav.start(2)] + "\n      " + _cat.menu_html(MENU["uvod"], None, "index") + "\n    " + s[_nav.end(2):]
@@ -86,12 +89,27 @@ if os.path.isdir(os.path.join(H, "content")) and SRC.endswith("src.html"):   # c
     _j.dump(dict(uvod=MENU_HOME, podstranky=_cat.MENU_SUB, odkazy=ANCHORS + [dict(href="domy.html", label="Všechny domy"),
                  dict(href="index.html", label="Úvodní stránka")]),
             open(os.path.join(H, "content/menu_pole.json"), "w"), ensure_ascii=False, indent=1)
-CAT = [h for h in CAT if not h.get("hidden")]
-PICK = ["168j45", "174g54", "184jz3", "190h314", "286j46-187", "319j46-200"]
-li = [_cat.tile(h) for k in PICK for h in CAT if h["slug"] == k]
-s = s.replace("{{INDEX}}", "\n".join(li))
-s = s.replace("{{INDEX_N}}", str(len(CAT))).replace("{{INDEX_SERIES}}", "".join(
-    '<a href="domy.html#%s">%s</a>' % (x[0], x[2]) for x in _cat.SERIES))
+CAT = sorted([h for h in CAT if not h.get("hidden")], key=lambda h: (h["m2"], h["slug"]))
+# úvod: střídají se pohledy na domy od zahrady (render, 182j47 vizualizace), od nejmenšího po největší
+slides = []
+for h in CAT:
+    img = "img/terasa_zlata.jpg" if h["slug"] == "182j47" else "img/domy/render/%s_terasa_zlata.jpg" % h["slug"]
+    if os.path.exists(os.path.join(H, img)):
+        slides.append((h, img))
+esc = _cat.esc
+cap_of = lambda h: "Dům %s · %d m²" % (esc(h["title"]), h["m2"])
+s = s.replace("{{HERO_SLIDES}}", "\n".join(
+    '    <figure data-href="dum/%s.html" data-cap="%s"%s><img %s="%s" alt="Dům %s od zahrady, vizualizace"%s></figure>'
+    % (h["slug"], cap_of(h), ' class="on"' if k == 0 else "", "src" if k == 0 else "data-src", img, esc(h["title"]),
+       ' fetchpriority="high"' if k == 0 else "") for k, (h, img) in enumerate(slides)))
+s = s.replace("{{HERO_CAP}}", '<a href="dum/%s.html">%s</a>' % (slides[0][0]["slug"], cap_of(slides[0][0])) if slides else "")
+# pod úvodem: všechny domy jako malé obrázky, podle plochy; každý vede na stránku domu
+def _house(h):
+    f, kind = _cat.thumb_of(h)
+    im = '<img src="%s" alt=""%s loading="lazy">' % (f, ' class="plan"' if kind == "plan" else "") if f else ""
+    return ('    <li><a href="dum/%s.html"><div class="im">%s</div><b>%s</b><span>%d m²</span></a></li>'
+            % (h["slug"], im, esc(h["title"]), h["m2"]))
+s = s.replace("{{HOUSES}}", "\n".join(_house(h) for h in CAT))
 # F120: video v úvodu a průlet, jakmile jsou vyrenderované; jinak obrázek a krátký průlet
 ex = lambda f: os.path.exists(os.path.join(H, f))
 s = s.replace("{{HERO_VIDEO}}", '<video muted loop playsinline autoplay preload="auto" poster="img/terasa_zlata.jpg" src="3d/hero.mp4" aria-hidden="true"></video>' if ex("3d/hero.mp4") else "")

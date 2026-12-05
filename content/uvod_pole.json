@@ -13,10 +13,10 @@
   "lines": true
  },
  {
-  "key": "Úvod.p2",
-  "section": "Úvod",
-  "tag": "p",
-  "default": "Bungalov 182j47 ze zahrady. Vizualizace z projektové dokumentace."
+  "key": "domy.h21",
+  "section": "Všechny domy",
+  "tag": "h2",
+  "default": "Všechny domy EKORD"
  },
  {
   "key": "Jak navrhujeme.p1",
@@ -169,54 +169,6 @@
   "default": "Konstrukční systém EKORD a patentovaná valbová střecha. Podle nich stojí stovky domů na klíč i svépomocí."
  },
  {
-  "key": "prohlidka.p1",
-  "section": "Prohlídka domu",
-  "tag": "p",
-  "default": "Prohlídka"
- },
- {
-  "key": "prohlidka.h21",
-  "section": "Prohlídka domu",
-  "tag": "h2",
-  "default": "Projděte si dům"
- },
- {
-  "key": "prohlidka.h31",
-  "section": "Prohlídka domu",
-  "tag": "h3",
-  "default": "Vejděte dovnitř"
- },
- {
-  "key": "prohlidka.p2",
-  "section": "Prohlídka domu",
-  "tag": "p",
-  "default": "Choďte domem jako na prohlídce. Na počítači klávesy W A S D a myš, na telefonu prst."
- },
- {
-  "key": "prohlidka.h32",
-  "section": "Prohlídka domu",
-  "tag": "h3",
-  "default": "Dům jako model"
- },
- {
-  "key": "prohlidka.p3",
-  "section": "Prohlídka domu",
-  "tag": "p",
-  "default": "Otáčejte, přibližujte, sundejte střechu."
- },
- {
-  "key": "prohlidka.h33",
-  "section": "Prohlídka domu",
-  "tag": "h3",
-  "default": "Rozhlédněte se"
- },
- {
-  "key": "prohlidka.p4",
-  "section": "Prohlídka domu",
-  "tag": "p",
-  "default": "Snímky 360° z obývacího pokoje, ložnice a terasy."
- },
- {
   "key": "postaveno.p1",
   "section": "Postavené domy",
   "tag": "p",
@@ -227,12 +179,6 @@
   "section": "Postavené domy",
   "tag": "h2",
   "default": "Tak to vypadá postavené"
- },
- {
-  "key": "postaveno.h31",
-  "section": "Postavené domy",
-  "tag": "h3",
-  "default": "Další domy EKORD"
  },
  {
   "key": "postup.p1",

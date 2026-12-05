@@ -67,10 +67,30 @@ section{padding-block:clamp(88px,11vw,180px)}
 .menu[aria-expanded=true] i:first-child{top:21px;transform:rotate(45deg)}.menu[aria-expanded=true] i:last-child{top:21px;transform:rotate(-45deg)}
 
 /* úvod */
-.hero{position:relative;height:100svh;min-height:600px;color:#fff;overflow:hidden;background:var(--night);padding:0}
+.hero{position:relative;height:70svh;min-height:460px;color:#fff;overflow:hidden;background:var(--night);padding:0}
 .hero .media{position:absolute;inset:0;z-index:0}
 .hero .media img,.hero .media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
-.hero .media img{animation:kb 22s ease-out both}
+.hero .media figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.4s ease}
+.hero .media figure.on{opacity:1}
+.hero .ctl{display:flex;align-items:center;gap:6px}
+.hero .ctl button{width:36px;height:36px;border:1px solid rgba(255,255,255,.45);background:rgba(0,0,0,.18);color:#fff;font:inherit;font-size:15px;cursor:pointer}
+.hero .ctl button:hover{background:rgba(255,255,255,.16)}
+.hero .note a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)}
+.hero .note a:hover{border-color:#fff}
+.hero .meta{display:flex;align-items:center;gap:18px}
+/* všechny domy pod úvodem: malé obrázky podle plochy */
+.houses{padding-block:clamp(28px,4vw,56px)}
+.houses .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-bottom:18px}
+.houses .head a{font-size:15px;color:var(--ink-2)}
+.houses ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px 10px}
+.houses li a{display:block;text-decoration:none}
+.houses .im{aspect-ratio:4/3;background:var(--bg-2);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.houses .im img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.houses .im img.plan{object-fit:contain;padding:6px;mix-blend-mode:multiply}
+.houses li a:hover .im img{transform:scale(1.04)}
+.houses b{display:block;font-size:14px;font-weight:500;margin-top:6px;line-height:1.25}
+.houses span{display:block;font-size:12px;color:var(--mute)}
+@media (max-width:760px){.houses ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}.houses b{font-size:12px}}
 @keyframes kb{from{transform:scale(1.12)}to{transform:scale(1.02)}}
 .hero .media video{opacity:0;transition:opacity 1.6s}.hero .media video.ready{opacity:1}
 .hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.34) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 40%,rgba(0,0,0,.66) 100%)}
@@ -84,10 +104,10 @@ section{padding-block:clamp(88px,11vw,180px)}
 .cue{position:absolute;left:50%;bottom:18px;z-index:2;width:1px;height:44px;background:rgba(255,255,255,.3);overflow:hidden}
 .cue::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:#fff;animation:cue 2.2s var(--ease) infinite}
 @keyframes cue{to{top:110%}}
-.lines>span{display:block;overflow:hidden;padding-bottom:.06em}.lines>span>span{display:inline-block;transform:translateY(108%);animation:up 1.25s var(--ease) forwards}
+.lines>span{display:block;overflow:hidden;padding-bottom:.06em}.lines>span>span{display:inline-block}
 .lines>span:nth-child(2)>span{animation-delay:.12s}.lines>span:nth-child(3)>span{animation-delay:.24s}
 @keyframes up{to{transform:none}}
-.fadein{opacity:0;animation:fi 1.2s .6s var(--ease) forwards}@keyframes fi{to{opacity:1}}
+.fadein{opacity:1}@keyframes fi{to{opacity:1}}
 
 /* úvodní věta */
 .intro{padding-block:clamp(110px,14vw,220px) clamp(70px,9vw,130px)}
@@ -304,19 +324,24 @@ section{padding-block:clamp(88px,11vw,180px)}
 
 <main>
 <section class="hero" aria-label="Úvod">
-  <div class="media">
-    <img src="img/terasa_zlata.jpg" alt="Bungalov 182j47 ze zahrady, terasa ve večerním světle">
-    {{HERO_VIDEO}}
+  <div class="media" id="slides">
+{{HERO_SLIDES}}
   </div>
   <div class="cap wrap">
     <p class="eyebrow fadein">EKORD · Ing. Marian Groch</p>
     <h1 class="lines"><span><span>Přízemní domy</span></span><span><span><em>pro konkrétní</em></span></span><span><span>pozemek</span></span></h1>
     <div class="row fadein">
-      <div class="acts"><a class="btn light" href="#prohlidka">Projít dům <span class="ar">→</span></a><a class="btn ghost" href="#kontakt">Napsat o&nbsp;pozemku</a></div>
-      <p class="note">Bungalov 182j47 ze zahrady. Vizualizace z&nbsp;projektové dokumentace.</p>
+      <div class="acts"><a class="btn light" href="#domy">Všechny domy <span class="ar">→</span></a><a class="btn ghost" href="#kontakt">Napsat o&nbsp;pozemku</a></div>
+      <div class="meta"><p class="note" id="slcap">{{HERO_CAP}}</p><div class="ctl"><button type="button" data-s="-1" aria-label="Předchozí dům">←</button><button type="button" id="slp" aria-label="Zastavit střídání" aria-pressed="false">Ⅱ</button><button type="button" data-s="1" aria-label="Další dům">→</button></div></div>
     </div>
   </div>
-  <span class="cue" aria-hidden="true"></span>
+</section>
+
+<section class="wrap houses" id="domy" aria-label="Všechny domy">
+  <div class="head"><h2>Všechny domy EKORD</h2><a href="domy.html">Katalog podle řad →</a></div>
+  <ul>
+{{HOUSES}}
+  </ul>
 </section>
 
 <section class="wrap intro" aria-label="Jak navrhujeme">
@@ -438,13 +463,6 @@ section{padding-block:clamp(88px,11vw,180px)}
     <figure><img src="img/realizace_terasa.jpg" alt="Terasa bungalovu EKORD do zahrady" loading="lazy"><figcaption>Terasa do zahrady. Foto Robert Virt</figcaption></figure>
     <figure><img src="img/realizace_cihla.jpg" alt="Bungalov EKORD s cihlovou fasádou" loading="lazy"><figcaption>Cihlová fasáda</figcaption></figure>
   </div>
-  <div class="index">
-    <h3 class="rv">Další domy EKORD</h3>
-    <ul>
-{{INDEX}}
-    </ul>
-    <div class="all"><nav class="ser" aria-label="Řady domů">{{INDEX_SERIES}}</nav><a class="btn" href="domy.html">Všech {{INDEX_N}} domů <span class="ar">→</span></a></div>
-  </div>
 </section>
 
 <section class="wrap process" id="postup" aria-label="Jak pracujeme">
@@ -515,7 +533,17 @@ mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttr
 nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');mb.setAttribute('aria-expanded',false)}});
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 // video v úvodu se ukáže, až je připravené
-const hv=$('.hero video');if(hv){if(RM){hv.remove()}else{hv.addEventListener('playing',()=>hv.classList.add('ready'),{once:true});hv.play&&hv.play().catch(()=>{})}}
+// úvod: pohledy na jednotlivé domy se střídají (šipky, zastavit); obrázek se načte až před zobrazením
+const sl=$$('#slides figure'),cap=$('#slcap'),slp=$('#slp');let si=0,st=null;
+const pre=k=>{const im=sl[k]&&sl[k].querySelector('img');if(im&&im.dataset.src){im.src=im.dataset.src;delete im.dataset.src}};
+const showS=k=>{si=(k+sl.length)%sl.length;pre(si);pre((si+1)%sl.length);sl.forEach((f,i)=>{f.classList.toggle('on',i===si);f.setAttribute('aria-hidden',String(i!==si))});
+  const f=sl[si];cap.innerHTML='<a href="'+f.dataset.href+'">'+f.dataset.cap+'</a>'};
+const runS=()=>{clearInterval(st);st=null;if(sl.length>1&&slp.getAttribute('aria-pressed')!=='true')st=setInterval(()=>showS(si+1),6000)};
+$$('.hero .ctl [data-s]').forEach(b=>b.addEventListener('click',()=>{showS(si+ +b.dataset.s);runS()}));
+slp.addEventListener('click',()=>{const p=slp.getAttribute('aria-pressed')!=='true';slp.setAttribute('aria-pressed',String(p));slp.textContent=p?'▶':'Ⅱ';slp.setAttribute('aria-label',p?'Spustit střídání':'Zastavit střídání');runS()});
+if(RM){slp.setAttribute('aria-pressed','true');slp.textContent='▶'}
+document.addEventListener('visibilitychange',()=>document.hidden?(clearInterval(st),st=null):runS());
+if(sl.length){showS(0);runS()}
 // odhalování
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
 $$('.rv,.process').forEach(el=>RM?el.classList.add('in'):io.observe(el));

@@ -229,6 +229,43 @@ def renders():
     print("rendery:", n)
 
 
+def thumb_of(h):
+    """malý obrázek domu pro přehled na úvodní stránce: (cesta, druh) – render, fotka, nebo půdorys"""
+    for f, kind in (("img/domy/male/%s.jpg" % h["slug"], "foto"),):
+        if os.path.exists(os.path.join(H, f)):
+            return f, kind
+    if h.get("photo_files"):
+        return h["photo_files"][0], "foto"
+    p = h.get("plan") or {}
+    if p.get("thumb"):
+        return p["thumb"], "plan"
+    return None, None
+
+
+def thumbs():
+    """malé obrázky 480×360 do img/domy/male: render od zahrady, jinak první fotka (doma, potřebuje PIL)"""
+    from PIL import Image, ImageOps
+    out = os.path.join(H, "img/domy/male"); os.makedirs(out, exist_ok=True)
+    n = 0
+    for h in json.load(open(CAT)):
+        src = None
+        r = os.path.join(H, "img/domy/render/%s_terasa_zlata.jpg" % h["slug"])
+        if h["slug"] == "182j47":
+            src = os.path.join(H, "img/terasa_zlata.jpg")
+        elif os.path.exists(r):
+            src = r
+        elif h.get("photo_files") and os.path.exists(os.path.join(H, h["photo_files"][0])):
+            src = os.path.join(H, h["photo_files"][0])
+        dst = os.path.join(out, h["slug"] + ".jpg")
+        if not src:
+            if os.path.exists(dst):
+                os.remove(dst)
+            continue
+        im = ImageOps.fit(Image.open(src).convert("RGB"), (480, 360), method=Image.LANCZOS, centering=(0.5, 0.55))
+        im.save(dst, quality=80, optimize=True, progressive=True); n += 1
+    print("malé obrázky:", n)
+
+
 def render_of(h):
     """rendery domu na disku (krok renders): (seznam cest, popis materiálu) nebo None"""
     j = os.path.join(H, "img/domy/render", h["slug"] + ".json")
@@ -354,6 +391,8 @@ FOOT = """</main>
 """
 
 
+SHOW_3D = False   # 3D prohlídka (procházka, model, 360°, průlet) je vypnutá; kód a soubory zůstávají, True ji vrátí
+
 TXT = {}          # texty z redakce (content/uvod.json), nastaví build.py
 MENU = None       # horní lišta z redakce (content/menu.json), nastaví build.py
 TX_FIELDS = []    # pole pro redakci: klíč, část webu, značka, výchozí text
@@ -472,7 +511,7 @@ def pages(cat=None):
                 meta.append(("Místnosti", str(len(p["rooms"]))))
         o.append('<div class="meta">%s</div>' % "".join('<div><small>%s</small><b>%s</b></div>' % (a, esc(b)) for a, b in meta))
         links = []
-        if h["slug"] == "182j47":
+        if h["slug"] == "182j47" and SHOW_3D:
             links.append('<a class="btn" href="../index.html#prohlidka">Projít dům ve 3D <span class="ar">→</span></a>')
             links.append('<a class="btn ghost" href="../index.html#den">Celý příběh domu</a>')
         if h.get("pdf"):
@@ -522,5 +561,7 @@ if __name__ == "__main__":
         assets()
     if "renders" in sys.argv:
         renders()
+    if "thumbs" in sys.argv:
+        thumbs()
     if "pages" in sys.argv:
         pages()
