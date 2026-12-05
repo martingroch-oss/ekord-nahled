@@ -270,7 +270,7 @@ p{max-width:62ch;text-wrap:pretty}
 .brand b{font:500 17px/1 var(--sans);letter-spacing:.12em}
 .nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,34px)}
 .nav a{white-space:nowrap}.nav a:not(.btn){text-decoration:none;font-size:15px}
-.nav a:not(.btn):hover,.nav a.on{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.nav a:not(.btn):hover,.nav a.on,.nav a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 .nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 .intro{padding-block:clamp(56px,8vw,120px) clamp(32px,4vw,56px)}
 .intro .lead{margin-top:22px}
@@ -343,7 +343,7 @@ HEAD = """<!doctype html>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="%sindex.html" aria-label="EKORD, úvod"><img src="%simg/znak.svg" alt=""><b>EKORD</b></a>
-  <nav class="nav"><a href="%sindex.html" class="hide-m">Dům 182j47</a><a href="%sdomy.html"%s>Všechny domy</a><a class="btn" href="%sindex.html#kontakt">Napsat</a></nav>
+  <nav class="nav">%s</nav>
 </div></header>
 <main>
 """
@@ -352,6 +352,47 @@ FOOT = """</main>
 </body>
 </html>
 """
+
+
+TXT = {}          # texty z redakce (content/uvod.json), nastaví build.py
+MENU = None       # horní lišta z redakce (content/menu.json), nastaví build.py
+TX_FIELDS = []    # pole pro redakci: klíč, část webu, značka, výchozí text
+MENU_SUB = [dict(text="Dům 182j47", href="index.html", desktop=True), dict(text="Všechny domy", href="domy.html"),
+            dict(text="Napsat", href="index.html#kontakt", button=True)]
+
+
+def tx(key, default, section, tag="p"):
+    """text stránky katalogu: z redakce, jinak výchozí (výchozí je HTML, text z redakce se escapuje)"""
+    if not any(f["key"] == key for f in TX_FIELDS):
+        TX_FIELDS.append(dict(key=key, section=section, tag=tag,
+                              default=re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", default)).replace("\xa0", " ")).strip()))
+    v = TXT.get(key)
+    return nbsp(esc(str(v).strip())) if v is not None and str(v).strip() else default
+
+
+SAFE_HREF = re.compile(r"^(#[\w-]+|[\w./-]+\.(html|pdf)(#[\w-]+)?|https?://[^\s\"'<>]+|mailto:[^\s\"'<>]+)$")
+
+
+def menu_html(items, pre="", here=None):
+    """položky horní lišty -> odkazy; '#kotva' vede na podstránkách na úvodní stránku; nebezpečný odkaz se vynechá"""
+    out = []
+    for it in items[:12]:
+        t, h = str(it.get("text") or "").strip(), str(it.get("href") or "").strip()
+        if not t or not SAFE_HREF.match(h):
+            continue
+        if pre is not None and h.startswith("#") and here != "index":
+            h = "index.html" + h
+        if not re.match(r"^(#|https?:|mailto:)", h):
+            h = (pre or "") + h
+        cls = (["btn"] if it.get("button") else []) + (["hide-m"] if it.get("desktop") else [])
+        on = ' aria-current="page"' if here and h.endswith(here) else ""
+        out.append('<a href="%s"%s%s>%s</a>' % (esc(h), ' class="%s"' % " ".join(cls) if cls else "", on, esc(t)))
+    return "".join(out)
+
+
+def nav_sub(pre, here=None):
+    items = (MENU or {}).get("podstranky") or MENU_SUB
+    return menu_html(items, pre, here)
 
 
 def nbsp(t):
@@ -387,20 +428,24 @@ def pages(cat=None):
     by = {h["slug"]: h for h in cat}
     sname = {s[0]: s[2] for s in SERIES}
     # katalog
+    K = "Katalog domů"
     o = [HEAD % ("Všechny domy EKORD", "Katalog přízemních domů EKORD: %d domů v %d řadách." % (len(cat), len(SERIES)),
-                 "", CSS, "", "", "", "", ' class="on"', "")]
-    o.append('<section class="wrap intro"><p class="eyebrow">Katalog</p><h1 style="margin-top:16px">Všechny domy EKORD</h1>'
-             '<p class="lead">%d přízemních domů v&nbsp;%d řadách. Každý je výchozí bod: architekt ho upraví pro konkrétní pozemek, '
-             'světové strany a&nbsp;rodinu.</p><nav class="chips" aria-label="Řady">%s</nav></section>'
-             % (len(cat), len(SERIES), "".join('<a href="#%s">%s</a>' % (s[0], esc(s[2])) for s in SERIES)))
+                 "", CSS, "", "", nav_sub("", "domy.html"))]
+    o.append('<section class="wrap intro"><p class="eyebrow">%s</p><h1 style="margin-top:16px">%s</h1>'
+             '<p class="lead">%s</p><nav class="chips" aria-label="Řady">%s</nav></section>'
+             % (tx("katalog.eyebrow", "Katalog", K), tx("katalog.h1", "Všechny domy EKORD", K, "h1"),
+                tx("katalog.lead", "%d přízemních domů v&nbsp;%d řadách. Každý je výchozí bod" % (len(cat), len(SERIES)) + ": architekt ho upraví pro konkrétní pozemek, "
+                   "světové strany a&nbsp;rodinu.", K),
+                "".join('<a href="#%s">%s</a>' % (s_[0], tx("rada.%s.name" % s_[0], esc(s_[2]), "Řady domů", "h3")) for s_ in SERIES)))
     for gk, gname, gdesc in GROUPS:
-        o.append('<section class="wrap group"><div class="ghead"><h2>%s</h2><p class="lead">%s</p></div>' % (gname, gdesc))
+        o.append('<section class="wrap group"><div class="ghead"><h2>%s</h2><p class="lead">%s</p></div>'
+                 % (tx("skupina.%s.name" % gk, gname, "Řady domů", "h2"), tx("skupina.%s.desc" % gk, gdesc, "Řady domů")))
         for sl, _, name, grp, desc in SERIES:
             if grp != gk:
                 continue
             hs = sorted([h for h in cat if sl in h["series"]], key=lambda h: (h["m2"], h["slug"]))
             o.append('<div class="series" id="%s"><div class="shead"><h3>%s</h3><p>%s %s</p></div><ul class="grid">%s</ul></div>'
-                     % (sl, esc(name), esc(desc), "%d %s." % (len(hs), "dům" if len(hs) == 1 else "domy" if len(hs) < 5 else "domů"),
+                     % (sl, tx("rada.%s.name" % sl, esc(name), "Řady domů", "h3"), tx("rada.%s.desc" % sl, esc(desc), "Řady domů"), "%d %s." % (len(hs), "dům" if len(hs) == 1 else "domy" if len(hs) < 5 else "domů"),
                         "".join(tile(h) for h in hs)))
         o.append('</section>')
     o.append(FOOT % "")
@@ -412,7 +457,7 @@ def pages(cat=None):
         sib = sorted([x for x in cat if s0 in x["series"]], key=lambda x: (x["m2"], x["slug"]))
         i = [x["slug"] for x in sib].index(h["slug"])
         prev_, next_ = sib[i - 1] if i > 0 else None, sib[i + 1] if i + 1 < len(sib) else None
-        o = [HEAD % ("Dům EKORD %s" % h["title"], esc(h["desc"]), "../", CSS, "../", "../", "../", "../", "", "../")]
+        o = [HEAD % ("Dům EKORD %s" % h["title"], esc(h["desc"]), "../", CSS, "../", "../", nav_sub("../"))]
         series_links = " · ".join('<a href="../domy.html#%s">%s</a>' % (s, esc(sname[s])) for s in h["series"])
         o.append('<section class="wrap intro house"><p class="eyebrow"><a href="../domy.html">Všechny domy</a> / %s</p>'
                  '<h1 style="margin-top:16px">Dům %s</h1><p class="lead">%s</p>' % (series_links, esc(h["title"]), esc(h["desc"])))
@@ -454,14 +499,16 @@ def pages(cat=None):
                             for r in sorted(p.get("rooms") or [], key=lambda r: -r["area"]))
             roof = re.sub(r"<\?xml[^>]*>", "", open(os.path.join(H, p["roof"])).read()) if os.path.exists(os.path.join(H, p["roof"])) else ""
             roof = re.sub(r'<g class="rays".*?</g>', "", roof, flags=re.S)
-            o.append('<div class="two"><div><h3 style="margin-bottom:18px">Místnosti</h3><ul class="rooms">%s</ul></div>'
-                     '<div class="roof"><h3 style="margin-bottom:18px">Střecha</h3>%s</div></div>' % (rooms, roof))
+            o.append('<div class="two"><div><h3 style="margin-bottom:18px">%s</h3><ul class="rooms">%s</ul></div>'
+                     '<div class="roof"><h3 style="margin-bottom:18px">%s</h3>%s</div></div>' % (
+                         tx("dum.mistnosti", "Místnosti", "Stránka domu", "h3"), rooms, tx("dum.strecha", "Střecha", "Stránka domu", "h3"), roof))
         extra = [(f, "Vizualizace domu %s ve dne" % h["title"]) for f in (rr[0][1:] if rr else [])]
         pics = extra + [(f, "Dům %s, foto nebo vizualizace %d" % (h["title"], k + 1)) for k, f in enumerate(h.get("photo_files") or [])]
         if pics:
             o.append('<div class="photos">%s</div>' % "".join(
                 '<figure><img src="../%s" alt="%s" loading="lazy"></figure>' % (f, esc(a)) for f, a in pics))
-        o.append('<div class="cta"><h2>Tento dům upravíme pro váš pozemek</h2><a class="btn" href="../index.html#kontakt">Napsat architektovi <span class="ar">→</span></a></div>')
+        o.append('<div class="cta"><h2>%s</h2><a class="btn" href="../index.html#kontakt">%s <span class="ar">→</span></a></div>'
+                 % (tx("dum.cta", "Tento dům upravíme pro váš pozemek", "Stránka domu", "h2"), tx("dum.cta_tlacitko", "Napsat architektovi", "Stránka domu")))
         o.append('<nav class="pager" aria-label="Další domy řady">%s%s</nav></section>' % (
             '<a href="%s.html">← %s</a>' % (prev_["slug"], esc(prev_["title"])) if prev_ else "<span></span>",
             '<a href="%s.html">%s →</a>' % (next_["slug"], esc(next_["title"])) if next_ else "<span></span>"))

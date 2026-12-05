@@ -56,7 +56,8 @@ textarea{min-height:90px;resize:vertical}
 <body>
 <header><div class="wrap"><b>EKORD · redakce</b><nav id="nav" class="hidden">
   <button class="btn ghost small" data-tab="domy">Domy</button>
-  <button class="btn ghost small" data-tab="uvod">Úvodní stránka</button>
+  <button class="btn ghost small" data-tab="uvod">Texty a nadpisy</button>
+  <button class="btn ghost small" data-tab="menu">Horní lišta</button>
   <a class="btn ghost small" href="../index.html" target="_blank" rel="noopener">Web</a>
   <button class="btn ghost small" id="logout">Odhlásit</button></nav></div></header>
 
@@ -100,9 +101,16 @@ textarea{min-height:90px;resize:vertical}
   <div class="row"><label class="btn ghost" style="margin:0;color:var(--ink)">Nahrát PDF<input type="file" id="d-pdf" accept="application/pdf" class="hidden"></label><span class="mute" id="d-pdfnew"></span></div>
 </section>
 
+<section id="v-menu" class="hidden">
+  <h1>Horní lišta</h1>
+  <p class="mute">Odkazy v horní liště webu. Pořadí měňte šipkami. Odkaz vyberte ze seznamu (části úvodní stránky), nebo napište adresu webu začínající https://.
+  „Tlačítko“ zvýrazní položku černě (např. Napsat).</p>
+  <div id="m-lists"></div>
+</section>
+
 <section id="v-uvod" class="hidden">
-  <h1>Úvodní stránka</h1>
-  <p class="mute">Texty nadpisů a odstavců. Prázdné pole nebo „Vrátit původní“ ponechá původní text.</p>
+  <h1>Texty a nadpisy</h1>
+  <p class="mute">Nadpisy a odstavce úvodní stránky, katalogu a stránek domů. Prázdné pole nebo „Vrátit původní“ ponechá původní text.</p>
   <div id="u-fields"></div>
 </section>
 </main>
@@ -115,8 +123,8 @@ textarea{min-height:90px;resize:vertical}
 const qs = new URLSearchParams(location.search);
 let API = qs.get("api") || "";
 const $ = (id) => document.getElementById(id);
-const show = (id) => ["v-login", "v-domy", "v-dum", "v-uvod"].forEach((v) => $(v).classList.toggle("hidden", v !== id));
-const st = { token: null, domy: null, domySha: null, rady: [], pole: [], uvod: {}, uvodSha: null, cur: null, view: null, dirty: false };
+const show = (id) => ["v-login", "v-domy", "v-dum", "v-uvod", "v-menu"].forEach((v) => $(v).classList.toggle("hidden", v !== id));
+const st = { token: null, domy: null, domySha: null, rady: [], pole: [], uvod: {}, uvodSha: null, menuPole: null, menu: {}, menuSha: null, menuEdit: null, cur: null, view: null, dirty: false };
 const ses = { get: (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
               set: (k, v) => { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (e) {} } };
 
@@ -147,8 +155,10 @@ function logout() { st.token = null; ses.set("t", null); $("nav").classList.add(
 $("logout").onclick = () => { if (!st.dirty || confirm("Máte neuložené změny. Opravdu odhlásit?")) logout(); };
 
 async function load() {
-  const [d, r, p, u] = await Promise.all(["content/domy.json", "content/rady.json", "content/uvod_pole.json", "content/uvod.json"]
-    .map((f) => api("/file?path=" + f).catch(() => null)));
+  const [d, r, p, u, mp, m] = await Promise.all(["content/domy.json", "content/rady.json", "content/uvod_pole.json", "content/uvod.json",
+    "content/menu_pole.json", "content/menu.json"].map((f) => api("/file?path=" + f).catch(() => null)));
+  st.menuPole = mp ? JSON.parse(mp.text) : null;
+  st.menu = m ? JSON.parse(m.text) : {}; st.menuSha = m ? m.sha : null;
   if (!d) throw new Error("Nepodařilo se načíst seznam domů.");
   st.domy = JSON.parse(d.text); st.domySha = d.sha;
   st.rady = r ? JSON.parse(r.text) : []; st.pole = p ? JSON.parse(p.text) : [];
@@ -166,10 +176,11 @@ document.querySelectorAll("[data-tab]").forEach((b) => b.onclick = () => {
   openTab(b.dataset.tab);
 });
 function openTab(t) {
-  st.dirty = false; msg("");
+  st.dirty = false; msg(""); st.menuEdit = null;
   document.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("on", b.dataset.tab === t));
   if (t === "domy") { st.view = "domy"; renderList(); show("v-domy"); $("bar").classList.add("hidden"); }
   if (t === "uvod") { st.view = "uvod"; renderUvod(); show("v-uvod"); $("bar").classList.remove("hidden"); }
+  if (t === "menu") { st.view = "menu"; renderMenu(); show("v-menu"); $("bar").classList.remove("hidden"); }
   scrollTo(0, 0);
 }
 
@@ -291,8 +302,9 @@ function renderUvod() {
     const lab = document.createElement("span"); lab.textContent = f.tag.startsWith("h") ? "Nadpis" : "Odstavec";
     const rb = document.createElement("button"); rb.className = "btn ghost small"; rb.type = "button"; rb.textContent = "Vrátit původní";
     k.appendChild(lab); k.appendChild(rb);
-    const ta = document.createElement(f.tag.startsWith("h") || f.default.length < 70 ? "input" : "textarea");
-    if (ta.tagName === "INPUT") ta.type = "text"; else ta.rows = Math.min(8, Math.ceil(f.default.length / 90) + 1);
+    if (f.lines) lab.textContent = "Hlavní nadpis (každý řádek nadpisu na samostatný řádek)";
+    const ta = document.createElement(!f.lines && (f.tag.startsWith("h") || f.default.length < 70) ? "input" : "textarea");
+    if (ta.tagName === "INPUT") ta.type = "text"; else ta.rows = f.lines ? 3 : Math.min(8, Math.ceil(f.default.length / 90) + 1);
     ta.value = st.uvod[f.key] != null ? st.uvod[f.key] : f.default; ta.dataset.key = f.key; ta.dataset.def = f.default;
     ta.setAttribute("aria-label", f.section + ": " + f.default.slice(0, 40));
     const mark = () => d.classList.toggle("changed", ta.value.trim() !== f.default);
@@ -304,11 +316,69 @@ function renderUvod() {
 }
 async function saveUvod() {
   const out = {};
-  document.querySelectorAll("#u-fields [data-key]").forEach((t) => { const v = t.value.trim(); if (v && v !== t.dataset.def) out[t.dataset.key] = v; });
+  document.querySelectorAll("#u-fields [data-key]").forEach((t) => { const v = t.value.trim().replace(/[ \t]*\n[ \t\n]*/g, "\n"); if (v && v !== t.dataset.def) out[t.dataset.key] = v; });
   const f = { path: "content/uvod.json", text: JSON.stringify(out, null, 1) + "\n" };
   if (st.uvodSha) f.base_sha = st.uvodSha;
   await api("/commit", { method: "POST", body: JSON.stringify({ message: "Úprava textů úvodní stránky", files: [f] }) });
   await load(); st.dirty = false; renderUvod();
+}
+
+// ---- horní lišta
+const MENU_PARTS = [["uvod", "Úvodní stránka"], ["podstranky", "Katalog a stránky domů"]];
+const SAFE_HREF = /^(#[\w-]+|[\w./-]+\.(html|pdf)(#[\w-]+)?|https?:\/\/[^\s"'<>]+|mailto:[^\s"'<>]+)$/;
+function renderMenu() {
+  const box = $("m-lists"); box.innerHTML = "";
+  if (!st.menuPole) { box.textContent = "Seznam položek zatím není. Vznikne při prvním sestavení webu."; return; }
+  if (!st.menuEdit) st.menuEdit = Object.fromEntries(MENU_PARTS.map(([k]) => [k, JSON.parse(JSON.stringify((st.menu[k] && st.menu[k].length ? st.menu[k] : st.menuPole[k]) || []))]));
+  let dl = $("m-odkazy");
+  if (!dl) { dl = document.createElement("datalist"); dl.id = "m-odkazy"; document.body.appendChild(dl); }
+  dl.innerHTML = ""; for (const o of st.menuPole.odkazy || []) { const op = document.createElement("option"); op.value = o.href; op.label = o.label; dl.appendChild(op); }
+  for (const [k, name] of MENU_PARTS) {
+    const items = st.menuEdit[k];
+    const h = document.createElement("h2"); h.textContent = name; box.appendChild(h);
+    items.forEach((it, i) => {
+      const d = document.createElement("div"); d.className = "field";
+      const row = document.createElement("div"); row.className = "grid2";
+      const mkIn = (lab, key, ph) => { const l = document.createElement("label"); l.textContent = lab; const x = document.createElement("input"); x.type = "text"; x.value = it[key] || ""; x.placeholder = ph;
+        if (key === "href") x.setAttribute("list", "m-odkazy");
+        x.oninput = () => { it[key] = x.value.trim(); st.dirty = true; x.style.outline = key === "href" && x.value && !SAFE_HREF.test(x.value.trim()) ? "1.5px solid var(--err)" : ""; };
+        l.appendChild(x); return l; };
+      row.appendChild(mkIn("Text", "text", "např. Realizace")); row.appendChild(mkIn("Odkaz", "href", "#postaveno nebo https://…"));
+      const act = document.createElement("div"); act.className = "row";
+      const cb = (lab, key) => { const l = document.createElement("label"); l.style.cssText = "margin:0;display:flex;gap:6px;align-items:center;color:var(--ink)";
+        const c = document.createElement("input"); c.type = "checkbox"; c.checked = !!it[key]; c.onchange = () => { if (c.checked) it[key] = true; else delete it[key]; st.dirty = true; };
+        l.appendChild(c); l.appendChild(document.createTextNode(lab)); return l; };
+      const bt = (t, fn, dis) => { const b = document.createElement("button"); b.type = "button"; b.className = "btn ghost small"; b.textContent = t; b.disabled = !!dis; b.onclick = fn; return b; };
+      act.appendChild(cb("Tlačítko", "button")); act.appendChild(cb("Jen na počítači", "desktop"));
+      act.appendChild(bt("↑", () => { [items[i - 1], items[i]] = [items[i], items[i - 1]]; st.dirty = true; renderMenu(); }, i === 0));
+      act.appendChild(bt("↓", () => { [items[i + 1], items[i]] = [items[i], items[i + 1]]; st.dirty = true; renderMenu(); }, i === items.length - 1));
+      act.appendChild(bt("Odebrat", () => { items.splice(i, 1); st.dirty = true; renderMenu(); }));
+      d.appendChild(row); d.appendChild(act); box.appendChild(d);
+    });
+    const r = document.createElement("div"); r.className = "row";
+    const add = document.createElement("button"); add.type = "button"; add.className = "btn ghost small"; add.textContent = "Přidat položku";
+    add.onclick = () => { items.push({ text: "", href: "" }); st.dirty = true; renderMenu(); };
+    const rst = document.createElement("button"); rst.type = "button"; rst.className = "btn ghost small"; rst.textContent = "Vrátit původní lištu";
+    rst.onclick = () => { st.menuEdit[k] = JSON.parse(JSON.stringify(st.menuPole[k] || [])); st.dirty = true; renderMenu(); };
+    r.appendChild(add); r.appendChild(rst); box.appendChild(r);
+  }
+}
+async function saveMenu() {
+  const out = {};
+  for (const [k, name] of MENU_PARTS) {
+    const items = st.menuEdit[k].filter((it) => (it.text || "").trim() || (it.href || "").trim());
+    for (const it of items) {
+      if (!(it.text || "").trim()) throw new Error(name + ": položka bez textu.");
+      if (!SAFE_HREF.test((it.href || "").trim())) throw new Error(name + ": odkaz „" + (it.href || "") + "“ nejde použít. Vyberte ze seznamu nebo napište adresu začínající https://.");
+    }
+    if (!items.length) throw new Error(name + ": lišta musí mít aspoň jednu položku.");
+    if (items.length > 12) throw new Error(name + ": nejvýše 12 položek.");
+    if (JSON.stringify(items) !== JSON.stringify(st.menuPole[k] || [])) out[k] = items;
+  }
+  const f = { path: "content/menu.json", text: JSON.stringify(out, null, 1) + "\n" };
+  if (st.menuSha) f.base_sha = st.menuSha;
+  await api("/commit", { method: "POST", body: JSON.stringify({ message: "Úprava horní lišty", files: [f] }) });
+  await load(); st.dirty = false; st.menuEdit = null; renderMenu();
 }
 
 // ---- uložení a stav sestavení
@@ -316,7 +386,7 @@ let poll = null;
 $("save").onclick = async () => {
   $("save").disabled = true; msg("Ukládám…");
   try {
-    if (st.view === "dum") await saveHouse(); else await saveUvod();
+    if (st.view === "dum") await saveHouse(); else if (st.view === "menu") await saveMenu(); else await saveUvod();
     msg("Uloženo. Web se přegeneruje asi do dvou minut.", "ok"); watch();
   } catch (e) { msg(e.message, "err"); }
   $("save").disabled = false;

@@ -1,0 +1,91 @@
+{
+ "uvod": [
+  {
+   "text": "Dům",
+   "href": "#den"
+  },
+  {
+   "text": "Výhledy",
+   "href": "#vyhledy"
+  },
+  {
+   "text": "Slunce",
+   "href": "#slunce"
+  },
+  {
+   "text": "Prohlídka",
+   "href": "#prohlidka"
+  },
+  {
+   "text": "Realizace",
+   "href": "#postaveno"
+  },
+  {
+   "text": "Všechny domy",
+   "href": "domy.html"
+  },
+  {
+   "text": "Napsat",
+   "href": "#kontakt",
+   "button": true
+  }
+ ],
+ "podstranky": [
+  {
+   "text": "Dům 182j47",
+   "href": "index.html",
+   "desktop": true
+  },
+  {
+   "text": "Všechny domy",
+   "href": "domy.html"
+  },
+  {
+   "text": "Napsat",
+   "href": "index.html#kontakt",
+   "button": true
+  }
+ ],
+ "odkazy": [
+  {
+   "href": "#den",
+   "label": "Den v domě"
+  },
+  {
+   "href": "#vyhledy",
+   "label": "Výhledy"
+  },
+  {
+   "href": "#slunce",
+   "label": "Slunce a přesah střechy"
+  },
+  {
+   "href": "#prohlidka",
+   "label": "Prohlídka domu"
+  },
+  {
+   "href": "#postaveno",
+   "label": "Postavené domy"
+  },
+  {
+   "href": "#postup",
+   "label": "Jak pracujeme"
+  },
+  {
+   "href": "#autor",
+   "label": "O autorovi"
+  },
+  {
+   "href": "#kontakt",
+   "label": "Kontakt"
+  },
+  {
+   "href": "domy.html",
+   "label": "Všechny domy"
+  },
+  {
+   "href": "index.html",
+   "label": "Úvodní stránka"
+  }
+ ]
+}

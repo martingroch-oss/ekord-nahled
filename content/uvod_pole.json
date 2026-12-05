@@ -6,6 +6,13 @@
   "default": "EKORD · Ing. Marian Groch"
  },
  {
+  "key": "Úvod.h11",
+  "section": "Úvod",
+  "tag": "h1",
+  "default": "Přízemní domy\npro konkrétní\npozemek",
+  "lines": true
+ },
+ {
   "key": "Úvod.p2",
   "section": "Úvod",
   "tag": "p",
@@ -316,5 +323,191 @@
   "section": "Kontakt",
   "tag": "p",
   "default": "Odesláním se otevře váš e-mail s vyplněnou zprávou. Situaci pozemku do něj můžete přiložit."
+ },
+ {
+  "key": "katalog.eyebrow",
+  "section": "Katalog domů",
+  "tag": "p",
+  "default": "Katalog"
+ },
+ {
+  "key": "katalog.h1",
+  "section": "Katalog domů",
+  "tag": "h1",
+  "default": "Všechny domy EKORD"
+ },
+ {
+  "key": "katalog.lead",
+  "section": "Katalog domů",
+  "tag": "p",
+  "default": "63 přízemních domů v 10 řadách. Každý je výchozí bod: architekt ho upraví pro konkrétní pozemek, světové strany a rodinu."
+ },
+ {
+  "key": "rada.3-1.name",
+  "section": "Řady domů",
+  "tag": "h3",
+  "default": "3+1"
+ },
+ {
+  "key": "rada.4-1.name",
+  "section": "Řady domů",
+  "tag": "h3",
+  "default": "4+1"
+ },
+ {
+  "key": "rada.5-1.name",
+  "section": "Řady domů",
+  "tag": "h3",
+  "default": "5+1"
+ },
+ {
+  "key": "rada.6-1.name",
+  "section": "Řady domů",
+  "tag": "h3",
+  "default": "6+1 a více"
+ },
+ {
+  "key": "rada.mini.name",
+  "section": "Řady domů",
+  "tag": "h3",
+  "default": "EKORD mini"
+ },
+ {
+  "key": "rada.z.name",
+  "section": "Řady domů",
+  "tag": "h3",
+  "default": "EKORD Z (zelené domy)"
+ },
+ {
+  "key": "rada.s.name",
+  "section": "Řady domů",
+  "tag": "h3",
+  "default": "EKORD S (sedlová střecha)"
+ },
+ {
+  "key": "rada.b.name",
+  "section": "Řady domů",
+  "tag": "h3",
+  "default": "EKORD B (z buněk)"
+ },
+ {
+  "key": "rada.e.name",
+  "section": "Řady domů",
+  "tag": "h3",
+  "default": "EKORD E (easy)"
+ },
+ {
+  "key": "rada.jine.name",
+  "section": "Řady domů",
+  "tag": "h3",
+  "default": "Jiné přízemní domy"
+ },
+ {
+  "key": "skupina.typicke.name",
+  "section": "Řady domů",
+  "tag": "h2",
+  "default": "Typické domy EKORD"
+ },
+ {
+  "key": "skupina.typicke.desc",
+  "section": "Řady domů",
+  "tag": "p",
+  "default": "Přízemní domy s valbovou střechou a lomeným průčelím do zahrady. Řady podle počtu pokojů."
+ },
+ {
+  "key": "rada.3-1.desc",
+  "section": "Řady domů",
+  "tag": "p",
+  "default": "Domy pro malou rodinu, pro tři až čtyři osoby."
+ },
+ {
+  "key": "rada.4-1.desc",
+  "section": "Řady domů",
+  "tag": "p",
+  "default": "Domy pro pět až šest osob, často třígenerační."
+ },
+ {
+  "key": "rada.5-1.desc",
+  "section": "Řady domů",
+  "tag": "p",
+  "default": "Velké domy pro šest až osm osob, některé s garáží."
+ },
+ {
+  "key": "rada.6-1.desc",
+  "section": "Řady domů",
+  "tag": "p",
+  "default": "Třígenerační dům s garáží."
+ },
+ {
+  "key": "skupina.ostatni.name",
+  "section": "Řady domů",
+  "tag": "h2",
+  "default": "Ostatní domy EKORD"
+ },
+ {
+  "key": "skupina.ostatni.desc",
+  "section": "Řady domů",
+  "tag": "p",
+  "default": "Menší domy, domy se sedlovou střechou, domy z buněk a zelené domy pod vrstvou zeminy."
+ },
+ {
+  "key": "rada.mini.desc",
+  "section": "Řady domů",
+  "tag": "p",
+  "default": "Malé domy pro dvě až pět osob."
+ },
+ {
+  "key": "rada.z.desc",
+  "section": "Řady domů",
+  "tag": "p",
+  "default": "Střecha a často i stěny jsou chráněné vrstvou zeminy a vegetací. Patří sem i domy z buněk TEKAZ."
+ },
+ {
+  "key": "rada.s.desc",
+  "section": "Řady domů",
+  "tag": "p",
+  "default": "Přízemní domy se sedlovou střechou."
+ },
+ {
+  "key": "rada.b.desc",
+  "section": "Řady domů",
+  "tag": "p",
+  "default": "Domy skládané z buněk, od rekreačního bydlení po rodinný dům."
+ },
+ {
+  "key": "rada.e.desc",
+  "section": "Řady domů",
+  "tag": "p",
+  "default": "Jednoduché domy pro dva a více obyvatel."
+ },
+ {
+  "key": "rada.jine.desc",
+  "section": "Řady domů",
+  "tag": "p",
+  "default": "Přízemní domy mimo typové řady."
+ },
+ {
+  "key": "dum.cta",
+  "section": "Stránka domu",
+  "tag": "h2",
+  "default": "Tento dům upravíme pro váš pozemek"
+ },
+ {
+  "key": "dum.cta_tlacitko",
+  "section": "Stránka domu",
+  "tag": "p",
+  "default": "Napsat architektovi"
+ },
+ {
+  "key": "dum.mistnosti",
+  "section": "Stránka domu",
+  "tag": "h3",
+  "default": "Místnosti"
+ },
+ {
+  "key": "dum.strecha",
+  "section": "Stránka domu",
+  "tag": "h3",
+  "default": "Střecha"
  }
 ]

@@ -25,6 +25,23 @@ def cms_texts(s, texts):
         cnt = {}
         def el(e):
             tag, attrs, inner = e.group(1), e.group(2) or "", e.group(3)
+            if tag.startswith("h") and "<" in inner and re.fullmatch(r"(?:<span><span>.*?</span></span>\s*)+", inner.strip(), re.S):
+                # nadpis po řádcích (úvodní h1): každý řádek <span><span>…</span></span>, kurzíva <em> zůstane u řádku
+                lines = re.findall(r"<span><span>(.*?)</span></span>", inner, re.S)
+                if any(re.search(r"<(?!/?em>)", l) for l in lines):
+                    return e.group(0)
+                cnt[tag] = cnt.get(tag, 0) + 1
+                key = "%s.%s%d" % (sid, tag, cnt[tag])
+                plain = [re.sub(r"\s+", " ", _html.unescape(re.sub(r"</?em>", "", l)).replace("\xa0", " ")).strip() for l in lines]
+                fields.append(dict(key=key, section=label, tag=tag, default="\n".join(plain), lines=True))
+                v = texts.get(key)
+                if v is None or not str(v).strip():
+                    return e.group(0)
+                new = [x.strip() for x in str(v).strip().split("\n") if x.strip()][:6]
+                em = lambda i: i < len(lines) and "<em>" in lines[i]
+                body = "".join("<span><span>%s</span></span>" % (("<em>%s</em>" if em(i) else "%s") % nbsp(_html.escape(x, quote=False)))
+                               for i, x in enumerate(new))
+                return "<%s%s>%s</%s>" % (tag, attrs, body, tag)
             if "<" in inner or "{{" in inner or not inner.strip():
                 return e.group(0)
             cnt[tag] = cnt.get(tag, 0) + 1
@@ -42,19 +59,33 @@ def cms_texts(s, texts):
 
 
 import json as _j
-_u = os.path.join(H, "content/uvod.json")
-s, _fields = cms_texts(s, _j.load(open(_u)) if os.path.exists(_u) else {})
-if os.path.isdir(os.path.join(H, "content")) and SRC.endswith("src.html"):
-    _j.dump(_fields, open(os.path.join(H, "content/uvod_pole.json"), "w"), ensure_ascii=False, indent=1)
+_load = lambda f: _j.load(open(os.path.join(H, f))) if os.path.exists(os.path.join(H, f)) else None
+TEXTS = _load("content/uvod.json") or {}
+MENU = _load("content/menu.json") or {}
+s, _fields = cms_texts(s, TEXTS)
+
+# horní lišta úvodní stránky: výchozí položky ze src.html, z redakce content/menu.json {"uvod": [...], "podstranky": [...]}
+_nav = re.search(r'(<nav class="nav" id="nav">)(.*?)(</nav>)', s, re.S)
+MENU_HOME = [dict(text=_html.unescape(re.sub(r"<[^>]+>", "", t)).strip(), href=h, **({"button": True} if 'class="btn"' in a else {}))
+             for a, h, t in re.findall(r'<a([^>]*?)href="([^"]+)"[^>]*>(.*?)</a>', _nav.group(2), re.S)]
+sys.path.insert(0, T)
+import catalog as _cat
+_cat.TXT, _cat.MENU = TEXTS, MENU
+if MENU.get("uvod"):
+    s = s[:_nav.start(2)] + "\n      " + _cat.menu_html(MENU["uvod"], None, "index") + "\n    " + s[_nav.end(2):]
+ANCHORS = [dict(href="#" + i, label=l) for i, l in re.findall(r'<section[^>]*\bid="([^"]+)"[^>]*aria-label="([^"]+)"', s)]
 strip = lambda t: re.sub(r"<\?xml[^>]*>", "", t)
 s = s.replace("{{ROOF}}", strip(open(os.path.join(H, "img/182j47_strecha.svg")).read()))
 s = s.replace("{{SIT}}", strip(open(os.path.join(H, "img/182j47_situace.svg")).read()))
 s = s.replace("{{PLAN}}", strip(open(os.path.join(H, "img/182j47_pudorys.svg")).read()))
 # F126: rejstřík odkazuje na stránky domů v katalogu (tools/catalog.py, domy.json); výběr typických domů + odkaz na všechny řady
-sys.path.insert(0, T)
-import catalog as _cat
 CAT = _j.load(open(_cat.CAT))
 _cat.pages(CAT)                                             # skryté domy vynechá a smaže jejich stránku
+if os.path.isdir(os.path.join(H, "content")) and SRC.endswith("src.html"):   # co může redakce měnit
+    _j.dump(_fields + _cat.TX_FIELDS, open(os.path.join(H, "content/uvod_pole.json"), "w"), ensure_ascii=False, indent=1)
+    _j.dump(dict(uvod=MENU_HOME, podstranky=_cat.MENU_SUB, odkazy=ANCHORS + [dict(href="domy.html", label="Všechny domy"),
+                 dict(href="index.html", label="Úvodní stránka")]),
+            open(os.path.join(H, "content/menu_pole.json"), "w"), ensure_ascii=False, indent=1)
 CAT = [h for h in CAT if not h.get("hidden")]
 PICK = ["168j45", "174g54", "184jz3", "190h314", "286j46-187", "319j46-200"]
 li = [_cat.tile(h) for k in PICK for h in CAT if h["slug"] == k]
