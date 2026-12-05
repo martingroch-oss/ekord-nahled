@@ -80,9 +80,12 @@ section{padding-block:clamp(88px,11vw,180px)}
 .hero .meta{display:flex;align-items:center;gap:18px}
 /* všechny domy pod úvodem: malé obrázky podle plochy */
 .houses{padding-block:clamp(28px,4vw,56px)}
-.houses .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-bottom:18px}
+.houses .head{display:flex;margin-inline:auto;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-bottom:18px}
 .houses .head a{font-size:15px;color:var(--ink-2)}
-.houses ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px 10px}
+.houses .strip{width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.houses .strip::-webkit-scrollbar{display:none}
+.houses ul{list-style:none;display:flex;gap:12px;width:max-content;padding-inline:6px}
+.houses li{flex:0 0 auto;width:clamp(150px,14vw,220px)}
 .houses li a{display:block;text-decoration:none}
 .houses .im{aspect-ratio:4/3;background:var(--bg-2);overflow:hidden;display:flex;align-items:center;justify-content:center}
 .houses .im img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
@@ -90,7 +93,7 @@ section{padding-block:clamp(88px,11vw,180px)}
 .houses li a:hover .im img{transform:scale(1.04)}
 .houses b{display:block;font-size:14px;font-weight:500;margin-top:6px;line-height:1.25}
 .houses span{display:block;font-size:12px;color:var(--mute)}
-@media (max-width:760px){.houses ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}.houses b{font-size:12px}}
+@media (max-width:760px){.houses li{width:132px}.houses b{font-size:12px}}
 @keyframes kb{from{transform:scale(1.12)}to{transform:scale(1.02)}}
 .hero .media video{opacity:0;transition:opacity 1.6s}.hero .media video.ready{opacity:1}
 .hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.34) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 40%,rgba(0,0,0,.66) 100%)}
@@ -337,11 +340,11 @@ section{padding-block:clamp(88px,11vw,180px)}
   </div>
 </section>
 
-<section class="wrap houses" id="domy" aria-label="Všechny domy">
-  <div class="head"><h2>Všechny domy EKORD</h2><a href="domy.html">Katalog podle řad →</a></div>
-  <ul>
+<section class="houses" id="domy" aria-label="Všechny domy">
+  <div class="head wrap"><h2>Všechny domy EKORD</h2><a href="domy.html">Katalog podle řad →</a></div>
+  <div class="strip" id="strip"><ul>
 {{HOUSES}}
-  </ul>
+  </ul></div>
 </section>
 
 <section class="wrap intro" aria-label="Jak navrhujeme">
@@ -544,6 +547,21 @@ slp.addEventListener('click',()=>{const p=slp.getAttribute('aria-pressed')!=='tr
 if(RM){slp.setAttribute('aria-pressed','true');slp.textContent='▶'}
 document.addEventListener('visibilitychange',()=>document.hidden?(clearInterval(st),st=null):runS());
 if(sl.length){showS(0);runS()}
+// všechny domy: nekonečný pás; myš vlevo = jede doleva, vpravo = doprava, uprostřed stojí; prstem se posouvá ručně
+const strip=$('#strip');
+if(strip){const ul=strip.querySelector('ul'),orig=[...ul.children];
+  const copy=()=>orig.forEach(li=>{const c=li.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelectorAll('a').forEach(a=>a.tabIndex=-1);ul.appendChild(c)});
+  copy();copy();
+  const per=()=>ul.scrollWidth/3;let v=0,last=0,over=false,pos=per(),mine=0;
+  strip.scrollLeft=pos;
+  const wrap=()=>{const p=per();if(pos<p*.5)pos+=p;else if(pos>p*1.5)pos-=p};
+  strip.addEventListener('scroll',()=>{if(Math.abs(strip.scrollLeft-mine)>1){pos=strip.scrollLeft;wrap();strip.scrollLeft=mine=Math.round(pos)}},{passive:true});
+  strip.addEventListener('mousemove',e=>{const r=strip.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*2-1;
+    const d=Math.abs(x)<.15?0:(Math.abs(x)-.15)/.85;v=Math.sign(x)*d*d*900;over=true});
+  strip.addEventListener('mouseleave',()=>{over=false;v=0});
+  const step=t=>{const dt=Math.min(.05,(t-last)/1000||0);last=t;
+    const sp=over?v:(RM?0:-28);if(sp){pos+=sp*dt;wrap();strip.scrollLeft=mine=Math.round(pos)}requestAnimationFrame(step)};
+  requestAnimationFrame(step)}
 // odhalování
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
 $$('.rv,.process').forEach(el=>RM?el.classList.add('in'):io.observe(el));

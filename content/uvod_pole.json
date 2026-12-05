@@ -449,11 +449,5 @@
   "section": "Stránka domu",
   "tag": "h3",
   "default": "Místnosti"
- },
- {
-  "key": "dum.strecha",
-  "section": "Stránka domu",
-  "tag": "h3",
-  "default": "Střecha"
  }
 ]
