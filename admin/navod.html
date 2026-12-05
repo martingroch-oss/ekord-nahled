@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Návod k redakci EKORD</title>
+<style>
+:root{--ink:#111;--ink-2:#4A4A4A;--mute:#737373;--line:#E2E2DF;--bg-2:#F3F3F1;--sans:"Inter Variable",Inter,"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 17px/1.6 var(--sans);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px 80px}
+header{border-bottom:1px solid var(--line);margin-bottom:8px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:64px;padding-bottom:0}
+header b{letter-spacing:.12em;font-weight:500}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;background:var(--ink);color:#fff;text-decoration:none;font-size:15px}
+h1{font-weight:300;font-size:36px;letter-spacing:-.03em;margin:36px 0 10px;line-height:1.1}
+h2{font-weight:400;font-size:23px;letter-spacing:-.01em;margin:40px 0 12px;padding-top:20px;border-top:1px solid var(--line)}
+p,li{max-width:64ch}
+p+p{margin-top:12px}
+ol,ul{margin:12px 0 12px 24px}
+li{margin:6px 0}
+li ul{margin-top:4px}
+.lead{color:var(--ink-2);font-size:19px}
+.box{background:var(--bg-2);padding:16px 20px;margin-top:16px}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:20px;font-size:15px}
+nav.toc a{color:var(--ink-2)}
+@media print{header,.toc{display:none}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><b>EKORD · návod</b><a class="btn" href="./">Do redakce</a></div></header>
+<main class="wrap">
+<h1>Jak upravovat web EKORD</h1>
+<p class="lead">Web upravíte sami v prohlížeči, na počítači i na telefonu. Každá úprava se uloží jako verze, takže se nic nemůže nenávratně ztratit.</p>
+<nav class="toc"><a href="#prihlaseni">Přihlášení</a><a href="#dum">Upravit dům</a><a href="#novy">Nový a skrytý dům</a><a href="#texty">Texty a nadpisy</a><a href="#lista">Horní lišta</a><a href="#potize">Když něco nejde</a></nav>
+
+<h2 id="prihlaseni">Přihlášení</h2>
+<ol>
+<li>Otevřete adresu <b>martingroch-oss.github.io/ekord-nahled/admin/</b> a uložte si ji do záložek.</li>
+<li>Napište jméno a heslo, které vám dal Martin, a klikněte na <b>Přihlásit</b>.</li>
+<li>Nahoře uvidíte záložky <b>Domy</b>, <b>Texty a nadpisy</b>, <b>Horní lišta</b>, odkaz <b>Web</b> (otevře hotový web), <b>Návod</b> a <b>Odhlásit</b>.</li>
+</ol>
+<p>Přihlášení vydrží 12 hodin, pak se přihlaste znovu.</p>
+<div class="box"><b>Jak se ukládá:</b> dole je vždy černé tlačítko <b>Uložit</b>. Po uložení se web sám přegeneruje, obvykle do dvou minut. Redakce ukáže „Uloženo“ a potom „web je aktualizovaný“. Když se změna na webu hned neukáže, obnovte stránku (na počítači Cmd+R).</div>
+
+<h2 id="dum">Upravit dům</h2>
+<ol>
+<li>Záložka <b>Domy</b>. Najděte dům v seznamu (do pole Hledat můžete napsat část názvu) a klikněte na něj.</li>
+<li>Upravte, co potřebujete:
+<ul>
+<li><b>Název</b> a <b>Plocha (m²)</b></li>
+<li><b>Krátký popis</b>, který je pod nadpisem domu</li>
+<li><b>Pro koho</b>, např. „až pro 4 osoby“</li>
+<li><b>Řady</b>, do kterých dům patří (zaškrtněte jednu nebo více)</li>
+<li><b>Delší popis domu</b>; odstavce oddělte prázdným řádkem</li>
+</ul></li>
+<li><b>Fotky:</b>
+<ul>
+<li><b>Přidat fotky</b> nahraje fotky z počítače nebo telefonu. Velké fotky se samy zmenší.</li>
+<li>Šipkami ← → měníte pořadí, <b>Smazat</b> fotku odebere.</li>
+<li>Nové fotky mají zelený rámeček, dokud neuložíte.</li>
+</ul></li>
+<li><b>Výkres:</b> <b>Nahrát PDF</b> přidá nebo nahradí výkres domu.</li>
+<li>Klikněte na <b>Uložit</b>.</li>
+</ol>
+<p>Půdorysy a 3D vizualizace domů tvoří Martin, v redakci se nemění.</p>
+
+<h2 id="novy">Nový dům a skrytí domu</h2>
+<p><b>Nový dům:</b> v záložce Domy klikněte na <b>Přidat dům</b>. Vyplňte aspoň název, plochu a jednu řadu, přidejte fotky, případně PDF výkres, a uložte. Adresa stránky domu vznikne z názvu sama. Půdorys ve stejném stylu jako u ostatních domů pak doplní Martin.</p>
+<p><b>Skrýt dům:</b> otevřete dům, zaškrtněte <b>Skrýt dům na webu</b> a uložte. Dům zmizí z webu, ale v redakci zůstane označený „skrytý“ a kdykoli ho vrátíte zrušením zaškrtnutí.</p>
+
+<h2 id="texty">Texty a nadpisy</h2>
+<ol>
+<li>Záložka <b>Texty a nadpisy</b> ukazuje nadpisy a odstavce úvodní stránky, katalogu domů, řad a stránky domu, rozdělené po částech webu.</li>
+<li>Přepište text přímo v poli. Upravené pole se označí zeleně slovem „upraveno“.</li>
+<li><b>Hlavní nadpis</b> úvodní stránky má každý řádek na samostatném řádku pole. Druhý řádek se na webu ukáže kurzívou.</li>
+<li><b>Vrátit původní</b> vrátí text, který tam byl na začátku.</li>
+<li>Klikněte na <b>Uložit</b>.</li>
+</ol>
+<p>Píšete jen obyčejný text. O mezery za jednopísmennými předložkami (v, k, s, z, o, u, a, i) se web postará sám, aby nezůstávaly na konci řádku.</p>
+
+<h2 id="lista">Horní lišta</h2>
+<p>Záložka <b>Horní lišta</b> upravuje odkazy v liště nahoře na webu. Jsou dvě: pro <b>úvodní stránku</b> a pro <b>katalog a stránky domů</b>.</p>
+<p>U každé položky:</p>
+<ul>
+<li><b>Text</b> je to, co se v liště ukáže.</li>
+<li><b>Odkaz</b> vyberte ze seznamu (části úvodní stránky, Všechny domy), nebo napište adresu jiného webu začínající https://.</li>
+<li><b>Tlačítko</b> položku zvýrazní černě (například Napsat).</li>
+<li><b>Jen na počítači</b> položku na telefonu skryje.</li>
+<li><b>↑ ↓</b> mění pořadí, <b>Odebrat</b> položku smaže.</li>
+</ul>
+<p>Pod lištou je <b>Přidat položku</b> a <b>Vrátit původní lištu</b>. Nakonec klikněte na <b>Uložit</b>. Lišta musí mít aspoň jednu položku, nejvýš dvanáct.</p>
+
+<h2 id="potize">Když něco nejde</h2>
+<ul>
+<li><b>„Špatné jméno nebo heslo“:</b> zkontrolujte velká a malá písmena. Heslo vám znovu řekne Martin.</li>
+<li><b>„Přihlášení vypršelo“:</b> přihlaste se znovu. Neuložené změny se mohou ztratit, proto ukládejte průběžně.</li>
+<li><b>„Soubor mezitím změnil někdo jiný“:</b> někdo upravoval současně. Obnovte stránku, změnu udělejte znovu a uložte.</li>
+<li><b>„Sestavení webu selhalo“</b> nebo chyba se slovem GitHub: změna je uložená, ale web se nepřegeneroval. Dejte vědět Martinovi.</li>
+<li><b>Změna není na webu ani po pěti minutách:</b> obnovte stránku webu. Když to nepomůže, napište Martinovi.</li>
+</ul>
+<p>Každá úprava je uložená jako verze a Martin ji umí vrátit. Nebojte se tedy zkoušet.</p>
+</main>
+</body>
+</html>
