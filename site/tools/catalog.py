@@ -500,6 +500,11 @@ def pages(cat=None):
         series_links = " · ".join('<a href="../domy.html#%s">%s</a>' % (s, esc(sname[s])) for s in h["series"])
         o.append('<section class="wrap intro house"><p class="eyebrow"><a href="../domy.html">Všechny domy</a> / %s</p>'
                  '<h1 style="margin-top:16px">Dům %s</h1><p class="lead">%s</p>' % (series_links, esc(h["title"]), esc(h["desc"])))
+        rr = render_of(h)                                 # F142: pohled nahoře, půdorys dole
+        if rr:
+            o.append('<figure class="render"><img src="../%s" alt="Vizualizace domu %s od zahrady" width="1600" height="900" fetchpriority="high">'
+                     '<figcaption>Vizualizace z&nbsp;3D modelu postaveného podle výkresu: %s. Materiály jsou ilustrační, '
+                     'fasádu a&nbsp;krytinu vybíráte s&nbsp;architektem.</figcaption></figure>' % (rr[0][0], esc(h["title"]), rr[1]))
         meta = [("Plocha podle názvu", "%d m²" % h["m2"])]
         if h.get("persons"):
             meta.append(("Obyvatelé", h["persons"][0].upper() + h["persons"][1:]))
@@ -521,28 +526,25 @@ def pages(cat=None):
         if (h.get("text") or "").strip():                 # delší popis domu z redakčního systému, odstavce po prázdném řádku
             o.append('<div class="about">%s</div>' % "".join("<p>%s</p>" % nbsp(esc(t.strip())).replace("\n", "<br>")
                                                          for t in re.split(r"\n\s*\n", h["text"]) if t.strip()))
-        rr = render_of(h)
-        if rr:
-            o.append('<figure class="render"><img src="../%s" alt="Vizualizace domu %s od zahrady" width="1600" height="900">'
-                     '<figcaption>Vizualizace z&nbsp;3D modelu postaveného podle výkresu: %s. Materiály jsou ilustrační, '
-                     'fasádu a&nbsp;krytinu vybíráte s&nbsp;architektem.</figcaption></figure>' % (rr[0][0], esc(h["title"]), rr[1]))
+        low = []
         if p.get("kind") == "svg":
             svg = re.sub(r"<\?xml[^>]*>", "", open(os.path.join(H, p["big"])).read())
-            o.append('<figure class="plan">%s<figcaption>Půdorys se zařízením, nakreslený z&nbsp;původního výkresu. '
+            low.append('<figure class="plan">%s<figcaption>Půdorys se zařízením, nakreslený z&nbsp;původního výkresu. '
                      'Plochy místností jsou z&nbsp;kót výkresu.</figcaption></figure>' % svg)
         elif p.get("kind") == "img":
-            o.append('<figure class="plan"><img src="../%s" alt="Původní výkres domu %s" width="%d" height="%d">'
+            low.append('<figure class="plan"><img src="../%s" alt="Původní výkres domu %s" width="%d" height="%d">'
                      '<figcaption>Původní výkres domu.</figcaption></figure>' % (p["big"], esc(h["title"]), p["w"], p["h"]))
         if p.get("kind") == "svg" and p.get("rooms"):    # F141: jen seznam místností, obrázek střechy na stránce domu není
             rooms = "".join('<li>%s<span>%s m²</span></li>' % (esc(r["name"][0].upper() + r["name"][1:]), ("%.1f" % r["area"]).replace(".", ","))
                             for r in sorted(p.get("rooms") or [], key=lambda r: -r["area"]))
-            o.append('<div class="two"><div><h3 style="margin-bottom:18px">%s</h3><ul class="rooms">%s</ul></div><div></div></div>'
+            low.append('<div class="two"><div><h3 style="margin-bottom:18px">%s</h3><ul class="rooms">%s</ul></div><div></div></div>'
                      % (tx("dum.mistnosti", "Místnosti", "Stránka domu", "h3"), rooms))
         extra = [(f, "Vizualizace domu %s ve dne" % h["title"]) for f in (rr[0][1:] if rr else [])]
         pics = extra + [(f, "Dům %s, foto nebo vizualizace %d" % (h["title"], k + 1)) for k, f in enumerate(h.get("photo_files") or [])]
         if pics:
             o.append('<div class="photos">%s</div>' % "".join(
                 '<figure><img src="../%s" alt="%s" loading="lazy"></figure>' % (f, esc(a)) for f, a in pics))
+        o += low
         o.append('<div class="cta"><h2>%s</h2><a class="btn" href="../index.html#kontakt">%s <span class="ar">→</span></a></div>'
                  % (tx("dum.cta", "Tento dům upravíme pro váš pozemek", "Stránka domu", "h2"), tx("dum.cta_tlacitko", "Napsat architektovi", "Stránka domu")))
         o.append('<nav class="pager" aria-label="Další domy řady">%s%s</nav></section>' % (
