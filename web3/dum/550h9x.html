@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dům EKORD 550h9X</title><meta name="description" content="Přízemní rodinné domy EKORD Ing. Mariana Grocha."><link rel="stylesheet" href="../web3.css"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="../index.html"><img src="../img/logo.jpg" alt="EKORD"></a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="nav"><a href="../index.html">Úvod</a><a href="../galerie.html">Galerie</a><a href="../konstrukce.html">Konstrukce</a><a href="../informace.html">Informace</a><a href="../o-domech.html">O domech EKORD</a><a href="../chcete-ekord.html">Chcete EKORD?</a></nav></div></header>
+<main><div class="wrap dum"><div class="page-head"><p><a href="../index.html#strip">← Domy EKORD</a></p><h1 style="margin-top:12px">Dům 550h9X</h1><p class="lead">550 m²</p></div><figure class="main"><img src="../img/domy/550h9x.jpg" alt="Dům 550h9X, hlavní pohled" width="1800" height="1341"></figure><div class="views"><figure><button type="button" data-lb="v" data-src="../img/domy/550h9x_1.jpg" data-cap="Dům 550h9X, pohled 2" style="border:0;padding:0;background:none;cursor:zoom-in;width:100%"><img src="../img/domy/550h9x_1.jpg" alt="Dům 550h9X, další pohled" loading="lazy"></button></figure><figure><button type="button" data-lb="v" data-src="../img/domy/550h9x_2.jpg" data-cap="Dům 550h9X, pohled 3" style="border:0;padding:0;background:none;cursor:zoom-in;width:100%"><img src="../img/domy/550h9x_2.jpg" alt="Dům 550h9X, další pohled" loading="lazy"></button></figure><figure><button type="button" data-lb="v" data-src="../img/domy/550h9x_3.jpg" data-cap="Dům 550h9X, pohled 4" style="border:0;padding:0;background:none;cursor:zoom-in;width:100%"><img src="../img/domy/550h9x_3.jpg" alt="Dům 550h9X, další pohled" loading="lazy"></button></figure><figure><button type="button" data-lb="v" data-src="../img/domy/550h9x_4.jpg" data-cap="Dům 550h9X, pohled 5" style="border:0;padding:0;background:none;cursor:zoom-in;width:100%"><img src="../img/domy/550h9x_4.jpg" alt="Dům 550h9X, další pohled" loading="lazy"></button></figure></div><section class="plan"><h2 style="margin-bottom:18px">Půdorys</h2><figure><img src="../img/domy/pud/550h9x_1.png" alt="Půdorys domu 550h9X (přízemí)" loading="lazy"><figcaption>Přízemí · <a href="../pdf/550h9x_1.pdf" target="_blank" rel="noopener">PDF</a></figcaption></figure><figure><img src="../img/domy/pud/550h9x_2.png" alt="Půdorys domu 550h9X (suterén)" loading="lazy"><figcaption>Suterén · <a href="../pdf/550h9x_2.pdf" target="_blank" rel="noopener">PDF</a></figcaption></figure></section><nav class="pager"><a href="270jx13.html">← 270jX13</a><span></span></nav></div></main>
+<footer class="kontakt" id="kontakt"><div class="wrap">
+<div><b>Ing. Marian Groch – EKORD</b>Autorizovaný inženýr pro pozemní stavby, ČKAIT 0010822</div>
+<div><b>Adresa</b>Klokočná 126<br>251 64 Klokočná<br>okres Praha-východ</div>
+<div><b>Telefon a e-mail</b><a href="tel:+420777647624">777 647 624</a><br><a href="mailto:ekord@ekord.cz">ekord@ekord.cz</a></div>
+<small>EKORD – EKOlogické a EKOnomické Rodinné Domy</small>
+</div></footer>
+<dialog class="lb" aria-label="Zvětšený obrázek"><div class="bar"><b></b><div><button type="button" data-d="-1" aria-label="Předchozí">←</button><button type="button" data-d="1" aria-label="Další">→</button><button type="button" data-x aria-label="Zavřít">✕</button></div></div><img alt=""></dialog>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mb=$('.menu');if(mb)mb.addEventListener('click',()=>{const n=$('nav.nav');n.classList.toggle('open');mb.setAttribute('aria-expanded',n.classList.contains('open'))});
+// zvětšení obrázku (rozklik): data-lb = skupina, data-src, data-cap
+const lb=$('dialog.lb');let grp=[],gi=0;
+const lbShow=i=>{gi=(i+grp.length)%grp.length;const b=grp[gi];$('img',lb).src=b.dataset.src;$('img',lb).alt=b.dataset.cap||'';$('.bar b',lb).textContent=b.dataset.cap||''};
+$$('[data-lb]').forEach(b=>b.addEventListener('click',()=>{grp=$$('[data-lb="'+b.dataset.lb+'"]');lbShow(grp.indexOf(b));lb.showModal()}));
+if(lb){$('[data-x]',lb).addEventListener('click',()=>lb.close());$$('[data-d]',lb).forEach(b=>b.addEventListener('click',()=>lbShow(gi+ +b.dataset.d)));
+  lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+  lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')lbShow(gi+1);if(e.key==='ArrowLeft')lbShow(gi-1)})}
+// seznam vlevo, obrázek a text vpravo
+$$('.split').forEach(sp=>{const bs=$$('.list button',sp);bs.forEach(b=>b.addEventListener('click',()=>{
+  bs.forEach(x=>x.setAttribute('aria-selected',x===b));$$('.pane',sp).forEach(p=>p.hidden=p.id!==b.getAttribute('aria-controls'));
+  history.replaceState(null,'','#'+b.getAttribute('aria-controls'));if(innerWidth<760)$('#'+b.getAttribute('aria-controls')).scrollIntoView()}));
+  const h=location.hash.slice(1),t=bs.find(b=>b.getAttribute('aria-controls')===h);if(t)t.click()});
+</script></body></html>
