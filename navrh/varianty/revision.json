@@ -1,4 +1,5 @@
 {
+  "revision": "20261225b",
   "houses": 21,
   "variants": [
     "a",
@@ -19,7 +20,5 @@
     "150g9z",
     "150g9z_1",
     "84gx15"
-  ],
-  "source_branch": "navrh/ctyri-varianty",
-  "source_commit": "4acbdaa4f3e47e9cf2ec0266257caefc1c89b0a4"
+  ]
 }
