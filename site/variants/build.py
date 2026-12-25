@@ -7,6 +7,7 @@ ROOT=Path(os.environ.get('EKORD_ROOT',Path(__file__).resolve().parents[2]))
 SRC=ROOT/'web3'
 BASE=Path(__file__).resolve().parent
 OUT=Path(os.environ.get('EKORD_OUTPUT',ROOT/'navrh'/'varianty'))
+REV="20261225b"
 DATA=json.loads((BASE/'content.json').read_text())
 HOUSES=DATA['houses']
 VARIANTS=DATA['variants']
@@ -37,10 +38,10 @@ def footer(deep=False):
     <small>EKORD · EKOlogické a EKOnomické Rodinné Domy · Návrh k internímu posouzení. <a href="{pre}../index.html">Porovnat čtyři varianty</a> · <a href="{pre}redakce.html">Redakce</a></small></div></footer>'''
 def head(title,v,deep=False,home=False):
     pre='../' if deep else ''
-    return f'<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Přízemní zděné rodinné domy EKORD navržené Ing. Marianem Grochem pro každý pozemek na míru."><title>{E(title)} | EKORD</title><link rel="stylesheet" href="{pre}web3.css"><link rel="stylesheet" href="{pre}shared.css"><link rel="stylesheet" href="{pre}theme.css"><link rel="stylesheet" href="{pre}corrections.css"></head><body class="variant-{v}'+(' home' if home else '')+'">'
+    return f'<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Přízemní zděné rodinné domy EKORD navržené Ing. Marianem Grochem pro každý pozemek na míru."><title>{E(title)} | EKORD</title><link rel="stylesheet" href="{pre}web3.css?rev={REV}"><link rel="stylesheet" href="{pre}shared.css?rev={REV}"><link rel="stylesheet" href="{pre}theme.css?rev={REV}"><link rel="stylesheet" href="{pre}corrections.css?rev={REV}"></head><body class="variant-{v}'+(' home' if home else '')+'">'
 def page(title,v,main,deep=False,current='',home=False):
     d='../' if deep else ''
-    return head(title,v,deep,home)+nav(deep,current)+'<main>'+main+'</main>'+footer(deep)+DIALOG+f'<script src="{d}site.js" defer></script></body></html>'
+    return head(title,v,deep,home)+nav(deep,current)+'<main>'+main+'</main>'+footer(deep)+DIALOG+f'<script src="{d}site.js?rev={REV}" defer></script></body></html>'
 DIALOG='<dialog class="lb" aria-label="Zvětšený obrázek"><div class="bar"><b></b><div><button type="button" data-d="-1" aria-label="Předchozí">←</button><button type="button" data-d="1" aria-label="Další">→</button><button type="button" data-x aria-label="Zavřít">✕</button></div></div><img alt=""></dialog>'
 def section_head(k,title,lead=''):
     return f'<div class="section-head"><div><p class="eyebrow">{E(k)}</p><h2>{E(title)}</h2></div>'+ (f'<p class="lead">{E(lead)}</p>' if lead else '')+'</div>'
@@ -89,6 +90,7 @@ def original_main(name):
     return re.search(r'<main>(.*?)</main>',t,re.S).group(1)
 def construction(v):
     s=shift_assets(original_main('konstrukce.html'))
+    s=re.sub(r'(Dv06(?:a|b|c)?\.png)(?=")',r'\1?rev='+REV,s)
     s=s.replace('<h1>Konstrukce</h1>','<h1>Konstrukční systém EKORD</h1>')
     return page('Konstrukční systém EKORD',v,s,current='konstrukce.html')
 def gallery(v):
@@ -154,8 +156,8 @@ def build():
                 raise ValueError(f'Nepovolená historická informace v návrhu {v}/{name}')
             (dest/name).write_text(value)
         print(v,len(files),'pages')
-    card=''.join(f'<a href="{v}/"><img src="{E(("enhanced/"+c["hero"]+Path(enhanced(c["hero"])).suffix) if enhanced(c["hero"]) else ("../../web3/img/domy/"+c["hero"]+".jpg"))}" alt=""><div><span>Varianta {v.upper()}</span><h2>{E(c["label"])}</h2><p>{E(c["description"])}</p><b>Otevřít celý web →</b></div></a>' for v,c in VARIANTS.items())
+    card=''.join(f'<a href="{v}/?rev={REV}"><img src="{E(("enhanced/"+c["hero"]+Path(enhanced(c["hero"])).suffix) if enhanced(c["hero"]) else ("../../web3/img/domy/"+c["hero"]+".jpg"))}" alt=""><div><span>Varianta {v.upper()}</span><h2>{E(c["label"])}</h2><p>{E(c["description"])}</p><b>Otevřít celý web →</b></div></a>' for v,c in VARIANTS.items())
     selector=f'''<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>EKORD – čtyři varianty</title><style>*{{box-sizing:border-box}}body{{margin:0;background:#f4f3ef;color:#242b28;font:16px/1.5 system-ui,sans-serif}}main{{max-width:1300px;margin:auto;padding:clamp(20px,5vw,70px)}}h1{{font-size:clamp(36px,6vw,72px);line-height:1.04;margin:12px 0 20px;letter-spacing:-.05em}}p{{max-width:75ch}}img{{display:block;width:100%;height:auto}}.logo{{width:190px;height:auto}}.options{{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:35px}}.options a{{background:white;border:1px solid #dcded7;text-decoration:none;color:inherit;border-radius:8px;overflow:hidden}}.options img{{aspect-ratio:16/9;object-fit:contain;object-position:center;background:#e6e8df}}.options a div{{padding:22px}}.options span{{color:#566a52;font-size:12px;letter-spacing:.13em;text-transform:uppercase}}h2{{margin:6px 0;font-size:27px;line-height:1.15}}b{{display:block;margin-top:18px}}a:focus-visible{{outline:3px solid #43644e}}@media(max-width:700px){{.options{{grid-template-columns:1fr}}}}</style></head><body><main><img class="logo" src="../../img/logo.png" alt="EKORD"><h1>Čtyři pohledy na EKORD.</h1><p>Čtyři celé weby se stejným rozsahem podle zadání autora: 21 vybraných domů, půdorysy, konstrukční detaily, informace, galerie a cesta k domu. Vyberte si vizuální směr.</p><div class="options">{card}</div></main></body></html>'''
     (OUT/'index.html').write_text(selector)
-    (OUT/'revision.json').write_text(json.dumps({'houses':len(HOUSES),'variants':list(VARIANTS),'enhanced':[p.stem for p in sorted((BASE/'enhanced').glob('*')) if p.suffix.lower() in ('.jpg','.png','.webp')]},ensure_ascii=False,indent=2)+'\n')
+    (OUT/'revision.json').write_text(json.dumps({'revision':REV,'houses':len(HOUSES),'variants':list(VARIANTS),'enhanced':[p.stem for p in sorted((BASE/'enhanced').glob('*')) if p.suffix.lower() in ('.jpg','.png','.webp')]},ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':build()
