@@ -8,6 +8,7 @@ SRC=ROOT/'web3'
 BASE=Path(__file__).resolve().parent
 OUT=Path(os.environ.get('EKORD_OUTPUT',ROOT/'navrh'/'varianty'))
 REV="20261225b"
+C_HERO_REV="20261225c2"
 DATA=json.loads((BASE/'content.json').read_text())
 HOUSES=DATA['houses']
 VARIANTS=DATA['variants']
@@ -38,7 +39,8 @@ def footer(deep=False):
     <small>EKORD · EKOlogické a EKOnomické Rodinné Domy · Návrh k internímu posouzení. <a href="{pre}../index.html">Porovnat čtyři varianty</a> · <a href="{pre}redakce.html">Redakce</a></small></div></footer>'''
 def head(title,v,deep=False,home=False):
     pre='../' if deep else ''
-    return f'<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Přízemní zděné rodinné domy EKORD navržené Ing. Marianem Grochem pro každý pozemek na míru."><title>{E(title)} | EKORD</title><link rel="stylesheet" href="{pre}web3.css?rev={REV}"><link rel="stylesheet" href="{pre}shared.css?rev={REV}"><link rel="stylesheet" href="{pre}theme.css?rev={REV}"><link rel="stylesheet" href="{pre}corrections.css?rev={REV}"></head><body class="variant-{v}'+(' home' if home else '')+'">'
+    hero_style=f'<link rel="stylesheet" href="{pre}hero-c2.css?rev={C_HERO_REV}">' if v=='c' and home else ''
+    return f'<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Přízemní zděné rodinné domy EKORD navržené Ing. Marianem Grochem pro každý pozemek na míru."><title>{E(title)} | EKORD</title><link rel="stylesheet" href="{pre}web3.css?rev={REV}"><link rel="stylesheet" href="{pre}shared.css?rev={REV}"><link rel="stylesheet" href="{pre}theme.css?rev={REV}"><link rel="stylesheet" href="{pre}corrections.css?rev={REV}">{hero_style}</head><body class="variant-{v}'+(' home' if home else '')+'">'
 def page(title,v,main,deep=False,current='',home=False):
     d='../' if deep else ''
     return head(title,v,deep,home)+nav(deep,current)+'<main>'+main+'</main>'+footer(deep)+DIALOG+f'<script src="{d}site.js?rev={REV}" defer></script></body></html>'
@@ -49,11 +51,17 @@ def home(v):
     cfg=VARIANTS[v];hslug=cfg['hero']; hero_h=next(h for h in HOUSES if h['slug']==hslug)
     hero_list=[hslug]+[x for x in cfg['hero_more'] if x!=hslug]
     hdata=json.dumps([{'src':image_path(k),'caption':caption(k),'href':'dum/'+k+'.html'} for k in hero_list],ensure_ascii=False).replace('<','\\u003c')
-    hero=f'''<section class="home-hero wrap" id="uvod" aria-label="Úvod">
-    <div class="hero-copy"><p class="eyebrow">EKORD · Ing. Marian Groch · Autorská architektura a konstrukce</p><h1>{E(cfg['headline'])}</h1>
-    <p class="lead">{E(DATA['intro'])}</p><div class="hero-actions">{button("Prohlédnout domy","#domy")}{button("Nezávazná konzultace","chcete-ekord.html","ghost")}</div></div>
-    <figure class="hero-visual"><a id="hero-href" href="dum/{hslug}.html"><img id="hero-image" src="{E(image_path(hslug))}" alt="{E(caption(hslug))}" fetchpriority="high"></a><figcaption><span id="hero-caption">{E(caption(hslug))}</span><span class="hero-controls"><button type="button" id="prev-hero" aria-label="Předchozí dům">←</button><button type="button" id="next-hero" aria-label="Další dům">→</button></span></figcaption></figure>
-    <script type="application/json" id="hero-data">{hdata}</script></section>'''
+    hero_head=f'<p class="eyebrow">EKORD · Ing. Marian Groch · Autorská architektura a konstrukce</p><h1>{E(cfg["headline"])}</h1>'
+    hero_right=f'<p class="lead">{E(DATA["intro"])}</p><div class="hero-actions">{button("Prohlédnout domy","#domy")}{button("Nezávazná konzultace","chcete-ekord.html","ghost")}</div>'
+    # C2: leading image is full-frame with an editorial heading and intro over it.
+    hero_copy=f'<div class="hero-head">{hero_head}</div><div class="hero-right">{hero_right}</div>' if v=='c' else hero_head+'\n    '+hero_right
+    # Blurred edge fill sits behind the full, sharp image; it handles mismatched viewport ratios.
+    c_bleed='<div class="hero-bleed" aria-hidden="true"></div>' if v=='c' else ''
+    c_script='''<script>(()=>{const img=document.getElementById('hero-image'),bleed=document.querySelector('.hero-bleed');if(!img||!bleed)return;const sync=()=>bleed.style.setProperty('--hero-bleed','url('+JSON.stringify(img.src)+')');sync();new MutationObserver(sync).observe(img,{attributes:true,attributeFilter:['src']});})();</script>''' if v=='c' else ''
+    hero=f'''<section class="home-hero wrap{' hero-c2' if v=='c' else ''}" id="uvod" aria-label="Úvod">
+    <div class="hero-copy">{hero_copy}</div>
+    <figure class="hero-visual">{c_bleed}<a id="hero-href" href="dum/{hslug}.html"><img id="hero-image" src="{E(image_path(hslug))}" alt="{E(caption(hslug))}" fetchpriority="high"></a><figcaption><span id="hero-caption">{E(caption(hslug))}</span><span class="hero-controls"><button type="button" id="prev-hero" aria-label="Předchozí dům">←</button><button type="button" id="next-hero" aria-label="Další dům">→</button></span></figcaption></figure>
+    <script type="application/json" id="hero-data">{hdata}</script>{c_script}</section>'''
     proof='<section class="proof wrap" aria-label="Zkušenosti">'+''.join(f'<div class="proof-item"><b>{E(x[0])}</b><span>{E(x[1])}</span></div>' for x in DATA['proof'])+'</section>'
     features='<section class="home-section wrap" id="princip">'+section_head('Architektura','Architektonické řešení EKORD','Přízemní, zděné domy s výhledem z obytných pokojů do zeleně zahrady.')+'<div class="home-features">'+''.join(f'<article class="feature"><span class="feature-num">{i+1:02d}</span><h3>{E(x[0])}</h3><p>{E(x[1])}</p></article>' for i,x in enumerate(DATA['features']))+'</div><div class="section-actions">'+button('Více o architektonickém řešení','o-domech.html','ghost')+'</div></section>'
     story=f'''<section class="home-section wrap home-story" id="autor"><figure class="story-image"><img src="{asset('img/ilu/vyhled.jpg')}" alt="Výhled z domu EKORD do zeleně zahrady" loading="lazy"><figcaption>Výhled z domu je součástí návrhu.</figcaption></figure>
@@ -146,6 +154,7 @@ def build():
             shutil.copy2(BASE/file,dest/file)
         shutil.copy2(SRC/'web3.css',dest/'web3.css')
         shutil.copy2(BASE/'themes'/(v+'.css'),dest/'theme.css')
+        if v=='c':shutil.copy2(BASE/'themes'/'c-hero.css',dest/'hero-c2.css')
         files={'index.html':home(v),'o-domech.html':tabs(v,'Architektonické řešení EKORD',DATA['about_lead'],DATA['about'],'o-domech.html'),
                'chcete-ekord.html':tabs(v,'Chcete EKORD?',DATA['process_lead'],DATA['process'],'chcete-ekord.html'),
                'informace.html':tabs(v,'Informace',DATA['info_lead'],DATA['info'],'informace.html'),
@@ -156,7 +165,7 @@ def build():
                 raise ValueError(f'Nepovolená historická informace v návrhu {v}/{name}')
             (dest/name).write_text(value)
         print(v,len(files),'pages')
-    card=''.join(f'<a href="{v}/?rev={REV}"><img src="{E(("enhanced/"+c["hero"]+Path(enhanced(c["hero"])).suffix) if enhanced(c["hero"]) else ("../../web3/img/domy/"+c["hero"]+".jpg"))}" alt=""><div><span>Varianta {v.upper()}</span><h2>{E(c["label"])}</h2><p>{E(c["description"])}</p><b>Otevřít celý web →</b></div></a>' for v,c in VARIANTS.items())
+    card=''.join(f'<a href="{v}/?rev={C_HERO_REV if v=="c" else REV}"><img src="{E(("enhanced/"+c["hero"]+Path(enhanced(c["hero"])).suffix) if enhanced(c["hero"]) else ("../../web3/img/domy/"+c["hero"]+".jpg"))}" alt=""><div><span>Varianta {v.upper()}</span><h2>{E(c["label"])}</h2><p>{E(c["description"])}</p><b>Otevřít celý web →</b></div></a>' for v,c in VARIANTS.items())
     selector=f'''<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>EKORD – čtyři varianty</title><style>*{{box-sizing:border-box}}body{{margin:0;background:#f4f3ef;color:#242b28;font:16px/1.5 system-ui,sans-serif}}main{{max-width:1300px;margin:auto;padding:clamp(20px,5vw,70px)}}h1{{font-size:clamp(36px,6vw,72px);line-height:1.04;margin:12px 0 20px;letter-spacing:-.05em}}p{{max-width:75ch}}img{{display:block;width:100%;height:auto}}.logo{{width:190px;height:auto}}.options{{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:35px}}.options a{{background:white;border:1px solid #dcded7;text-decoration:none;color:inherit;border-radius:8px;overflow:hidden}}.options img{{aspect-ratio:16/9;object-fit:contain;object-position:center;background:#e6e8df}}.options a div{{padding:22px}}.options span{{color:#566a52;font-size:12px;letter-spacing:.13em;text-transform:uppercase}}h2{{margin:6px 0;font-size:27px;line-height:1.15}}b{{display:block;margin-top:18px}}a:focus-visible{{outline:3px solid #43644e}}@media(max-width:700px){{.options{{grid-template-columns:1fr}}}}</style></head><body><main><img class="logo" src="../../img/logo.png" alt="EKORD"><h1>Čtyři pohledy na EKORD.</h1><p>Čtyři celé weby se stejným rozsahem podle zadání autora: 21 vybraných domů, půdorysy, konstrukční detaily, informace, galerie a cesta k domu. Vyberte si vizuální směr.</p><div class="options">{card}</div></main></body></html>'''
     (OUT/'index.html').write_text(selector)
     (OUT/'revision.json').write_text(json.dumps({'revision':REV,'houses':len(HOUSES),'variants':list(VARIANTS),'enhanced':[p.stem for p in sorted((BASE/'enhanced').glob('*')) if p.suffix.lower() in ('.jpg','.png','.webp')]},ensure_ascii=False,indent=2)+'\n')

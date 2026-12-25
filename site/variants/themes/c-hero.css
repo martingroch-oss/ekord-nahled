@@ -1,0 +1,117 @@
+/* C2 approved: an editorial composition over a complete, uncropped photograph.
+   Loaded only on the C home page, after the common correction stylesheet. */
+.variant-c.home header.top .wrap{max-width:none;padding-inline:clamp(20px,3.5vw,70px)}
+.variant-c .hero-c2.home-hero{
+  position:relative;display:block;width:100%;max-width:none;margin:0;padding:0;
+  height:calc(100vh - 85px);height:calc(100svh - 85px);min-height:440px;
+  background:#102a31;color:var(--white);overflow:hidden;
+}
+.variant-c .hero-c2 .hero-visual{
+  position:absolute;inset:0;display:block;margin:0;min-height:0;
+  background:#102a31;aspect-ratio:auto!important;
+}
+.variant-c .hero-c2 .hero-visual>a{
+  position:absolute;inset:0;display:block;width:100%;height:100%;
+}
+.variant-c .hero-c2 .hero-visual>a::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(8,28,33,.61),rgba(8,28,33,.12) 25%,transparent 42%);
+}
+.variant-c .hero-c2 .hero-visual img{
+  position:absolute!important;inset:0;width:100%;height:100%!important;
+  max-width:none;max-height:none;object-fit:contain!important;object-position:center!important;
+  background:#102a31;aspect-ratio:auto!important;
+}
+.variant-c .hero-c2 .hero-copy{
+  position:absolute;z-index:2;left:clamp(24px,3.625vw,76px);right:clamp(24px,3.625vw,76px);top:18px;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(42px,6.25vw,100px);
+  align-items:start;padding:0;min-width:0;color:var(--white);pointer-events:none;
+  text-shadow:0 2px 8px #081c21aa;
+}
+.variant-c .hero-c2 .hero-copy .eyebrow{
+  color:#e3eacb;margin:0 0 7px;font-size:11px;font-weight:650;letter-spacing:.16em;line-height:1.35;
+}
+.variant-c .hero-c2 .hero-head h1{
+  color:var(--white);font-size:clamp(44px,4.125vw,84px);font-weight:500;letter-spacing:-.052em;
+  max-width:16ch;line-height:.98;margin:0;
+}
+.variant-c .hero-c2 .hero-right{min-width:0;padding-top:22px;pointer-events:auto}
+.variant-c .hero-c2 .hero-right .lead{
+  color:var(--white);max-width:65ch;font-size:clamp(15px,1vw,18px);font-weight:400;
+  line-height:1.35;margin:0 0 10px;
+}
+.variant-c .hero-c2 .hero-actions{gap:10px;margin:0;text-shadow:none}
+.variant-c .hero-c2 .hero-actions .btn{
+  min-height:36px;padding:0 15px;height:36px;font-size:13px;font-weight:650;gap:12px;
+}
+.variant-c .hero-c2 .hero-actions .btn.ghost{
+  background:rgba(15,35,31,.18);border-color:rgba(255,255,255,.72);color:var(--white);
+}
+.variant-c .hero-c2 .hero-actions .btn.ghost:hover{background:#345047}
+.variant-c.home .hero-c2 .hero-visual figcaption{
+  position:absolute!important;inset:auto 25px 22px auto;z-index:3;display:flex;align-items:center;
+  gap:8px;max-width:calc(100% - 50px)!important;margin:0!important;padding:0;background:transparent;
+  color:#fff;font-size:11px;line-height:1.35;
+}
+.variant-c .hero-c2 #hero-caption{padding:10px 12px;background:#152c29aa}
+.variant-c .hero-c2 .hero-controls{gap:8px}
+.variant-c .hero-c2 .hero-controls button{
+  width:37px;height:37px;display:grid;place-items:center;background:var(--paper);color:var(--dark);
+  border:0;font-size:18px;line-height:1;
+}
+.variant-c .hero-c2 .hero-controls button:hover{background:var(--accent)}
+.variant-c .hero-c2 a:focus-visible,.variant-c .hero-c2 button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (min-width:851px) and (max-width:1100px){
+  .variant-c .hero-c2.home-hero{height:calc(100svh - 73px)}
+  .variant-c .hero-c2 .hero-copy{column-gap:28px;top:15px}
+  .variant-c .hero-c2 .hero-head h1{font-size:clamp(35px,4.6vw,49px)}
+  .variant-c .hero-c2 .hero-copy .eyebrow{font-size:9px}
+  .variant-c .hero-c2 .hero-right{padding-top:16px}
+  .variant-c .hero-c2 .hero-actions .btn{min-height:38px;height:auto;padding:7px 12px}
+}
+/* Portrait and narrow devices: the title uses a dark sky/gradient area, then the
+   complete image, the original caption/controls and the full introduction.
+   No image is cut to squeeze it around the longer mobile text. */
+@media (max-width:850px){
+  .variant-c .hero-c2.home-hero{display:grid;grid-template-columns:minmax(0,1fr);gap:0;min-height:0;height:auto}
+  .variant-c .hero-c2 .hero-copy{display:contents}
+  .variant-c .hero-c2 .hero-head{
+    position:absolute;z-index:2;top:20px;left:clamp(20px,4vw,36px);right:clamp(20px,4vw,36px);
+    color:var(--white);pointer-events:none;text-shadow:0 2px 8px #081c21aa;
+  }
+  .variant-c .hero-c2 .hero-head h1{font-size:clamp(34px,6.5vw,54px);max-width:19ch;line-height:1.02}
+  .variant-c .hero-c2 .hero-copy .eyebrow{font-size:10px;max-width:58ch;line-height:1.4;margin-bottom:8px}
+  .variant-c .hero-c2 .hero-visual{position:relative;inset:auto;grid-row:1;display:grid;grid-template-rows:auto auto;background:var(--dark)}
+  .variant-c .hero-c2 .hero-visual>a{
+    position:relative;inset:auto;display:block;height:calc(clamp(174px,61vw,460px) + 108px);
+    background:var(--dark);
+  }
+  .variant-c .hero-c2 .hero-visual img{top:108px;bottom:0;height:calc(100% - 108px)!important;object-position:center bottom!important;background:var(--dark)}
+  .variant-c .hero-c2 .hero-visual>a::after{background:linear-gradient(180deg,rgba(17,44,41,0) 22%,rgba(17,44,41,.35) 31%,transparent 45%)}
+  .variant-c.home .hero-c2 .hero-visual figcaption{position:relative!important;inset:auto;max-width:none!important;padding:8px 20px;justify-content:space-between;background:var(--dark)}
+  .variant-c .hero-c2 #hero-caption{padding:0;background:transparent;max-width:calc(100% - 102px)}
+  .variant-c .hero-c2 .hero-controls button{width:44px;height:44px}
+  .variant-c .hero-c2 .hero-right{grid-row:2;padding:18px clamp(20px,4vw,36px) 25px;background:var(--dark);color:var(--white)}
+  .variant-c .hero-c2 .hero-right .lead{font-size:16px;line-height:1.45;margin-bottom:16px}
+  .variant-c .hero-c2 .hero-actions .btn{height:auto;min-height:44px;padding:9px 13px}
+}
+@media (max-width:360px){
+  .variant-c .hero-c2 .hero-head h1{font-size:31px}
+  .variant-c .hero-c2 .hero-visual>a{height:calc(clamp(174px,61vw,460px) + 125px)}
+  .variant-c .hero-c2 .hero-visual img{top:125px;height:calc(100% - 125px)!important}
+}
+/* At other viewport/photo ratios the sharp image stays entirely visible, while
+   a restrained defocused extension makes the margins feel like one composition. */
+.variant-c .hero-c2 .hero-bleed{position:absolute;inset:-28px;background-image:var(--hero-bleed);background-size:cover;background-position:center;filter:blur(22px) brightness(.46);pointer-events:none}
+.variant-c .hero-c2 .hero-visual>a{background:transparent}
+.variant-c .hero-c2 .hero-visual img{background:transparent}
+.variant-c .hero-c2 .hero-visual>a::after{background:linear-gradient(180deg,rgba(8,28,33,.66),rgba(8,28,33,.28) 25%,transparent 42%)}
+@media (max-width:850px){
+ .variant-c .hero-c2 .hero-visual{justify-content:stretch;grid-template-columns:minmax(0,1fr);width:100%;overflow:hidden}
+ .variant-c .hero-c2 .hero-bleed{display:none}
+ .variant-c .hero-c2 .hero-visual>a{background:var(--dark)}
+ .variant-c .hero-c2 .hero-visual img{background:var(--dark)}
+ .variant-c .hero-c2 .hero-visual>a::after{background:linear-gradient(180deg,rgba(17,44,41,0) 22%,rgba(17,44,41,.35) 31%,transparent 45%)}
+}
+/* Keep the sky directly behind the headline even on taller desktop windows. */
+@media (min-width:851px){.variant-c .hero-c2 .hero-visual img{object-position:center top!important}}
