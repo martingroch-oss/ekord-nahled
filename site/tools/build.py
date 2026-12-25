@@ -103,13 +103,23 @@ s = s.replace("{{HERO_SLIDES}}", "\n".join(
     % (h["slug"], cap_of(h), ' class="on"' if k == 0 else "", "src" if k == 0 else "data-src", img, esc(h["title"]),
        ' fetchpriority="high"' if k == 0 else "") for k, (h, img) in enumerate(slides)))
 s = s.replace("{{HERO_CAP}}", '<a href="dum/%s.html">%s</a>' % (slides[0][0]["slug"], cap_of(slides[0][0])) if slides else "")
-# pod úvodem: všechny domy jako malé obrázky, podle plochy; každý vede na stránku domu
+# Úvod: tři reprezentativní návrhy, vždy z aktuálních dat redakce.
+# Skryté domy se neukážou ani na úvodu, náhradu vybíráme z dostupných návrhů.
+featured_slugs = ("104g29-flexi", "174g54", "211a14")
+by_slug = {h["slug"]: h for h in CAT}
+featured = [by_slug[k] for k in featured_slugs if k in by_slug]
+for h in CAT:
+    if len(featured) >= 3:
+        break
+    if h not in featured:
+        featured.append(h)
 def _house(h):
-    f, kind = _cat.thumb_of(h)
-    im = '<img src="%s" alt=""%s loading="lazy">' % (f, ' class="plan"' if kind == "plan" else "") if f else ""
-    return ('    <li><a href="dum/%s.html"><div class="im">%s</div><b>%s</b><span>%d m²</span></a></li>'
-            % (h["slug"], im, esc(h["title"]), h["m2"]))
-s = s.replace("{{HOUSES}}", "\n".join(_house(h) for h in CAT))
+    photos = [f for f in h.get("photo_files", []) if os.path.isfile(os.path.join(H, f))]
+    f, kind = (photos[0], "foto") if photos else _cat.thumb_of(h)
+    im = '<img src="%s" alt="%s"%s loading="lazy">' % (esc(f), esc("Dům " + h["title"]), ' class="plan"' if kind == "plan" else "") if f else ""
+    return ('<li><a href="dum/%s.html"><div class="im">%s</div><div class="card-title"><b>EKORD %s</b><span class="card-arrow" aria-hidden="true">↗</span></div><span>%d m² · Detail a půdorys</span></a></li>'
+            % (esc(h["slug"]), im, esc(h["title"]), h["m2"]))
+s = s.replace("{{HOUSES}}", "\n".join(_house(h) for h in featured))
 # F120: video v úvodu a průlet, jakmile jsou vyrenderované; jinak obrázek a krátký průlet
 ex = lambda f: os.path.exists(os.path.join(H, f))
 s = s.replace("{{HERO_VIDEO}}", '<video muted loop playsinline autoplay preload="auto" poster="img/terasa_zlata.jpg" src="3d/hero.mp4" aria-hidden="true"></video>' if ex("3d/hero.mp4") else "")

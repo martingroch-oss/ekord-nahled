@@ -280,7 +280,7 @@ def render_of(h):
 
 # ---------------------------------------------------------------- stránky
 CSS = """
-:root{--bg:#FFFFFF;--bg-2:#F3F3F1;--ink:#111111;--ink-2:#4A4A4A;--mute:#737373;--line:#E2E2DF;
+:root{--bg:#F6F5F0;--bg-2:#E9ECE3;--ink:#253A32;--ink-2:#48564C;--mute:#58645B;--line:#D6D9CD;
   --sans:"Inter Variable",Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;--m:clamp(20px,5vw,88px);--max:1440px;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -289,7 +289,7 @@ img,svg{display:block;max-width:100%}
 a{color:inherit}
 :focus-visible{outline:1.5px solid currentColor;outline-offset:3px}
 .wrap{padding-inline:var(--m);max-width:var(--max);margin-inline:auto}
-h1,h2,h3{font-weight:300}
+h1,h2,h3{font-weight:500}
 h1{font-size:clamp(40px,6vw,96px);line-height:.98;letter-spacing:-.04em}
 h2{font-size:clamp(28px,3.4vw,52px);line-height:1.05;letter-spacing:-.035em}
 h3{font-size:clamp(20px,1.7vw,25px);line-height:1.25;letter-spacing:-.015em;font-weight:400}
@@ -298,12 +298,12 @@ p{max-width:62ch;text-wrap:pretty}
 .eyebrow a{text-decoration:none}.eyebrow a:hover{text-decoration:underline}
 .lead{font-size:clamp(18px,1.4vw,21px);color:var(--ink-2)}
 .btn{display:inline-flex;align-items:center;gap:14px;min-height:50px;padding:0 24px;font:500 15px/1 var(--sans);text-decoration:none;background:var(--ink);color:#fff}
-.btn:hover{background:#333}
+.btn:hover{background:#3A5143}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px currentColor}.btn.ghost:hover{background:var(--bg-2)}
-.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.2) blur(14px);-webkit-backdrop-filter:saturate(1.2) blur(14px);box-shadow:0 1px 0 var(--line)}
+.top{position:sticky;top:0;z-index:50;background:rgba(246,245,240,.97);backdrop-filter:saturate(1.2) blur(14px);-webkit-backdrop-filter:saturate(1.2) blur(14px);box-shadow:0 1px 0 var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand img{width:40px;filter:grayscale(1) contrast(1.1)}
+.brand img{width:40px}
 .brand b{font:500 17px/1 var(--sans);letter-spacing:.12em}
 .nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,34px)}
 .nav a{white-space:nowrap}.nav a:not(.btn){text-decoration:none;font-size:15px}
@@ -326,7 +326,7 @@ p{max-width:62ch;text-wrap:pretty}
 .grid .pl{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;margin-bottom:14px;overflow:hidden}
 .grid .pl img{max-height:100%;object-fit:contain}
 .grid .pl img.raster{mix-blend-mode:multiply}
-.grid .pl img.photo{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.grid .pl img.photo{width:100%;height:100%;object-fit:cover}
 .grid b{display:block;font-size:19px;font-weight:400;letter-spacing:-.01em}
 .grid span{display:block;font-size:13px;color:var(--mute);line-height:1.45;margin-top:2px}
 .foot{margin-top:clamp(80px,10vw,150px);padding-block:48px;border-top:1px solid var(--line);font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
@@ -372,7 +372,7 @@ HEAD = """<!doctype html>
 <title>%s</title>
 <meta name="description" content="%s">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#f6f5f0">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.0.16/index.css">
 <link rel="icon" href="%simg/znak.svg">
 <style>%s</style>
@@ -396,8 +396,8 @@ SHOW_3D = False   # 3D prohlídka (procházka, model, 360°, průlet) je vypnut�
 TXT = {}          # texty z redakce (content/uvod.json), nastaví build.py
 MENU = None       # horní lišta z redakce (content/menu.json), nastaví build.py
 TX_FIELDS = []    # pole pro redakci: klíč, část webu, značka, výchozí text
-MENU_SUB = [dict(text="Dům 182j47", href="index.html", desktop=True), dict(text="Všechny domy", href="domy.html"),
-            dict(text="Napsat", href="index.html#kontakt", button=True)]
+MENU_SUB = [dict(text="Úvod", href="index.html", desktop=True), dict(text="Katalog domů", href="domy.html"),
+            dict(text="Kontakt", href="index.html#kontakt", button=True)]
 
 
 def tx(key, default, section, tag="p"):
@@ -446,12 +446,15 @@ def esc(t):
 def tile(h, pre=""):
     p = h.get("plan")
     sub = "%d m²" % h["m2"] + (" · " + h["persons"] if h.get("persons") else "")
-    if p and p["kind"] == "svg":
-        im = '<img src="%s%s" alt="Půdorys domu %s" loading="lazy">' % (pre, p["thumb"], esc(h["title"]))
+    # Katalog je fotograficky orientovaný; půdorys zůstává na detailu domu.
+    # Původní galerie obsahuje fotografie i vizualizace, neoznačujeme je všechny za realizace.
+    photos = [f for f in h.get("photo_files", []) if os.path.isfile(os.path.join(H, f))]
+    if photos:
+        im = '<img class="photo" src="%s%s" alt="Dům %s – obrázek z galerie" loading="lazy">' % (pre, esc(photos[0]), esc(h["title"]))
+    elif p and p["kind"] == "svg":
+        im = '<img src="%s%s" alt="Půdorys domu %s" loading="lazy">' % (pre, esc(p["thumb"]), esc(h["title"]))
     elif p:
-        im = '<img class="raster" src="%s%s" alt="Původní výkres domu %s" loading="lazy">' % (pre, p["thumb"], esc(h["title"]))
-    elif h.get("photo_files"):
-        im = '<img class="photo" src="%s%s" alt="Dům %s" loading="lazy">' % (pre, h["photo_files"][0], esc(h["title"]))
+        im = '<img class="raster" src="%s%s" alt="Původní výkres domu %s" loading="lazy">' % (pre, esc(p["thumb"]), esc(h["title"]))
     else:
         im = ""
     return ('<li><a href="%sdum/%s.html"><div class="pl">%s</div><b>%s</b><span>%s</span></a></li>'

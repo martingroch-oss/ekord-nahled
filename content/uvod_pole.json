@@ -9,164 +9,134 @@
   "key": "Úvod.h11",
   "section": "Úvod",
   "tag": "h1",
-  "default": "Přízemní domy\npro konkrétní\npozemek",
+  "default": "Domy pro život.\nV srdci zahrady.",
   "lines": true
  },
  {
-  "key": "domy.h21",
-  "section": "Všechny domy",
-  "tag": "h2",
-  "default": "Všechny domy EKORD"
+  "key": "Úvod.p2",
+  "section": "Úvod",
+  "tag": "p",
+  "default": "Individuální rodinné domy, navržené s ohledem na pozemek, slunce a život jejich obyvatel."
  },
  {
   "key": "Jak navrhujeme.p1",
   "section": "Jak navrhujeme",
   "tag": "p",
-  "default": "Dům začíná pozemkem: odkud svítí slunce, kam je vidět a kde je klid. Teprve potom kreslíme pokoje."
+  "default": "Dům začíná pozemkem, ne katalogem."
  },
  {
   "key": "Jak navrhujeme.p2",
   "section": "Jak navrhujeme",
   "tag": "p",
-  "default": "Přízemní domy, které se dobře užívají i za třicet let"
+  "default": "Kam svítí slunce? Kde je klid a odkud je nejhezčí výhled? Teprve potom vzniká půdorys, který je pro konkrétní rodinu a místo."
+ },
+ {
+  "key": "domy.p1",
+  "section": "Všechny domy",
+  "tag": "p",
+  "default": "Vybrané návrhy"
+ },
+ {
+  "key": "domy.h21",
+  "section": "Všechny domy",
+  "tag": "h2",
+  "default": "Najděte svůj typ domu"
+ },
+ {
+  "key": "domy.p2",
+  "section": "Všechny domy",
+  "tag": "p",
+  "default": "Od kompaktního přízemního domu až po velkorysé vícegenerační bydlení. Každý návrh lze upravit."
  },
  {
   "key": "den.p1",
   "section": "Den v domě",
   "tag": "p",
-  "default": "Dopoledne"
+  "default": "Filozofie EKORD"
  },
  {
   "key": "den.h21",
   "section": "Den v domě",
   "tag": "h2",
-  "default": "Kuchyně, která se dívá do zahrady"
+  "default": "Prostor není jen uvnitř domu."
  },
  {
   "key": "den.p2",
   "section": "Den v domě",
   "tag": "p",
-  "default": "Kdo vaří, stojí čelem do pokoje, ne ke zdi. Slunce sem padá okny od terasy a posouvá se po podlaze, jak jde den."
+  "default": "Obytné pokoje otevíráme do zahrady. Z terasy vzniká další místo pro každodenní život, chráněné před pohledy a podle dispozice také před větrem."
+ },
+ {
+  "key": "den.h31",
+  "section": "Den v domě",
+  "tag": "h3",
+  "default": "Jedno podlaží"
  },
  {
   "key": "den.p3",
   "section": "Den v domě",
   "tag": "p",
-  "default": "Odpoledne"
+  "default": "Typické domy EKORD mají obytné místnosti na jednom podlaží. Bez zbytečných překážek a chodeb."
  },
  {
-  "key": "den.h22",
+  "key": "den.h32",
   "section": "Den v domě",
-  "tag": "h2",
-  "default": "Knihovna a místo na čtení"
+  "tag": "h3",
+  "default": "Soukromí i výhled"
  },
  {
   "key": "den.p4",
   "section": "Den v domě",
   "tag": "p",
-  "default": "Police od podlahy ke stropu jsou vestavěné. Pohovka stojí tak, aby z ní bylo vidět ven a nikdo neseděl zády k oknu."
+  "default": "Orientace místností, rozvržení oken a poloha terasy respektují okolí i potřeby rodiny."
+ },
+ {
+  "key": "den.h33",
+  "section": "Den v domě",
+  "tag": "h3",
+  "default": "Promyšlený celek"
  },
  {
   "key": "den.p5",
   "section": "Den v domě",
   "tag": "p",
-  "default": "Venku"
- },
- {
-  "key": "den.h23",
-  "section": "Den v domě",
-  "tag": "h2",
-  "default": "Terasa v závětří"
- },
- {
-  "key": "den.p6",
-  "section": "Den v domě",
-  "tag": "p",
-  "default": "Leží mezi křídly domu, chráněná před větrem i pohledy od sousedů. Z obývacího pokoje se na ni vychází bez schodu."
- },
- {
-  "key": "den.p7",
-  "section": "Den v domě",
-  "tag": "p",
-  "default": "Večer"
- },
- {
-  "key": "den.h24",
-  "section": "Den v domě",
-  "tag": "h2",
-  "default": "Návrat domů"
- },
- {
-  "key": "den.p8",
-  "section": "Den v domě",
-  "tag": "p",
-  "default": "Vstup je z ulice, obytné pokoje na druhé straně, u zahrady. Celý dům je na jednom podlaží, bez jediného schodu."
+  "default": "Kompaktní tvar, vlastní konstrukční systém a střecha s přesahem patří k charakteristickým prvkům EKORD."
  },
  {
   "key": "vyhledy.p1",
   "section": "Výhledy",
   "tag": "p",
-  "default": "Půdorys"
+  "default": "Konstrukční systém"
  },
  {
   "key": "vyhledy.h21",
   "section": "Výhledy",
   "tag": "h2",
-  "default": "Kam je odkud vidět"
+  "default": "Promyšlený půdorys. Chytrá střecha."
  },
  {
   "key": "vyhledy.p2",
   "section": "Výhledy",
   "tag": "p",
-  "default": "Výhledy kreslíme z míst, kde lidé v domě opravdu tráví čas: od stolu, z gauče a křesel, z postele, od linky. Vyberte místo, nebo klepněte na tečku."
+  "default": "V návrhu se spojují architektura, konstrukce a vztah domu ke zahradě. Půdorysy nejsou neměnné typové projekty; jsou základem pro individuální řešení."
  },
  {
   "key": "slunce.p1",
   "section": "Slunce a přesah střechy",
   "tag": "p",
-  "default": "Řez oknem do zahrady"
+  "default": "Světlo a stín"
  },
  {
   "key": "slunce.h21",
   "section": "Slunce a přesah střechy",
   "tag": "h2",
-  "default": "V zimě slunce dovnitř, v létě ne"
- },
- {
-  "key": "slunce.h31",
-  "section": "Slunce a přesah střechy",
-  "tag": "h3",
-  "default": "Málo ploch, které chladnou"
+  "default": "Slunce v zimě. Stín v létě."
  },
  {
   "key": "slunce.p2",
   "section": "Slunce a přesah střechy",
   "tag": "p",
-  "default": "Kompaktní tvar a valbová střecha bez složitých detailů. Dům se levně vytápí a snadno udržuje."
- },
- {
-  "key": "slunce.h32",
-  "section": "Slunce a přesah střechy",
-  "tag": "h3",
-  "default": "Jedno podlaží"
- },
- {
-  "key": "slunce.p3",
-  "section": "Slunce a přesah střechy",
-  "tag": "p",
-  "default": "Bez schodů a bez chodeb navíc. Dům vyhovuje rodině s dětmi i lidem v penzi, a proto si drží hodnotu."
- },
- {
-  "key": "slunce.h33",
-  "section": "Slunce a přesah střechy",
-  "tag": "h3",
-  "default": "Ověřená konstrukce"
- },
- {
-  "key": "slunce.p4",
-  "section": "Slunce a přesah střechy",
-  "tag": "p",
-  "default": "Konstrukční systém EKORD a patentovaná valbová střecha. Podle nich stojí stovky domů na klíč i svépomocí."
+  "default": "Přesah střechy do zahrady je součástí návrhu. Vztah oken, orientace pozemku a sezónního pohybu slunce se řeší společně pro konkrétní dům."
  },
  {
   "key": "postaveno.p1",
@@ -178,31 +148,37 @@
   "key": "postaveno.h21",
   "section": "Postavené domy",
   "tag": "h2",
-  "default": "Tak to vypadá postavené"
+  "default": "Domy, ve kterých se žije."
+ },
+ {
+  "key": "postaveno.p2",
+  "section": "Postavené domy",
+  "tag": "p",
+  "default": "Skutečné domy, různé pozemky, materiály a zahrady. Stejná pozornost věnovaná každému místu."
  },
  {
   "key": "postup.p1",
   "section": "Jak pracujeme",
   "tag": "p",
-  "default": "Postup"
+  "default": "Spolupráce"
  },
  {
   "key": "postup.h21",
   "section": "Jak pracujeme",
   "tag": "h2",
-  "default": "Od první zprávy ke stavebnímu povolení"
+  "default": "Od místa k vašemu domu."
  },
  {
   "key": "postup.h31",
   "section": "Jak pracujeme",
   "tag": "h3",
-  "default": "Zpráva"
+  "default": "Kontakt"
  },
  {
   "key": "postup.p2",
   "section": "Jak pracujeme",
   "tag": "p",
-  "default": "Napíšete pár vět o pozemku a o tom, kdo bude v domě bydlet."
+  "default": "Napište nám o pozemku a o tom, jak chcete bydlet."
  },
  {
   "key": "postup.h32",
@@ -214,61 +190,79 @@
   "key": "postup.p3",
   "section": "Jak pracujeme",
   "tag": "p",
-  "default": "Projdeme pozemek: slunce, výhledy, příjezd a sousedy."
+  "default": "Projdeme možnosti pozemku, vaše představy a potřeby."
  },
  {
   "key": "postup.h33",
   "section": "Jak pracujeme",
   "tag": "h3",
-  "default": "Dům na míru"
+  "default": "Individuální návrh"
  },
  {
   "key": "postup.p4",
   "section": "Jak pracujeme",
   "tag": "p",
-  "default": "Půdorys, střecha, pohledy a vizualizace. V ceně jsou až tři varianty."
+  "default": "Vznikne půdorys, pohledy a řešení domu v jeho okolí."
  },
  {
   "key": "postup.h34",
   "section": "Jak pracujeme",
   "tag": "h3",
-  "default": "Povolení"
+  "default": "Projekt a stavba"
  },
  {
   "key": "postup.p5",
   "section": "Jak pracujeme",
   "tag": "p",
-  "default": "Statiku, instalace, tepelnou techniku a požární řešení zpracuje autorizovaný projektant."
+  "default": "Na návrh naváže projektová dokumentace a realizace podle zvoleného postupu."
  },
  {
   "key": "autor.p1",
   "section": "O autorovi",
   "tag": "p",
-  "default": "Navrhuji přízemní rodinné domy a vyvinul jsem pro ně vlastní konstrukční systém a patentovanou konstrukci valbové střechy. Jsem stavební inženýr, takže každý návrh rovnou počítá s tím, jak se dům postaví."
+  "default": "O autorovi"
  },
  {
-  "key": "kontakt.h21",
-  "section": "Kontakt",
+  "key": "autor.h21",
+  "section": "O autorovi",
   "tag": "h2",
-  "default": "Napište mi o svém pozemku"
+  "default": "Ing. Marian Groch"
+ },
+ {
+  "key": "autor.p2",
+  "section": "O autorovi",
+  "tag": "p",
+  "default": "Navrhuji rodinné domy a vyvinul jsem pro ně vlastní konstrukční systém a konstrukci střechy. Jsem stavební inženýr, takže každý návrh počítá s tím, jak se dům skutečně postaví."
+ },
+ {
+  "key": "autor.p3",
+  "section": "O autorovi",
+  "tag": "p",
+  "default": "Pro realizaci domů na klíč spolupracuje EKORD také s Ondřejem Klavíkem a jeho týmem Bungalovy."
  },
  {
   "key": "kontakt.p1",
   "section": "Kontakt",
   "tag": "p",
-  "default": "Pár vět stačí: kde pozemek je, kdo bude v domě bydlet a co se vám na místě líbí. Ozvu se s termínem konzultace."
+  "default": "Pojďme si promluvit"
+ },
+ {
+  "key": "kontakt.h21",
+  "section": "Kontakt",
+  "tag": "h2",
+  "default": "Máte pozemek nebo představu o domě?"
  },
  {
   "key": "kontakt.p2",
   "section": "Kontakt",
   "tag": "p",
-  "default": "Cena se počítá ze zastavěné plochy: architektonické řešení 500 Kč/m², zbytek dokumentace ke stavebnímu povolení u projektanta orientačně 420 Kč/m²."
+  "default": "Napište pár vět o místě, rodině a o tom, co od svého domu očekáváte. Společně probereme možnosti návrhu."
  },
  {
   "key": "kontakt.p3",
   "section": "Kontakt",
   "tag": "p",
-  "default": "Odesláním se otevře váš e-mail s vyplněnou zprávou. Situaci pozemku do něj můžete přiložit."
+  "default": "Klokočná 126, 251 64 Klokočná"
  },
  {
   "key": "katalog.eyebrow",

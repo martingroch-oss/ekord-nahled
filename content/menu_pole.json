@@ -1,43 +1,43 @@
 {
  "uvod": [
   {
-   "text": "Dům",
+   "text": "O domech",
    "href": "#den"
   },
   {
-   "text": "Výhledy",
-   "href": "#vyhledy"
+   "text": "Katalog domů",
+   "href": "domy.html"
   },
   {
-   "text": "Slunce",
-   "href": "#slunce"
+   "text": "Konstrukce",
+   "href": "#vyhledy"
   },
   {
    "text": "Realizace",
    "href": "#postaveno"
   },
   {
-   "text": "Všechny domy",
-   "href": "domy.html"
+   "text": "O autorovi",
+   "href": "#autor"
   },
   {
-   "text": "Napsat",
+   "text": "Kontakt ↗",
    "href": "#kontakt",
    "button": true
   }
  ],
  "podstranky": [
   {
-   "text": "Dům 182j47",
+   "text": "Úvod",
    "href": "index.html",
    "desktop": true
   },
   {
-   "text": "Všechny domy",
+   "text": "Katalog domů",
    "href": "domy.html"
   },
   {
-   "text": "Napsat",
+   "text": "Kontakt",
    "href": "index.html#kontakt",
    "button": true
   }
