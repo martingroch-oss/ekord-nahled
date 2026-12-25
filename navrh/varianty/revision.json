@@ -1,0 +1,25 @@
+{
+  "houses": 21,
+  "variants": [
+    "a",
+    "b",
+    "c",
+    "d"
+  ],
+  "enhanced": [
+    "104g29",
+    "104g29_1",
+    "110g78",
+    "110g78_1",
+    "126g3y",
+    "126g3y_1",
+    "135h9y",
+    "135h9y_1",
+    "141gyx",
+    "150g9z",
+    "150g9z_1",
+    "84gx15"
+  ],
+  "source_branch": "navrh/ctyri-varianty",
+  "source_commit": "4acbdaa4f3e47e9cf2ec0266257caefc1c89b0a4"
+}
