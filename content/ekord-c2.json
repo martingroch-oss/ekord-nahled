@@ -1,0 +1,1581 @@
+{
+  "version": 1,
+  "revision": "c2-initial-20261225",
+  "houses": [
+    {
+      "slug": "84gx15",
+      "name": "84gX15",
+      "footprint": 84,
+      "description": "Ukázka individuálního řešení EKORD.",
+      "long_description": "",
+      "hidden": false,
+      "media": [
+        {
+          "src": "navrh/varianty/enhanced/84gx15.jpg",
+          "caption": "Ilustrační vizualizace upravená pomocí AI z původního podkladu; není to fotografie realizace.",
+          "kind": "ai",
+          "original": "web3/img/domy/84gx15.jpg"
+        }
+      ],
+      "plans": [
+        {
+          "label": "Půdorys",
+          "pdf": "web3/pdf/84gx15_1.pdf",
+          "preview": "web3/img/domy/pud/84gx15_1.png"
+        }
+      ]
+    },
+    {
+      "slug": "104g29",
+      "name": "104g29",
+      "footprint": 104,
+      "description": "Variabilní stavebnicový půdorys pro čtyři osoby.",
+      "long_description": "",
+      "hidden": false,
+      "media": [
+        {
+          "src": "navrh/varianty/enhanced/104g29.jpg",
+          "caption": "Ilustrační vizualizace upravená pomocí AI z původního podkladu; není to fotografie realizace.",
+          "kind": "ai",
+          "original": "web3/img/domy/104g29.jpg"
+        },
+        {
+          "src": "navrh/varianty/enhanced/104g29_1.jpg",
+          "caption": "Ilustrační vizualizace upravená pomocí AI",
+          "kind": "ai",
+          "original": "web3/img/domy/104g29_1.jpg"
+        }
+      ],
+      "plans": [
+        {
+          "label": "Půdorys",
+          "pdf": "web3/pdf/104g29_1.pdf",
+          "preview": "web3/img/domy/pud/104g29_1.png"
+        }
+      ]
+    },
+    {
+      "slug": "110g78",
+      "name": "110g78",
+      "footprint": 110,
+      "description": "Kompaktní variabilní dům pro tři až čtyři osoby podle úpravy.",
+      "long_description": "",
+      "hidden": false,
+      "media": [
+        {
+          "src": "navrh/varianty/enhanced/110g78.jpg",
+          "caption": "Ilustrační vizualizace upravená pomocí AI z původního podkladu; není to fotografie realizace.",
+          "kind": "ai",
+          "original": "web3/img/domy/110g78.jpg"
+        },
+        {
+          "src": "navrh/varianty/enhanced/110g78_1.jpg",
+          "caption": "Ilustrační vizualizace upravená pomocí AI",
+          "kind": "ai",
+          "original": "web3/img/domy/110g78_1.jpg"
+        }
+      ],
+      "plans": [
+        {
+          "label": "Půdorys",
+          "pdf": "web3/pdf/110g78_1.pdf",
+          "preview": "web3/img/domy/pud/110g78_1.png"
+        }
+      ]
+    },
+    {
+      "slug": "126g3y",
+      "name": "126g3Y",
+      "footprint": 126,
+      "description": "Přízemní dům pro menší rodinu až čtyř osob.",
+      "long_description": "",
+      "hidden": false,
+      "media": [
+        {
+          "src": "navrh/varianty/enhanced/126g3y.jpg",
+          "caption": "Ilustrační vizualizace upravená pomocí AI z původního podkladu; není to fotografie realizace.",
+          "kind": "ai",
+          "original": "web3/img/domy/126g3y.jpg"
+        },
+        {
+          "src": "navrh/varianty/enhanced/126g3y_1.jpg",
+          "caption": "Ilustrační vizualizace upravená pomocí AI",
+          "kind": "ai",
+          "original": "web3/img/domy/126g3y_1.jpg"
+        }
+      ],
+      "plans": [
+        {
+          "label": "Půdorys",
+          "pdf": "web3/pdf/126g3y_1.pdf",
+          "preview": "web3/img/domy/pud/126g3y_1.png"
+        }
+      ]
+    },
+    {
+      "slug": "135h9y",
+      "name": "135h9Y",
+      "footprint": 135,
+      "description": "Dům řady EKORD mini pro čtyři osoby.",
+      "long_description": "",
+      "hidden": false,
+      "media": [
+        {
+          "src": "navrh/varianty/enhanced/135h9y.jpg",
+          "caption": "Ilustrační vizualizace upravená pomocí AI z původního podkladu; není to fotografie realizace.",
+          "kind": "ai",
+          "original": "web3/img/domy/135h9y.jpg"
+        },
+        {
+          "src": "navrh/varianty/enhanced/135h9y_1.jpg",
+          "caption": "Ilustrační vizualizace upravená pomocí AI",
+          "kind": "ai",
+          "original": "web3/img/domy/135h9y_1.jpg"
+        }
+      ],
+      "plans": [
+        {
+          "label": "Půdorys",
+          "pdf": "web3/pdf/135h9y_1.pdf",
+          "preview": "web3/img/domy/pud/135h9y_1.png"
+        }
+      ]
+    },
+    {
+      "slug": "141gyx",
+      "name": "141gYX",
+      "footprint": 141,
+      "description": "Variabilní dům až pro pět osob, s možností vícegeneračního bydlení.",
+      "long_description": "",
+      "hidden": false,
+      "media": [
+        {
+          "src": "navrh/varianty/enhanced/141gyx.jpg",
+          "caption": "Ilustrační vizualizace upravená pomocí AI z původního podkladu; není to fotografie realizace.",
+          "kind": "ai",
+          "original": "web3/img/domy/141gyx.jpg"
+        }
+      ],
+      "plans": [
+        {
+          "label": "Půdorys",
+          "pdf": "web3/pdf/141gyx_1.pdf",
+          "preview": "web3/img/domy/pud/141gyx_1.png"
+        }
+      ]
+    },
+    {
+      "slug": "150g9z",
+      "name": "150g9Z",
+      "footprint": 150,
+      "description": "Dům řady EKORD mini až pro pět osob.",
+      "long_description": "",
+      "hidden": false,
+      "media": [
+        {
+          "src": "navrh/varianty/enhanced/150g9z.jpg",
+          "caption": "Ilustrační vizualizace upravená pomocí AI z původního podkladu; není to fotografie realizace.",
+          "kind": "ai",
+          "original": "web3/img/domy/150g9z.jpg"
+        },
+        {
+          "src": "navrh/varianty/enhanced/150g9z_1.jpg",
+          "caption": "Ilustrační vizualizace upravená pomocí AI",
+          "kind": "ai",
+          "original": "web3/img/domy/150g9z_1.jpg"
+        }
+      ],
+      "plans": [
+        {
+          "label": "Půdorys",
+          "pdf": "web3/pdf/150g9z_1.pdf",
+          "preview": "web3/img/domy/pud/150g9z_1.png"
+        }
+      ]
+    },
+    {
+      "slug": "156a40",
+      "name": "156a40",
+      "footprint": 156,
+      "description": "Dům pro čtyři osoby.",
+      "long_description": "",
+      "hidden": false,
+      "media": [
+        {
+          "src": "web3/img/domy/156a40.jpg",
+          "caption": "Původní obrazový podklad EKORD.",
+          "kind": "archive"
+        }
+      ],
+      "plans": [
+        {
+          "label": "Půdorys",
+          "pdf": "web3/pdf/156a40_1.pdf",
+          "preview": "web3/img/domy/pud/156a40_1.png"
+        }
+      ]
+    },
+    {
+      "slug": "158j813",
+      "name": "158j813",
+      "footprint": 158,
+      "description": "Ukázka individuálního řešení EKORD.",
+      "long_description": "",
+      "hidden": false,
+      "media": [
+        {
+          "src": "web3/img/domy/158j813.jpg",
+          "caption": "Původní obrazový podklad EKORD.",
+          "kind": "archive"
+        },
+        {
+          "src": "web3/img/domy/158j813_1.jpg",
+          "caption": "Dům 158j813, pohled 2",
+          "kind": "archive"
+        }
+      ],
+      "plans": [
+        {
+          "label": "Půdorys",
+          "pdf": "web3/pdf/158j813_1.pdf",
+          "preview": "web3/img/domy/pud/158j813_1.png"
+        }
+      ]
+    },
+    {
+      "slug": "168j45",
+      "name": "168j45",
+      "footprint": 168,
+      "description": "Rodinný dům až pro šest osob.",
+      "long_description": "",
+      "hidden": false,
+      "media": [
+        {
+          "src": "web3/img/domy/168j45.jpg",
+          "caption": "Původní obrazový podklad EKORD.",
+          "kind": "archive"
+        }
+      ],
+      "plans": [
+        {
+          "label": "Půdorys",
+          "pdf": "web3/pdf/168j45_1.pdf",
+          "preview": "web3/img/domy/pud/168j45_1.png"
+        }
+      ]
+    },
+    {
+      "slug": "174g54",
+      "name": "174g54",
+      "footprint": 174,
+      "description": "Vícegenerační dům až pro šest osob.",
+      "long_description": "",
+      "hidden": false,
+      "media": [
+        {
+          "src": "web3/img/domy/174g54.jpg",
+          "caption": "Původní obrazový podklad EKORD.",
+          "kind": "archive"
+        },
+        {
+          "src": "web3/img/domy/174g54_1.jpg",
+          "caption": "Dům 174g54, pohled 2",
+          "kind": "archive"
+        },
+        {
+          "src": "web3/img/domy/174g54_2.jpg",
+          "caption": "Dům 174g54, pohled 3",
+          "kind": "archive"
+        },
+        {
+          "src": "web3/img/domy/174g54_3.jpg",
+          "caption": "Dům 174g54, pohled 4",
+          "kind": "archive"
+        }
+      ],
+      "plans": [
+        {
+          "label": "Půdorys",
+          "pdf": "web3/pdf/174g54_1.pdf",
+          "preview": "web3/img/domy/pud/174g54_1.png"
+        },
+        {
+          "label": "Suterén",
+          "pdf": "web3/pdf/174g54_2.pdf",
+          "preview": "web3/img/domy/pud/174g54_2.png"
+        }
+      ]
+    },
+    {
+      "slug": "182j47",
+      "name": "182j47",
+      "footprint": 182,
+      "description": "Vícegenerační dům až pro šest osob; TOP dům 2011.",
+      "long_description": "",
+      "hidden": false,
+      "media": [
+        {
+          "src": "web3/img/domy/182j47.jpg",
+          "caption": "Původní obrazový podklad EKORD.",
+          "kind": "archive"
+        }
+      ],
+      "plans": [
+        {
+          "label": "Půdorys",
+          "pdf": "web3/pdf/182j47_1.pdf",
+          "preview": "web3/img/domy/pud/182j47_1.png"
+        }
+      ]
+    },
+    {
+      "slug": "190h314",
+      "name": "190h314",
+      "footprint": 190,
+      "description": "Rodinný dům až pro šest osob.",
+      "long_description": "",
+      "hidden": false,
+      "media": [
+        {
+          "src": "web3/img/domy/190h314.jpg",
+          "caption": "Původní obrazový podklad EKORD.",
+          "kind": "archive"
+        },
+        {
+          "src": "web3/img/domy/190h314_1.jpg",
+          "caption": "Dům 190h314, pohled 2",
+          "kind": "archive"
+        }
+      ],
+      "plans": [
+        {
+          "label": "Půdorys",
+          "pdf": "web3/pdf/190h314_1.pdf",
+          "preview": "web3/img/domy/pud/190h314_1.png"
+        }
+      ]
+    },
+    {
+      "slug": "190j617",
+      "name": "190j617",
+      "footprint": 190,
+      "description": "Ukázka individuálního řešení EKORD.",
+      "long_description": "",
+      "hidden": false,
+      "media": [
+        {
+          "src": "web3/img/domy/190j617.jpg",
+          "caption": "Původní obrazový podklad EKORD.",
+          "kind": "archive"
+        },
+        {
+          "src": "web3/img/domy/190j617_1.jpg",
+          "caption": "Dům 190j617, pohled 2",
+          "kind": "archive"
+        }
+      ],
+      "plans": [
+        {
+          "label": "Půdorys",
+          "pdf": "web3/pdf/190j617_1.pdf",
+          "preview": "web3/img/domy/pud/190j617_1.png"
+        }
+      ]
+    },
+    {
+      "slug": "200kyz",
+      "name": "200kYZ",
+      "footprint": 200,
+      "description": "Ukázka individuálního řešení EKORD.",
+      "long_description": "",
+      "hidden": false,
+      "media": [
+        {
+          "src": "web3/img/domy/200kyz.jpg",
+          "caption": "Původní obrazový podklad EKORD.",
+          "kind": "archive"
+        },
+        {
+          "src": "web3/img/domy/200kyz_1.jpg",
+          "caption": "Dům 200kYZ, pohled 2",
+          "kind": "archive"
+        }
+      ],
+      "plans": [
+        {
+          "label": "Půdorys",
+          "pdf": "web3/pdf/200kyz_1.pdf",
+          "preview": "web3/img/domy/pud/200kyz_1.png"
+        }
+      ]
+    },
+    {
+      "slug": "213kx6",
+      "name": "213kX6",
+      "footprint": 213,
+      "description": "Ukázka individuálního řešení EKORD.",
+      "long_description": "",
+      "hidden": false,
+      "media": [
+        {
+          "src": "web3/img/domy/213kx6.jpg",
+          "caption": "Původní obrazový podklad EKORD.",
+          "kind": "archive"
+        },
+        {
+          "src": "web3/img/domy/213kx6_1.jpg",
+          "caption": "Dům 213kX6, pohled 2",
+          "kind": "archive"
+        }
+      ],
+      "plans": [
+        {
+          "label": "Půdorys",
+          "pdf": "web3/pdf/213kx6_1.pdf",
+          "preview": "web3/img/domy/pud/213kx6_1.png"
+        }
+      ]
+    },
+    {
+      "slug": "232j67",
+      "name": "232j67",
+      "footprint": 232,
+      "description": "Vícegenerační dům s garáží až pro sedm osob.",
+      "long_description": "",
+      "hidden": false,
+      "media": [
+        {
+          "src": "web3/img/domy/232j67.jpg",
+          "caption": "Původní obrazový podklad EKORD.",
+          "kind": "archive"
+        },
+        {
+          "src": "web3/img/domy/232j67_1.jpg",
+          "caption": "Dům 232j67, pohled 2",
+          "kind": "archive"
+        }
+      ],
+      "plans": [
+        {
+          "label": "Půdorys",
+          "pdf": "web3/pdf/232j67_1.pdf",
+          "preview": "web3/img/domy/pud/232j67_1.png"
+        }
+      ]
+    },
+    {
+      "slug": "241k814",
+      "name": "241k814",
+      "footprint": 241,
+      "description": "Ukázka individuálního řešení EKORD.",
+      "long_description": "",
+      "hidden": false,
+      "media": [
+        {
+          "src": "web3/img/domy/241k814.jpg",
+          "caption": "Původní obrazový podklad EKORD.",
+          "kind": "archive"
+        },
+        {
+          "src": "web3/img/domy/241k814_1.jpg",
+          "caption": "Dům 241k814, pohled 2",
+          "kind": "archive"
+        }
+      ],
+      "plans": [
+        {
+          "label": "Půdorys",
+          "pdf": "web3/pdf/241k814_1.pdf",
+          "preview": "web3/img/domy/pud/241k814_1.png"
+        }
+      ]
+    },
+    {
+      "slug": "256j3x",
+      "name": "256j3X",
+      "footprint": 256,
+      "description": "Ukázka individuálního řešení EKORD.",
+      "long_description": "",
+      "hidden": false,
+      "media": [
+        {
+          "src": "web3/img/domy/256j3x.jpg",
+          "caption": "Původní obrazový podklad EKORD.",
+          "kind": "archive"
+        },
+        {
+          "src": "web3/img/domy/256j3x_1.jpg",
+          "caption": "Dům 256j3X, pohled 2",
+          "kind": "archive"
+        }
+      ],
+      "plans": [
+        {
+          "label": "Půdorys",
+          "pdf": "web3/pdf/256j3x_1.pdf",
+          "preview": "web3/img/domy/pud/256j3x_1.png"
+        },
+        {
+          "label": "Možný suterén",
+          "pdf": "web3/pdf/256j3x_2.pdf",
+          "preview": "web3/img/domy/pud/256j3x_2.png"
+        }
+      ]
+    },
+    {
+      "slug": "270jx13",
+      "name": "270jX13",
+      "footprint": 270,
+      "description": "Ukázka individuálního řešení EKORD.",
+      "long_description": "",
+      "hidden": false,
+      "media": [
+        {
+          "src": "web3/img/domy/270jx13.jpg",
+          "caption": "Původní obrazový podklad EKORD.",
+          "kind": "archive"
+        },
+        {
+          "src": "web3/img/domy/270jx13_1.jpg",
+          "caption": "Dům 270jX13, pohled 2",
+          "kind": "archive"
+        },
+        {
+          "src": "web3/img/domy/270jx13_2.jpg",
+          "caption": "Dům 270jX13, pohled 3",
+          "kind": "archive"
+        }
+      ],
+      "plans": []
+    },
+    {
+      "slug": "550h9x",
+      "name": "550h9X",
+      "footprint": 550,
+      "description": "Ukázka individuálního řešení EKORD.",
+      "long_description": "",
+      "hidden": false,
+      "media": [
+        {
+          "src": "web3/img/domy/550h9x.jpg",
+          "caption": "Původní obrazový podklad EKORD.",
+          "kind": "archive"
+        },
+        {
+          "src": "web3/img/domy/550h9x_1.jpg",
+          "caption": "Dům 550h9X, pohled 2",
+          "kind": "archive"
+        },
+        {
+          "src": "web3/img/domy/550h9x_2.jpg",
+          "caption": "Dům 550h9X, pohled 3",
+          "kind": "archive"
+        },
+        {
+          "src": "web3/img/domy/550h9x_3.jpg",
+          "caption": "Dům 550h9X, pohled 4",
+          "kind": "archive"
+        },
+        {
+          "src": "web3/img/domy/550h9x_4.jpg",
+          "caption": "Dům 550h9X, pohled 5",
+          "kind": "archive"
+        }
+      ],
+      "plans": [
+        {
+          "label": "Přízemí",
+          "pdf": "web3/pdf/550h9x_1.pdf",
+          "preview": "web3/img/domy/pud/550h9x_1.png"
+        },
+        {
+          "label": "Suterén",
+          "pdf": "web3/pdf/550h9x_2.pdf",
+          "preview": "web3/img/domy/pud/550h9x_2.png"
+        }
+      ]
+    }
+  ],
+  "featured": [
+    "200kyz",
+    "150g9z",
+    "141gyx",
+    "135h9y"
+  ],
+  "texts": {
+    "index.html": [
+      {
+        "id": "index-1",
+        "tag": "p",
+        "value": "EKORD · Ing. Marian Groch · Autorská architektura a konstrukce"
+      },
+      {
+        "id": "index-2",
+        "tag": "h1",
+        "value": "Výhled je součástí architektury."
+      },
+      {
+        "id": "index-3",
+        "tag": "p",
+        "value": "Architektonické řešení EKORD spojuje individuální dispozici, výhled do zahrady a pohodlné přízemní bydlení. Konstrukční systém EKORD nabízí technické řešení zděného domu; konkrétní projekt může dosáhnout i pasivního standardu."
+      },
+      {
+        "id": "index-4",
+        "tag": "p",
+        "value": "Inspirace, ne katalog typových projektů"
+      },
+      {
+        "id": "index-5",
+        "tag": "h2",
+        "value": "Vybrané domy EKORD"
+      },
+      {
+        "id": "index-6",
+        "tag": "p",
+        "value": "Několik příkladů z tisíců individuálních řešení a šesti stovek realizací. Výběr {počet} domů s pohledy a dostupnými půdorysy."
+      },
+      {
+        "id": "index-7",
+        "tag": "p",
+        "value": "První číslo označení EKORD uvádí zastavěnou plochu, nikoli užitnou plochu domu."
+      },
+      {
+        "id": "index-8",
+        "tag": "p",
+        "value": "Žádný dům neodpovídá výběru."
+      },
+      {
+        "id": "index-9",
+        "tag": "figcaption",
+        "value": "Výhled z domu je součástí návrhu."
+      },
+      {
+        "id": "index-10",
+        "tag": "p",
+        "value": "Pohled autora"
+      },
+      {
+        "id": "index-11",
+        "tag": "h2",
+        "value": "„Důležitější než výhled na dům je výhled z domu.“"
+      },
+      {
+        "id": "index-12",
+        "tag": "p",
+        "value": "Navrhuji rodinné domy s důrazem na výhled, soukromí a každodenní pohodlí. Architektonické řešení přizpůsobuji pozemku a potřebám investora. Konstrukční systém EKORD pak nabízí technický základ pro velmi různé domy: od malých až po velkorysé."
+      },
+      {
+        "id": "index-13",
+        "tag": "p",
+        "value": "Realizace a výhledy"
+      },
+      {
+        "id": "index-14",
+        "tag": "h2",
+        "value": "Domy, které patří do zahrady"
+      },
+      {
+        "id": "index-15",
+        "tag": "p",
+        "value": "Fotografie a podklady z archivu EKORD."
+      },
+      {
+        "id": "index-16",
+        "tag": "figcaption",
+        "value": "Obytný prostor a výhled do zahrady"
+      },
+      {
+        "id": "index-17",
+        "tag": "figcaption",
+        "value": "Přesah střechy a terasa"
+      },
+      {
+        "id": "index-18",
+        "tag": "figcaption",
+        "value": "Detail fasády a vstupu"
+      },
+      {
+        "id": "index-19",
+        "tag": "p",
+        "value": "Architektura"
+      },
+      {
+        "id": "index-20",
+        "tag": "h2",
+        "value": "Architektonické řešení EKORD"
+      },
+      {
+        "id": "index-21",
+        "tag": "p",
+        "value": "Přízemní, zděné domy s výhledem z obytných pokojů do zeleně zahrady."
+      },
+      {
+        "id": "index-22",
+        "tag": "h3",
+        "value": "Vše na jednom podlaží"
+      },
+      {
+        "id": "index-23",
+        "tag": "p",
+        "value": "Pohodlný pohyb bez schodů v hlavních obytných prostorách pro rodinu v každém věku."
+      },
+      {
+        "id": "index-24",
+        "tag": "h3",
+        "value": "Okna do zeleně"
+      },
+      {
+        "id": "index-25",
+        "tag": "p",
+        "value": "Orientace pokojů a atria směřuje k zahradě a soukromí, ne k sousedům."
+      },
+      {
+        "id": "index-26",
+        "tag": "h3",
+        "value": "Chráněná terasa"
+      },
+      {
+        "id": "index-27",
+        "tag": "p",
+        "value": "Promyšlený přesah střechy vytváří stín a rozšiřuje obytný prostor směrem ven."
+      },
+      {
+        "id": "index-28",
+        "tag": "h3",
+        "value": "Střecha jako součást architektury"
+      },
+      {
+        "id": "index-29",
+        "tag": "p",
+        "value": "Tvar a přesah střechy navazují na dispozici, orientaci domu a venkovní obytný prostor."
+      },
+      {
+        "id": "index-30",
+        "tag": "h3",
+        "value": "Zdravé a úsporné bydlení"
+      },
+      {
+        "id": "index-31",
+        "tag": "p",
+        "value": "Návrh zohledňuje vnitřní prostředí a energetickou náročnost. Pasivní standard se posuzuje podle konkrétního projektu."
+      },
+      {
+        "id": "index-32",
+        "tag": "h3",
+        "value": "Individuální řešení"
+      },
+      {
+        "id": "index-33",
+        "tag": "p",
+        "value": "Základem není prodej hotového typového projektu. Dispozice se přizpůsobí potřebám investora a pozemku."
+      },
+      {
+        "id": "index-34",
+        "tag": "figcaption",
+        "value": "Směrný příklad svislých konstrukčních detailů."
+      },
+      {
+        "id": "index-35",
+        "tag": "p",
+        "value": "Technické řešení"
+      },
+      {
+        "id": "index-36",
+        "tag": "h2",
+        "value": "Konstrukční systém EKORD"
+      },
+      {
+        "id": "index-37",
+        "tag": "p",
+        "value": "Skladby, konstrukční návaznosti a vodorovné i svislé detaily zděných domů. Jde o technické řešení, které projektant přizpůsobí konkrétní stavbě a použitým výrobkům."
+      },
+      {
+        "id": "index-38",
+        "tag": "p",
+        "value": "Spolupráce"
+      },
+      {
+        "id": "index-39",
+        "tag": "h2",
+        "value": "Tři kroky k vašemu domu"
+      },
+      {
+        "id": "index-40",
+        "tag": "p",
+        "value": "Autor návrhu, projektant a dodavatel mají každý jasnou roli."
+      },
+      {
+        "id": "index-41",
+        "tag": "p",
+        "value": "Autor · Ing. Marian Groch"
+      },
+      {
+        "id": "index-42",
+        "tag": "h3",
+        "value": "Nezávazná konzultace"
+      },
+      {
+        "id": "index-43",
+        "tag": "p",
+        "value": "Při bezplatné konzultaci s investorem navrhne autor základní koncept řešení podle parcely, požadavků a možností."
+      },
+      {
+        "id": "index-44",
+        "tag": "p",
+        "value": "Projektant"
+      },
+      {
+        "id": "index-45",
+        "tag": "h3",
+        "value": "Projektová dokumentace"
+      },
+      {
+        "id": "index-46",
+        "tag": "p",
+        "value": "Na schválený koncept naváže projektant a zpracuje dokumentaci potřebnou pro povolení stavby a další domluvené stupně projektu."
+      },
+      {
+        "id": "index-47",
+        "tag": "p",
+        "value": "Dodavatel"
+      },
+      {
+        "id": "index-48",
+        "tag": "h3",
+        "value": "Realizace až na klíč"
+      },
+      {
+        "id": "index-49",
+        "tag": "p",
+        "value": "Vybraný dodavatel dům zrealizuje, podle dohody až na klíč. Další informace o realizaci nabízí partner Bungalovy.com."
+      },
+      {
+        "id": "index-50",
+        "tag": "p",
+        "value": "Časté dotazy"
+      },
+      {
+        "id": "index-51",
+        "tag": "h2",
+        "value": "Co vás může zajímat"
+      },
+      {
+        "id": "index-52",
+        "tag": "summary",
+        "value": "Je EKORD typový dům?"
+      },
+      {
+        "id": "index-53",
+        "tag": "p",
+        "value": "Ne. Architektonické řešení EKORD je individuální návrh domu pro konkrétní parcelu a potřeby investora. Konstrukční systém EKORD popisuje technické provedení; ukázky domů jsou inspirací."
+      },
+      {
+        "id": "index-54",
+        "tag": "summary",
+        "value": "Jak začneme?"
+      },
+      {
+        "id": "index-55",
+        "tag": "p",
+        "value": "Při první nezávazné bezplatné konzultaci s Ing. Marianem Grochem probereme pozemek a vaše představy."
+      },
+      {
+        "id": "index-56",
+        "tag": "summary",
+        "value": "Jde o pasivní domy?"
+      },
+      {
+        "id": "index-57",
+        "tag": "p",
+        "value": "Systém je vhodný pro návrh nízkoenergetických a pasivních domů. Parametry se ověřují v konkrétní projektové dokumentaci."
+      },
+      {
+        "id": "index-58",
+        "tag": "summary",
+        "value": "Kdo může dům postavit?"
+      },
+      {
+        "id": "index-59",
+        "tag": "p",
+        "value": "Po zpracování projektové dokumentace můžete zvolit dodavatele; další informace o stavbě až na klíč nabízí partner Bungalovy.com."
+      },
+      {
+        "id": "index-60",
+        "tag": "summary",
+        "value": "Kolik bude dům stát?"
+      },
+      {
+        "id": "index-61",
+        "tag": "p",
+        "value": "Cena závisí na konkrétním pozemku, zadání, dispozici, konstrukci a provedení. Rozpočet má smysl až pro dohodnuté řešení."
+      },
+      {
+        "id": "index-62",
+        "tag": "p",
+        "value": "Máte pozemek?"
+      },
+      {
+        "id": "index-63",
+        "tag": "h2",
+        "value": "Začněme výhledem z vašeho domu."
+      },
+      {
+        "id": "index-64",
+        "tag": "p",
+        "value": "První nezávazná konzultace s autorem je bezplatná."
+      }
+    ],
+    "o-domech.html": [
+      {
+        "id": "o-domech-1",
+        "tag": "p",
+        "value": "EKORD · Architektonické řešení EKORD"
+      },
+      {
+        "id": "o-domech-2",
+        "tag": "h1",
+        "value": "Architektonické řešení EKORD"
+      },
+      {
+        "id": "o-domech-3",
+        "tag": "p",
+        "value": "Architektonické řešení EKORD vychází z potřeb obyvatel, charakteru pozemku a propojení domu se zahradou. Technické provedení řeší samostatně konstrukční systém EKORD."
+      },
+      {
+        "id": "o-domech-4",
+        "tag": "button",
+        "value": "Architektonické řešení EKORD"
+      },
+      {
+        "id": "o-domech-5",
+        "tag": "button",
+        "value": "Historie a vývoj"
+      },
+      {
+        "id": "o-domech-6",
+        "tag": "button",
+        "value": "Ocenění"
+      },
+      {
+        "id": "o-domech-7",
+        "tag": "button",
+        "value": "Konstrukční systém EKORD"
+      },
+      {
+        "id": "o-domech-8",
+        "tag": "button",
+        "value": "Ing. Marian Groch"
+      },
+      {
+        "id": "o-domech-9",
+        "tag": "h2",
+        "value": "Architektonické řešení EKORD"
+      },
+      {
+        "id": "o-domech-10",
+        "tag": "p",
+        "value": "Rodinnému domu dává pravý smysl zahrada, zahradě atrium. Dům má být příjemný zevnitř, nikoli jen navenek."
+      },
+      {
+        "id": "o-domech-11",
+        "tag": "p",
+        "value": "Přízemní dispozice, kontakt se zahradou a chráněná terasa jsou typické prvky řešení EKORD."
+      },
+      {
+        "id": "o-domech-12",
+        "tag": "p",
+        "value": "Patří sem orientace domu a obytných místností, dispozice, tvar domu a střechy, soukromí, atrium a terasa."
+      },
+      {
+        "id": "o-domech-13",
+        "tag": "h2",
+        "value": "Historie a vývoj"
+      },
+      {
+        "id": "o-domech-14",
+        "tag": "p",
+        "value": "Ing. Marian Groch vystudoval stavební fakultu ČVUT, obor pozemní stavby (1976). V letech 1978–1991 se věnoval vývoji nízkoenergetických konstrukcí; od roku 1991 rozvíjí koncept rodinných domů EKORD."
+      },
+      {
+        "id": "o-domech-15",
+        "tag": "p",
+        "value": "Od roku 1998 se rozvíjí také zděná sendvičová konstrukce. Podle autora vznikly tisíce individuálních řešení a přibližně šest set realizací."
+      },
+      {
+        "id": "o-domech-16",
+        "tag": "h2",
+        "value": "Ocenění"
+      },
+      {
+        "id": "o-domech-17",
+        "tag": "p",
+        "value": "Mezi projekty EKORD patří Dům roku 2003 a TOP dům 2011. V roce 2015 byl dům EKORD finalistou soutěže TOP dům."
+      },
+      {
+        "id": "o-domech-18",
+        "tag": "h2",
+        "value": "Konstrukční systém EKORD"
+      },
+      {
+        "id": "o-domech-19",
+        "tag": "p",
+        "value": "Od individuálního architektonického návrhu je třeba odlišit konstrukční systém EKORD: technické řešení, skladby a detaily zděných domů. Samostatnou sekci tvoří názorné konstrukční výkresy."
+      },
+      {
+        "id": "o-domech-20",
+        "tag": "h2",
+        "value": "Ing. Marian Groch"
+      },
+      {
+        "id": "o-domech-21",
+        "tag": "p",
+        "value": "Autor architektonického řešení EKORD a konstrukčního systému EKORD."
+      },
+      {
+        "id": "o-domech-22",
+        "tag": "p",
+        "value": "Při nezávazné bezplatné konzultaci vzniká základní koncept individuálního řešení."
+      }
+    ],
+    "konstrukce.html": [
+      {
+        "id": "konstrukce-1",
+        "tag": "h1",
+        "value": "Konstrukční systém EKORD"
+      },
+      {
+        "id": "konstrukce-2",
+        "tag": "p",
+        "value": "Konstrukční systém EKORD Y22: směrná řešení skladeb a detailů. Klikněte na kroužek ve výkresu a otevře se detail."
+      },
+      {
+        "id": "konstrukce-3",
+        "tag": "h2",
+        "value": "Vodorovné detaily"
+      },
+      {
+        "id": "konstrukce-4",
+        "tag": "p",
+        "value": "Typický půdorys EKORD, příklad použití horizontálních detailů. Čísla 01–20 jsou místa detailů."
+      },
+      {
+        "id": "konstrukce-5",
+        "tag": "button",
+        "value": "Dh 01 · nároží obvodové stěny"
+      },
+      {
+        "id": "konstrukce-6",
+        "tag": "button",
+        "value": "Dh 02 · ostění – okno a balkonové dveře"
+      },
+      {
+        "id": "konstrukce-7",
+        "tag": "button",
+        "value": "Dh 02a · ostění – vchodové dveře"
+      },
+      {
+        "id": "konstrukce-8",
+        "tag": "button",
+        "value": "Dh 02b · ostění – pevné zasklení"
+      },
+      {
+        "id": "konstrukce-9",
+        "tag": "h2",
+        "value": "Svislé detaily"
+      },
+      {
+        "id": "konstrukce-10",
+        "tag": "p",
+        "value": "Typický řez EKORD, příklad použití vertikálních detailů. Kroužky jsou na místech detailů, všechny detaily jsou i pod výkresem."
+      },
+      {
+        "id": "konstrukce-11",
+        "tag": "button",
+        "value": "02a"
+      },
+      {
+        "id": "konstrukce-12",
+        "tag": "button",
+        "value": "06a"
+      },
+      {
+        "id": "konstrukce-13",
+        "tag": "button",
+        "value": "Dv 01 · střecha – hřeben"
+      },
+      {
+        "id": "konstrukce-14",
+        "tag": "button",
+        "value": "Dv 02 · střecha – standardní žlab"
+      },
+      {
+        "id": "konstrukce-15",
+        "tag": "button",
+        "value": "Dv 02a · střecha – zapuštěný žlab"
+      },
+      {
+        "id": "konstrukce-16",
+        "tag": "button",
+        "value": "Dv 03 · otvorová výplň – nadpraží bez žaluzie – strop přízemí"
+      },
+      {
+        "id": "konstrukce-17",
+        "tag": "button",
+        "value": "Dv 04 · jednoduchá příčka – strop přízemí"
+      },
+      {
+        "id": "konstrukce-18",
+        "tag": "button",
+        "value": "Dv 05 · zdvojená příčka – strop přízemí"
+      },
+      {
+        "id": "konstrukce-19",
+        "tag": "button",
+        "value": "Dv 06 · nadpraží – okno a balkonové dveře"
+      },
+      {
+        "id": "konstrukce-20",
+        "tag": "button",
+        "value": "Dv 06a · nadpraží – okno a balkonové dveře s venkovní žaluzií"
+      },
+      {
+        "id": "konstrukce-21",
+        "tag": "button",
+        "value": "Dv 06b · nadpraží – vchodové dveře"
+      },
+      {
+        "id": "konstrukce-22",
+        "tag": "button",
+        "value": "Dv 06c · nadpraží – pevné zasklení"
+      },
+      {
+        "id": "konstrukce-23",
+        "tag": "button",
+        "value": "Dv 07 · parapet – okno"
+      },
+      {
+        "id": "konstrukce-24",
+        "tag": "button",
+        "value": "Dv 08 · napojení obvodové stěny u základu"
+      },
+      {
+        "id": "konstrukce-25",
+        "tag": "button",
+        "value": "Dv 09 · práh – balkonové dveře"
+      },
+      {
+        "id": "konstrukce-26",
+        "tag": "button",
+        "value": "Dv 09a · práh – vchodové dveře"
+      },
+      {
+        "id": "konstrukce-27",
+        "tag": "button",
+        "value": "Dv 09b · práh – pevné zasklení"
+      },
+      {
+        "id": "konstrukce-28",
+        "tag": "button",
+        "value": "Dv 10 · jednoduchá příčka – podlaha nepodsklepeného domu"
+      },
+      {
+        "id": "konstrukce-29",
+        "tag": "button",
+        "value": "Dv 11 · zdvojená příčka – podlaha nepodsklepeného domu"
+      },
+      {
+        "id": "konstrukce-30",
+        "tag": "h2",
+        "value": "Suterén"
+      },
+      {
+        "id": "konstrukce-31",
+        "tag": "p",
+        "value": "Detaily vertikálního řezu suterénu, konstrukční systém EKORD 723."
+      },
+      {
+        "id": "konstrukce-32",
+        "tag": "button",
+        "value": "Dvs 01"
+      },
+      {
+        "id": "konstrukce-33",
+        "tag": "button",
+        "value": "Dvs 02"
+      },
+      {
+        "id": "konstrukce-34",
+        "tag": "button",
+        "value": "Dvs 03"
+      },
+      {
+        "id": "konstrukce-35",
+        "tag": "button",
+        "value": "Dvs 04"
+      },
+      {
+        "id": "konstrukce-36",
+        "tag": "button",
+        "value": "Dvs 05"
+      },
+      {
+        "id": "konstrukce-37",
+        "tag": "button",
+        "value": "Dvs 06"
+      },
+      {
+        "id": "konstrukce-38",
+        "tag": "button",
+        "value": "Dvs 07"
+      },
+      {
+        "id": "konstrukce-39",
+        "tag": "button",
+        "value": "Dvs 08"
+      },
+      {
+        "id": "konstrukce-40",
+        "tag": "p",
+        "value": "Směrné řešení (skladby a detaily) musí vždy projektant upravit pro konkrétní podmínky použití a pro konkrétní výrobky."
+      }
+    ],
+    "galerie.html": [
+      {
+        "id": "galerie-1",
+        "tag": "p",
+        "value": "Realizace a obrazové podklady"
+      },
+      {
+        "id": "galerie-2",
+        "tag": "h1",
+        "value": "Galerie"
+      },
+      {
+        "id": "galerie-3",
+        "tag": "p",
+        "value": "Ukázky návrhů, realizací, interiérů a průběhu stavby z archivu autora. Vylepšené vizualizace jsou označené."
+      },
+      {
+        "id": "galerie-4",
+        "tag": "h2",
+        "value": "Domy EKORD"
+      },
+      {
+        "id": "galerie-5",
+        "tag": "h2",
+        "value": "Ilustrační"
+      },
+      {
+        "id": "galerie-6",
+        "tag": "h2",
+        "value": "Stavba krok za krokem"
+      }
+    ],
+    "informace.html": [
+      {
+        "id": "informace-1",
+        "tag": "p",
+        "value": "EKORD · Informace"
+      },
+      {
+        "id": "informace-2",
+        "tag": "h1",
+        "value": "Informace"
+      },
+      {
+        "id": "informace-3",
+        "tag": "p",
+        "value": "Přehled toho, co je důležité vědět před první konzultací a před přípravou projektu."
+      },
+      {
+        "id": "informace-4",
+        "tag": "button",
+        "value": "Dokumentace"
+      },
+      {
+        "id": "informace-5",
+        "tag": "button",
+        "value": "Dodavatel"
+      },
+      {
+        "id": "informace-6",
+        "tag": "button",
+        "value": "Cena a rozpočet"
+      },
+      {
+        "id": "informace-7",
+        "tag": "button",
+        "value": "Co si připravit"
+      },
+      {
+        "id": "informace-8",
+        "tag": "button",
+        "value": "Tipy k návrhu"
+      },
+      {
+        "id": "informace-9",
+        "tag": "button",
+        "value": "Energetická náročnost"
+      },
+      {
+        "id": "informace-10",
+        "tag": "button",
+        "value": "Architektonické řešení EKORD"
+      },
+      {
+        "id": "informace-11",
+        "tag": "button",
+        "value": "Konstrukční systém EKORD"
+      },
+      {
+        "id": "informace-12",
+        "tag": "h2",
+        "value": "Dokumentace"
+      },
+      {
+        "id": "informace-13",
+        "tag": "p",
+        "value": "Po dohodě základního konceptu naváže projektant dokumentací pro povolení stavby a podle dohody dalšími stupni dokumentace."
+      },
+      {
+        "id": "informace-14",
+        "tag": "p",
+        "value": "Konkrétní rozsah se stanoví podle pozemku, projektu a platných požadavků."
+      },
+      {
+        "id": "informace-15",
+        "tag": "h2",
+        "value": "Dodavatel"
+      },
+      {
+        "id": "informace-16",
+        "tag": "p",
+        "value": "Autor navrhuje koncept, projektant zpracovává dokumentaci a vybraný dodavatel realizuje stavbu."
+      },
+      {
+        "id": "informace-17",
+        "tag": "p",
+        "value": "Pro více informací o realizaci až na klíč navštivte web realizačního partnera."
+      },
+      {
+        "id": "informace-18",
+        "tag": "h2",
+        "value": "Cena a rozpočet"
+      },
+      {
+        "id": "informace-19",
+        "tag": "p",
+        "value": "Každý dům je řešený na míru. Cena závisí zejména na rozsahu, konkrétní dispozici, pozemku, technickém standardu a vybraném dodavateli."
+      },
+      {
+        "id": "informace-20",
+        "tag": "p",
+        "value": "Přesný rozpočet lze sestavit až pro dohodnuté zadání a projekt; historické orientační ceny nejsou aktuálním ceníkem."
+      },
+      {
+        "id": "informace-21",
+        "tag": "h2",
+        "value": "Co si připravit"
+      },
+      {
+        "id": "informace-22",
+        "tag": "p",
+        "value": "K první konzultaci pomůže parcelní číslo nebo mapa, orientace pozemku, fotografie místa, přístup a informace o napojení na sítě."
+      },
+      {
+        "id": "informace-23",
+        "tag": "p",
+        "value": "Uveďte počet obyvatel, potřeby rodiny, očekávaný rozsah, případně představu o rozpočtu. Vše nemusí být předem dořešené."
+      },
+      {
+        "id": "informace-24",
+        "tag": "h2",
+        "value": "Tipy k návrhu"
+      },
+      {
+        "id": "informace-25",
+        "tag": "p",
+        "value": "Pozorujte, kudy na parcelu svítí slunce, kam je hezký výhled, kde je hluk a odkud chcete vstupovat."
+      },
+      {
+        "id": "informace-26",
+        "tag": "p",
+        "value": "Dispozice a přesah střechy mají společně vytvářet vhodné vnitřní i venkovní prostředí."
+      },
+      {
+        "id": "informace-27",
+        "tag": "h2",
+        "value": "Energetická náročnost"
+      },
+      {
+        "id": "informace-28",
+        "tag": "p",
+        "value": "Konstrukční systém EKORD je vhodný pro nízkoenergetická a pasivní řešení. Každý konkrétní projekt musí doložit své energetické parametry."
+      },
+      {
+        "id": "informace-29",
+        "tag": "h2",
+        "value": "Architektonické řešení EKORD"
+      },
+      {
+        "id": "informace-30",
+        "tag": "p",
+        "value": "U domu se řeší především přirozené světlo, výhled a pohodlí obyvatel, orientace obytných místností a soukromí zahrady."
+      },
+      {
+        "id": "informace-31",
+        "tag": "p",
+        "value": "Pro každou parcelu a investora vzniká vhodná individuální dispozice."
+      },
+      {
+        "id": "informace-32",
+        "tag": "h2",
+        "value": "Konstrukční systém EKORD"
+      },
+      {
+        "id": "informace-33",
+        "tag": "p",
+        "value": "Prohlédněte si názorné vodorovné a svislé detaily systému a ukázku řešení suterénu. Každý projekt musí být posouzen a zpracován pro konkrétní stavbu."
+      }
+    ],
+    "chcete-ekord.html": [
+      {
+        "id": "chcete-ekord-1",
+        "tag": "p",
+        "value": "EKORD · Chcete EKORD?"
+      },
+      {
+        "id": "chcete-ekord-2",
+        "tag": "h1",
+        "value": "Chcete EKORD?"
+      },
+      {
+        "id": "chcete-ekord-3",
+        "tag": "p",
+        "value": "Od nezávazné konzultace s autorem přes projektanta až k realizaci podle dohody s dodavatelem."
+      },
+      {
+        "id": "chcete-ekord-4",
+        "tag": "button",
+        "value": "1 · Autor: základní koncept"
+      },
+      {
+        "id": "chcete-ekord-5",
+        "tag": "button",
+        "value": "Jak se připravit"
+      },
+      {
+        "id": "chcete-ekord-6",
+        "tag": "button",
+        "value": "2 · Projektant: dokumentace"
+      },
+      {
+        "id": "chcete-ekord-7",
+        "tag": "button",
+        "value": "3 · Dodavatel: realizace"
+      },
+      {
+        "id": "chcete-ekord-8",
+        "tag": "h2",
+        "value": "1 · Autor: základní koncept"
+      },
+      {
+        "id": "chcete-ekord-9",
+        "tag": "p",
+        "value": "První nezávazná bezplatná konzultace s Ing. Marianem Grochem. Probereme možnosti parcely, počet obyvatel, výhled a vaše představy."
+      },
+      {
+        "id": "chcete-ekord-10",
+        "tag": "p",
+        "value": "Autor navrhne základní koncept individuálního řešení – nikoli hotový stavební projekt."
+      },
+      {
+        "id": "chcete-ekord-11",
+        "tag": "h2",
+        "value": "Jak se připravit"
+      },
+      {
+        "id": "chcete-ekord-12",
+        "tag": "p",
+        "value": "Připravte parcelní číslo, jednoduchou mapu nebo fotografie, orientaci pozemku a představu o životě rodiny."
+      },
+      {
+        "id": "chcete-ekord-13",
+        "tag": "p",
+        "value": "Společně hledáme vhodné osazení domu a dispozici. Podrobnosti lze doplnit během konzultace."
+      },
+      {
+        "id": "chcete-ekord-14",
+        "tag": "h2",
+        "value": "2 · Projektant: dokumentace"
+      },
+      {
+        "id": "chcete-ekord-15",
+        "tag": "p",
+        "value": "Na dohodnutý koncept navazuje projektant. Zpracuje projektovou dokumentaci pro povolení stavby a potřebné další stupně podle sjednaného rozsahu."
+      },
+      {
+        "id": "chcete-ekord-16",
+        "tag": "p",
+        "value": "Konkrétní technické řešení se vždy posoudí pro danou parcelu, konstrukci a související požadavky."
+      },
+      {
+        "id": "chcete-ekord-17",
+        "tag": "h2",
+        "value": "3 · Dodavatel: realizace"
+      },
+      {
+        "id": "chcete-ekord-18",
+        "tag": "p",
+        "value": "Vybraný dodavatel naváže na projekt a postaví dům v dohodnutém rozsahu, případně až na klíč."
+      },
+      {
+        "id": "chcete-ekord-19",
+        "tag": "p",
+        "value": "Podrobnosti realizačního postupu a nabídku generálního dodavatele najdete u partnera Bungalovy.com."
+      }
+    ]
+  },
+  "nav": [
+    {
+      "href": "index.html",
+      "label": "Úvod",
+      "contact": false
+    },
+    {
+      "href": "index.html#domy",
+      "label": "Domy",
+      "contact": false
+    },
+    {
+      "href": "o-domech.html",
+      "label": "Architektura",
+      "contact": false
+    },
+    {
+      "href": "konstrukce.html",
+      "label": "Konstrukční systém",
+      "contact": false
+    },
+    {
+      "href": "galerie.html",
+      "label": "Realizace",
+      "contact": false
+    },
+    {
+      "href": "informace.html",
+      "label": "Informace",
+      "contact": false
+    },
+    {
+      "href": "chcete-ekord.html",
+      "label": "Spolupráce",
+      "contact": false
+    },
+    {
+      "href": "index.html#kontakt",
+      "label": "Kontakt",
+      "contact": true
+    }
+  ]
+}

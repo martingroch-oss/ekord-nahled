@@ -1,39 +1,44 @@
-name: Sestavení webu
-# Po úpravě v redakčním systému (content/*.json, fotky) přegeneruje úvodní stránku, katalog a stránky domů
-# a požádá GitHub Pages o nové zveřejnění.
+name: Sestavení EKORD C2
 on:
   push:
     branches: [main]
-    paths: ["content/**", "site/**", "img/domy/foto/**", "pdf/**"]
+    paths:
+      - 'content/ekord-c2.json'
+      - 'admin/c2-render.mjs'
+      - 'admin/c2-templates.json'
+      - 'site/c2/**'
+      - 'img/domy/foto/c2-*.jpg'
+      - 'pdf/c2-*.pdf'
+      - '.github/workflows/build.yml'
   workflow_dispatch:
 permissions:
   contents: write
   pages: write
 concurrency:
-  group: sestaveni
+  group: sestaveni-c2
   cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-      - name: Sestavit stránky
-        env:
-          CAT_H: ${{ github.workspace }}
-          CAT_JSON: ${{ github.workspace }}/content/domy.json
-        run: python site/tools/build.py site/src.html index.html
-      - name: Uložit výsledek
+          ref: main
+      - name: Validovat, sestavit a uložit výsledek
         run: |
           git config user.name "ekord-redakce"
           git config user.email "ekord-redakce@users.noreply.github.com"
-          git add -A index.html domy.html dum content/uvod_pole.json content/menu_pole.json
-          if git diff --cached --quiet; then echo "beze změny"; exit 0; fi
-          git commit -m "Sestavení webu po úpravě obsahu"
-          git push
-      - name: Zveřejnit
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            node site/c2/build.mjs
+            git add -A navrh/varianty/c
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "EKORD C2: sestavení po úpravě obsahu"
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
+      - name: Zveřejnit sestavený web
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api -X POST repos/${{ github.repository }}/pages/builds || true
+        run: gh api -X POST repos/${{ github.repository }}/pages/builds

@@ -115,3 +115,13 @@
 }
 /* Keep the sky directly behind the headline even on taller desktop windows. */
 @media (min-width:851px){.variant-c .hero-c2 .hero-visual img{object-position:center top!important}}
+/* Redakční texty: long titles enlarge the reserved sky area only when needed. */
+.variant-c .hero-c2 .hero-head h1,.variant-c .hero-c2 .hero-right .lead{overflow-wrap:anywhere}
+@media(max-width:850px){
+ .variant-c .hero-c2 .hero-visual>a{height:calc(clamp(174px,61vw,460px) + var(--hero-reserve,108px))}
+ .variant-c .hero-c2 .hero-visual img{top:var(--hero-reserve,108px);height:calc(100% - var(--hero-reserve,108px))!important}
+}
+@media(max-width:360px){
+ .variant-c .hero-c2 .hero-visual>a{height:calc(clamp(174px,61vw,460px) + var(--hero-reserve,125px))}
+ .variant-c .hero-c2 .hero-visual img{top:var(--hero-reserve,125px);height:calc(100% - var(--hero-reserve,125px))!important}
+}
