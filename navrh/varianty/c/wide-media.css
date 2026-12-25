@@ -1,0 +1,49 @@
+/* C2 only: full-width exhibition images and drawings, never cropped.
+   Cards and gallery thumbnails remain compact; the opened view is full-width. */
+.variant-c .dum,
+.variant-c.page-construction main > .wrap,
+.variant-c.page-reference .split {
+  width:100%; max-width:none; padding-inline:clamp(8px,1vw,20px);
+}
+.variant-c .dum .page-head,
+.variant-c .dum .detail-cta,
+.variant-c .dum .home-section,
+.variant-c .dum .pager {
+  max-width:1480px; margin-inline:auto; padding-inline:clamp(12px,3vw,48px);
+}
+.variant-c .dum .main,
+.variant-c .dum .views,
+.variant-c .dum .plan { width:100%; max-width:none; margin-inline:0; }
+.variant-c .dum .main,
+.variant-c .dum .views figure,
+.variant-c .dum .plan figure {margin-inline:0;padding:0;min-width:0;}
+.variant-c .dum .main img,
+.variant-c .dum .views img,
+.variant-c .dum .plan img,
+.variant-c.page-reference .split .pane figure img,
+.variant-c.page-construction .map img {
+  display:block; width:100%; height:auto!important; max-width:none; max-height:none!important;
+  aspect-ratio:auto!important; object-fit:contain!important; object-position:center!important;
+}
+.variant-c .dum .views {grid-template-columns:minmax(0,1fr); gap:clamp(12px,2vw,32px); }
+.variant-c .dum .views button {display:block; width:100%; }
+.variant-c .dum .plan {padding-inline:0;}
+.variant-c .dum .plan h2,.variant-c .dum .plan figcaption,.variant-c .dum .plan > p {padding-inline:clamp(12px,3vw,48px);}
+.variant-c .dum .main figcaption,.variant-c .dum .views figcaption{padding:10px clamp(12px,2vw,32px);}
+.variant-c .dum .page-head h1{overflow-wrap:anywhere;}
+/* A reference page uses a horizontal section selector, then the whole image. */
+.variant-c.page-reference .split {grid-template-columns:minmax(0,1fr);gap:clamp(16px,2vw,30px);}
+.variant-c.page-reference .split .list{position:static;display:flex;flex-wrap:wrap;gap:4px 12px;}
+.variant-c.page-reference .split .list button{width:auto;flex:0 1 auto;min-height:44px;padding:10px 16px;}
+.variant-c.page-reference .split .pane figure{margin-inline:0;width:100%;min-width:0;}
+.variant-c.page-reference .split .pane .txt{margin-inline:auto;padding-inline:clamp(10px,2vw,24px);}
+.variant-c.page-construction .det h2,.variant-c.page-construction .det .help,.variant-c.page-construction .chips {padding-inline:clamp(8px,2vw,24px);}
+.variant-c.page-construction .map{width:100%;max-width:none;}
+/* Opened large view is full width; tall drawings scroll, rather than shrink/crop. */
+.variant-c dialog.lb {width:calc(100vw - 16px);max-width:none;max-height:96vh;overflow:auto; }
+.variant-c dialog.lb img {display:block;width:100%;height:auto;max-height:none;object-fit:contain;}
+@media(max-width:760px){
+  .variant-c.page-reference .split .list button{flex:1 1 44%;padding-inline:8px;}
+  .variant-c .dum .page-head,.variant-c .dum .detail-cta,.variant-c .dum .pager{padding-inline:10px;}
+  .variant-c dialog.lb{width:calc(100vw - 8px);}
+}
