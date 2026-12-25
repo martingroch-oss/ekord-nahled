@@ -1,5 +1,5 @@
 {
-  "intro": "Přízemní zděné rodinné domy pro zdravé, úsporné bydlení. Pro každého investora a každou parcelu vzniká individuální řešení s pokoji otevřenými do zeleně zahrady a s možností pasivního standardu.",
+  "intro": "Architektonické řešení EKORD spojuje individuální dispozici, výhled do zahrady a pohodlné přízemní bydlení. Konstrukční systém EKORD nabízí technické řešení zděného domu; konkrétní projekt může dosáhnout i pasivního standardu.",
   "proof": [
     [
       "Tisíce",
@@ -14,7 +14,7 @@
       "každé rodině, každému pozemku"
     ]
   ],
-  "author_text": "Navrhuji rodinné domy s důrazem na výhled, soukromí a každodenní pohodlí. Z konstrukčního systému EKORD vznikají velmi různé domy: od malých až po velkorysé. Nejdříve poznávám pozemek a představu investora, teprve poté hledám řešení.",
+  "author_text": "Navrhuji rodinné domy s důrazem na výhled, soukromí a každodenní pohodlí. Architektonické řešení přizpůsobuji pozemku a potřebám investora. Konstrukční systém EKORD pak nabízí technický základ pro velmi různé domy: od malých až po velkorysé.",
   "features": [
     [
       "Vše na jednom podlaží",
@@ -29,8 +29,8 @@
       "Promyšlený přesah střechy vytváří stín a rozšiřuje obytný prostor směrem ven."
     ],
     [
-      "Zděný konstrukční systém",
-      "Architektura a konstrukce vznikají společně; detaily jsou součástí autorského systému EKORD."
+      "Střecha jako součást architektury",
+      "Tvar a přesah střechy navazují na dispozici, orientaci domu a venkovní obytný prostor."
     ],
     [
       "Zdravé a úsporné bydlení",
@@ -75,7 +75,7 @@
   "faq": [
     [
       "Je EKORD typový dům?",
-      "EKORD je autorský konstrukční princip. Ukázky jednotlivých domů jsou inspirací; návrh se vždy řeší pro konkrétní parcelu a potřeby investora."
+      "Ne. Architektonické řešení EKORD je individuální návrh domu pro konkrétní parcelu a potřeby investora. Konstrukční systém EKORD popisuje technické provedení; ukázky domů jsou inspirací."
     ],
     [
       "Jak začneme?",
@@ -94,16 +94,17 @@
       "Cena závisí na konkrétním pozemku, zadání, dispozici, konstrukci a provedení. Rozpočet má smysl až pro dohodnuté řešení."
     ]
   ],
-  "about_lead": "Ekologické a ekonomické rodinné domy: vývoj systému, historie a autorský přístup Ing. Mariana Grocha.",
+  "about_lead": "Architektonické řešení EKORD vychází z potřeb obyvatel, charakteru pozemku a propojení domu se zahradou. Technické provedení řeší samostatně konstrukční systém EKORD.",
   "about": [
     {
       "id": "filozofie",
-      "title": "Filozofie autora",
+      "title": "Architektonické řešení EKORD",
       "image": "img/ilu/vyhled.jpg",
       "image_alt": "Výhled do zeleně",
       "paragraphs": [
         "Rodinnému domu dává pravý smysl zahrada, zahradě atrium. Dům má být příjemný zevnitř, nikoli jen navenek.",
-        "Přízemní dispozice, kontakt se zahradou a chráněná terasa jsou typické prvky řešení EKORD."
+        "Přízemní dispozice, kontakt se zahradou a chráněná terasa jsou typické prvky řešení EKORD.",
+        "Patří sem orientace domu a obytných místností, dispozice, tvar domu a střechy, soukromí, atrium a terasa."
       ],
       "links": []
     },
@@ -130,15 +131,15 @@
     },
     {
       "id": "konstrukce",
-      "title": "Autorský konstrukční systém",
+      "title": "Konstrukční systém EKORD",
       "image": "img/ilu/pasky.jpg",
       "image_alt": "Ukázka zděné konstrukce a obkladu",
       "paragraphs": [
-        "Řešení spojuje dispoziční koncept s konstrukcí a charakteristickým řešením střechy. Technické detaily jsou přístupné v názorných výkresech."
+        "Od individuálního architektonického návrhu je třeba odlišit konstrukční systém EKORD: technické řešení, skladby a detaily zděných domů. Samostatnou sekci tvoří názorné konstrukční výkresy."
       ],
       "links": [
         [
-          "Konstrukce",
+          "Konstrukční systém EKORD",
           "konstrukce.html"
         ]
       ]
@@ -149,7 +150,7 @@
       "image": "img/ilu/krajina.jpg",
       "image_alt": "Krajina a pozemek",
       "paragraphs": [
-        "Autorizovaný inženýr pro pozemní stavby, ČKAIT 0010822. Autor systému EKORD.",
+        "Autor architektonického řešení EKORD a konstrukčního systému EKORD.",
         "Při nezávazné bezplatné konzultaci vzniká základní koncept individuálního řešení."
       ],
       "links": [
@@ -233,14 +234,13 @@
       "image": "img/ilu/snih.jpg",
       "image_alt": "Dům v zimě",
       "paragraphs": [
-        "Konstrukční systém EKORD je vhodný pro nízkoenergetická a pasivní řešení. Každý konkrétní projekt musí doložit své energetické parametry.",
-        "Případné dotační možnosti závisí na platných podmínkách příslušného programu v době podání."
+        "Konstrukční systém EKORD je vhodný pro nízkoenergetická a pasivní řešení. Každý konkrétní projekt musí doložit své energetické parametry."
       ],
       "links": []
     },
     {
       "id": "architektura",
-      "title": "Architektonické řešení",
+      "title": "Architektonické řešení EKORD",
       "image": "img/ilu/atrium.jpg",
       "image_alt": "Atrium domu",
       "paragraphs": [
@@ -256,7 +256,7 @@
     },
     {
       "id": "konstrukce",
-      "title": "Konstrukční řešení",
+      "title": "Konstrukční systém EKORD",
       "image": "img/konstrukce/v00.png",
       "image_alt": "Typický řez EKORD",
       "paragraphs": [

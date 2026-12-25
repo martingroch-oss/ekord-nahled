@@ -16,3 +16,5 @@ Ostatní podklady nebyly retušovány.
 
 Build: `python3 site/variants/build.py` z kořene repozitáře.
 Náhledy mají noindex; produkční úvod ani produkční data se nemění.
+
+Redakční pravidla pro všechny další verze: autor je stavební inženýr a autor architektonického řešení a konstrukčního systému EKORD; neuvádět dřívější profesní autorizaci, komoru, číslo oprávnění ani informace o státní finanční podpoře. Terminologicky oddělovat architektonické řešení (dispozice, orientace, zahrada, vzhled) od konstrukčního systému (skladby, detaily, technické provedení). U obrázků domů zachovat celý rám původního podkladu, včetně střech a teras. Ve čtyřech webových výkresech Dv06, Dv06a, Dv06b, Dv06c bylo aktualizováno pouze označení materiálu na Pur Therm; nejde o posouzení technické ekvivalence. Původní výkresy jsou v revizní historii.

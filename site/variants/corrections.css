@@ -1,0 +1,14 @@
+/* The whole building, eaves and terraces must remain visible in every image frame. */
+.home-hero .hero-visual img,.catalog-grid .card-image img,.home-story .story-image img,.home-gallery img,.gal li img,.dum .views img,.dum .main img,.split .pane figure img {object-fit:contain!important;object-position:center!important}
+.home-hero .hero-visual img,.catalog-grid .card-image img,.home-gallery img,.home-story .story-image img,.gal li img {background:var(--bg-2,#e6e8df)}
+.catalog-grid a:hover img{transform:none!important}
+.home .hero-visual figcaption{position:static!important;max-width:none!important;margin:0!important}
+.variant-c .home-hero .hero-visual{display:flex;flex-direction:column;justify-content:center;aspect-ratio:auto!important;background:var(--bg-2)}
+.variant-c .home-hero .hero-visual a{display:flex;flex:1;align-items:center;min-height:0}
+.variant-c .home-hero .hero-visual img{position:static!important;height:auto!important;width:100%;max-height:70vh;aspect-ratio:auto!important}
+.variant-c .home-hero .hero-visual figcaption{background:var(--dark);padding:10px 12px}
+#konstrukcni-system .story-image img{background:#fff;border-radius:4px;aspect-ratio:auto!important}
+header.top nav.nav a[aria-current="location"]{border-bottom-color:currentColor!important}
+header.top nav.nav a.nav-contact[aria-current="location"]{text-decoration:underline;text-underline-offset:5px}
+@media(min-width:1101px) and (max-width:1350px){header.top nav.nav{gap:10px!important}header.top nav.nav a{font-size:13px!important}}
+@media(max-width:1100px){header.top .menu{display:block}header.top nav.nav:not(.open){display:none}header.top nav.nav.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--paper,#fff);padding:12px 20px 20px;gap:4px;max-height:calc(100vh - 90px);overflow:auto}}
