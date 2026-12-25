@@ -1,0 +1,58 @@
+'use strict';
+const key='ekord-dotaznik-2026-v1', $=id=>document.getElementById(id);
+const all=sections.flatMap(s=>s.questions);
+const known=new Set(all.map(q=>q.id)); let state={schema:1,answers:{},comments:{},reviewer:'',overall:''};
+function el(tag,props={},...children){const node=document.createElement(tag);Object.assign(node,props);for(const child of children)node.append(child);return node;}
+function update(){
+ const count=all.filter(q=>{const a=state.answers[q.id];return a&&(a.choice||a.text?.trim())}).length;
+ $('counter').textContent=count+' / '+all.length+' otázek vyplněno nebo označeno';$('progress').max=all.length;$('progress').value=count;
+ for(const s of sections){const n=s.questions.filter(q=>{const a=state.answers[q.id];return a&&(a.choice||a.text?.trim())}).length;$('count-'+s.id).textContent=n+' / '+s.questions.length+' označeno';}
+ try{localStorage.setItem(key,JSON.stringify(state));$('saveStatus').textContent='Uloženo v tomto prohlížeči.';}catch{$('saveStatus').textContent='Místní uložení není dostupné. Stáhněte JSON před zavřením.';}
+}
+function validate(d){
+ if(!d||d.schema!==1||!d.answers||typeof d.answers!=='object'||Array.isArray(d.answers))throw Error('Neplatný formát dotazníku.');
+ const clean={schema:1,answers:{},comments:{},reviewer:typeof d.reviewer==='string'?d.reviewer:'',overall:typeof d.overall==='string'?d.overall:''};
+ for(const [id,a] of Object.entries(d.answers)){if(!known.has(id)||!a||typeof a!=='object')continue;clean.answers[id]={choice:typeof a.choice==='string'?a.choice:'',text:typeof a.text==='string'?a.text:'',evidence:typeof a.evidence==='string'?a.evidence:''};}
+ for(const s of sections)if(typeof d.comments?.[s.id]==='string')clean.comments[s.id]=d.comments[s.id];return clean;
+}
+function render(){
+ $('contents').replaceChildren();$('sections').replaceChildren();
+ $('reviewer').value=state.reviewer;$('overall').value=state.overall;
+ for(const s of sections){
+ const link=el('a',{href:'#'+s.id,textContent:s.title+' ('+s.questions.length+')'});
+ const box=el('details',{id:s.id});link.addEventListener('click',()=>box.open=true);
+ $('contents').append(link);box.append(el('summary',{},s.title,el('small',{id:'count-'+s.id})));
+ for(const q of s.questions){
+ const a=state.answers[q.id]||{choice:'',text:'',evidence:''};
+ function change(k,v){state.answers[q.id]??={choice:'',text:'',evidence:''};state.answers[q.id][k]=v;update();}
+ const card=el('article',{className:'question',id:q.id},el('div',{className:'meta',textContent:q.id+(q.sheet?' · '+q.sheet:'')}),el('h3',{textContent:q.question}));
+ if(q.observation)card.append(el('p',{className:'observation',textContent:'Pozorování z rozboru: '+q.observation}));
+ if(q.image){const img=el('img',{src:q.image,alt:'Detail výkresu '+q.sheet+' pro '+q.id,loading:'lazy'});card.append(el('figure',{},el('a',{href:q.image,target:'_blank',rel:'noopener'},img),el('figcaption',{textContent:'Výřez R3 · '+q.sheet+' · '+q.id+' (kliknutím zvětšíte)'})));}
+ const group=el('div',{className:'choices'});group.setAttribute('role','group');group.setAttribute('aria-label','Volba odpovědi '+q.id);
+ const options=[...(q.options||['Potvrdit pravidlo / upřesnit','Opravit výklad']),'Nevím','Přeskočit','Bez volby'];
+ for(const choice of options){const radio=el('input',{type:'radio',name:q.id,value:choice==='Bez volby'?'':choice,checked:a.choice===(choice==='Bez volby'?'':choice)});radio.onchange=()=>change('choice',radio.value);group.append(el('label',{},radio,choice));}
+ const t=el('textarea',{id:'a-'+q.id,rows:3,value:a.text,placeholder:'Pravidlo, oprava, odkaz na jinou otázku…'});t.oninput=()=>change('text',t.value);
+ const e=el('input',{id:'e-'+q.id,value:a.evidence,placeholder:'Např. číslo detailu nebo listu'});e.oninput=()=>change('evidence',e.value);
+ card.append(group,el('label',{htmlFor:t.id,textContent:'Slovní odpověď'}),t,el('label',{htmlFor:e.id,textContent:'Odkaz na podklad (nepovinné)'}),e);box.append(card);
+ }
+ const comment=el('textarea',{id:'c-'+s.id,rows:4,value:state.comments[s.id]||''});comment.oninput=()=>{state.comments[s.id]=comment.value;update()};
+ box.append(el('label',{htmlFor:comment.id,textContent:'Volný komentář k celé části'}),comment);
+ $('sections').append(box);
+ }
+ update();
+}
+try{const old=localStorage.getItem(key);if(old)state=validate(JSON.parse(old));}catch{}
+render();
+$('reviewer').oninput=e=>{state.reviewer=e.target.value;update()};$('overall').oninput=e=>{state.overall=e.target.value;update()};
+function exported(){
+ const date=new Date().toISOString().slice(0,10);
+ return {...state,date,records:all.filter(q=>q.source_sha256&&state.answers[q.id]&&(state.answers[q.id].choice||state.answers[q.id].text)).map(q=>{const a=state.answers[q.id];return {id:q.id,source_sha256:q.source_sha256,crop_sha256:q.crop_sha256,status:a.choice==='Nevím'||a.choice==='Přeskočit'||!a.text?.trim()?'author_uncertain':a.choice==='Opravit výklad'?'author_correction':a.choice==='Potvrdit pravidlo / upřesnit'?'author_confirmed':'author_uncertain',decision:a.text||'',evidence_ref:a.evidence||'',reviewer:state.reviewer,date}})};
+}
+function asText(){let lines=['EKORD – Dotazník autora', 'Autor: '+(state.reviewer||'neuveden'), 'Datum: '+new Date().toLocaleDateString('cs-CZ'),''];for(const s of sections){lines.push(s.title.toUpperCase());for(const q of s.questions){const a=state.answers[q.id]||{};lines.push(q.id+' — '+(q.sheet?q.sheet+' — ':'')+q.question,'Odpověď: '+([a.choice,a.text].filter(Boolean).join(' | ')||'Bez odpovědi'));if(a.evidence)lines.push('Podklad: '+a.evidence);lines.push('');}lines.push('Komentář k části: '+(state.comments[s.id]||'—'),'');}lines.push('Závěrečný komentář: '+(state.overall||'—'));return lines.join('\n');}
+function download(name,data,type){const url=URL.createObjectURL(new Blob([data],{type})),a=el('a',{href:url,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);$('exportStatus').textContent='Soubor byl připraven ke stažení.';}
+$('json').onclick=()=>download('EKORD-odpovedi.json',JSON.stringify(exported(),null,2),'application/json');
+$('txt').onclick=()=>download('EKORD-odpovedi.txt',asText(),'text/plain;charset=utf-8');
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(asText());$('exportStatus').textContent='Text je ve schránce.';}catch{download('EKORD-odpovedi.txt',asText(),'text/plain;charset=utf-8')}};
+$('print').onclick=()=>{const popup=window.open('','_blank');if(!popup){$('exportStatus').textContent='Tiskové okno je blokované; stáhněte text.';return;}popup.document.title='EKORD – Odpovědi autora';const pre=popup.document.createElement('pre');pre.style.cssText='white-space:pre-wrap;font:14px/1.5 system-ui';pre.textContent=asText();popup.document.body.append(pre);popup.print();};
+$('import').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;const data=validate(JSON.parse(await file.text()));if(confirm('Načtením nahradíte současné odpovědi. Pokračovat?')){state=data;render();$('exportStatus').textContent='Odpovědi načteny.';}}catch{$('exportStatus').textContent='Soubor se nepodařilo načíst. Původní odpovědi zůstaly zachovány.';}finally{e.target.value=''}};
+$('reset').onclick=()=>{if(confirm('Opravdu vymazat všechny odpovědi a komentáře v tomto prohlížeči?')){state={schema:1,answers:{},comments:{},reviewer:'',overall:''};render();$('exportStatus').textContent='Odpovědi vymazány.';}};
