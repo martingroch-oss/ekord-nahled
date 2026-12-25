@@ -303,7 +303,7 @@ p{max-width:62ch;text-wrap:pretty}
 .top{position:sticky;top:0;z-index:50;background:rgba(246,245,240,.97);backdrop-filter:saturate(1.2) blur(14px);-webkit-backdrop-filter:saturate(1.2) blur(14px);box-shadow:0 1px 0 var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand img{width:40px}
+.brand img{width:clamp(115px,14vw,185px);height:auto}
 .brand b{font:500 17px/1 var(--sans);letter-spacing:.12em}
 .nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,34px)}
 .nav a{white-space:nowrap}.nav a:not(.btn){text-decoration:none;font-size:15px}
@@ -374,18 +374,18 @@ HEAD = """<!doctype html>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f6f5f0">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.0.16/index.css">
-<link rel="icon" href="%simg/znak.svg">
+<link rel="icon" href="%simg/original/favicon.ico">
 <style>%s</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="%sindex.html" aria-label="EKORD, úvod"><img src="%simg/znak.svg" alt=""><b>EKORD</b></a>
+  <a class="brand" href="%sindex.html" aria-label="EKORD, úvod"><img src="%simg/logo.png" alt="EKORD"></a>
   <nav class="nav">%s</nav>
 </div></header>
 <main>
 """
 FOOT = """</main>
-<footer class="wrap"><div class="foot"><span>Ing. Marian Groch, autor domů EKORD</span><span>Výkresy a fotky z původního webu ekord.cz. Kresby půdorysů jsou přečtené z výkresů.</span><a href="%sindex.html#kontakt">Napsat architektovi</a></div></footer>
+<footer class="wrap"><div class="foot"><span>Ing. Marian Groch, autor domů EKORD</span><span>Fotografie a výkresy výhradně z původního webu ekord.cz.</span><a href="%sindex.html#kontakt">Napsat architektovi</a></div></footer>
 </body>
 </html>
 """
@@ -396,7 +396,7 @@ SHOW_3D = False   # 3D prohlídka (procházka, model, 360°, průlet) je vypnut�
 TXT = {}          # texty z redakce (content/uvod.json), nastaví build.py
 MENU = None       # horní lišta z redakce (content/menu.json), nastaví build.py
 TX_FIELDS = []    # pole pro redakci: klíč, část webu, značka, výchozí text
-MENU_SUB = [dict(text="Úvod", href="index.html", desktop=True), dict(text="Katalog domů", href="domy.html"),
+MENU_SUB = [dict(text="Úvod", href="index.html", desktop=True), dict(text="Katalog domů", href="index.html#domy"),
             dict(text="Kontakt", href="index.html#kontakt", button=True)]
 
 
@@ -443,20 +443,23 @@ def esc(t):
     return html.escape(t or "", quote=True)
 
 
+# Manifest obsahuje pouze byte-for-byte shodné obrázky z původního webu EKORD.
+ORIGINAL = json.load(open(os.path.join(H,"site/original-images.json")))
+def original_of(h):
+    assets = ORIGINAL.get(h["slug"], {"photos":[],"plans":[]})
+    permitted = set(h.get("photo_files") or [])
+    return {"photos":[f for f in assets["photos"] if f in permitted and os.path.isfile(os.path.join(H,f))],
+            "plans":[f for f in assets["plans"] if os.path.isfile(os.path.join(H,f))]}
+
 def tile(h, pre=""):
-    p = h.get("plan")
     sub = "%d m²" % h["m2"] + (" · " + h["persons"] if h.get("persons") else "")
-    # Katalog je fotograficky orientovaný; půdorys zůstává na detailu domu.
-    # Původní galerie obsahuje fotografie i vizualizace, neoznačujeme je všechny za realizace.
-    photos = [f for f in h.get("photo_files", []) if os.path.isfile(os.path.join(H, f))]
-    if photos:
-        im = '<img class="photo" src="%s%s" alt="Dům %s – obrázek z galerie" loading="lazy">' % (pre, esc(photos[0]), esc(h["title"]))
-    elif p and p["kind"] == "svg":
-        im = '<img src="%s%s" alt="Půdorys domu %s" loading="lazy">' % (pre, esc(p["thumb"]), esc(h["title"]))
-    elif p:
-        im = '<img class="raster" src="%s%s" alt="Původní výkres domu %s" loading="lazy">' % (pre, esc(p["thumb"]), esc(h["title"]))
+    o = original_of(h)
+    if o["photos"]:
+        im = '<img class="photo" src="%s%s" alt="Dům %s – obrázek z původní galerie" loading="lazy">' % (pre, esc(o["photos"][0]), esc(h["title"]))
+    elif o["plans"]:
+        im = '<img src="%s%s" alt="Původní výkres domu %s" loading="lazy">' % (pre, esc(o["plans"][0]), esc(h["title"]))
     else:
-        im = ""
+        im = "<span>Původní výkres v PDF</span>"
     return ('<li><a href="%sdum/%s.html"><div class="pl">%s</div><b>%s</b><span>%s</span></a></li>'
             % (pre, h["slug"], im, esc(h["title"]), esc(sub)))
 
@@ -500,23 +503,13 @@ def pages(cat=None):
         i = [x["slug"] for x in sib].index(h["slug"])
         prev_, next_ = sib[i - 1] if i > 0 else None, sib[i + 1] if i + 1 < len(sib) else None
         o = [HEAD % ("Dům EKORD %s" % h["title"], esc(h["desc"]), "../", CSS, "../", "../", nav_sub("../"))]
-        series_links = " · ".join('<a href="../domy.html#%s">%s</a>' % (s, esc(sname[s])) for s in h["series"])
-        o.append('<section class="wrap intro house"><p class="eyebrow"><a href="../domy.html">Všechny domy</a> / %s</p>'
+        series_links = " · ".join('<a href="../index.html?rada=%s#domy">%s</a>' % (s, esc(sname[s])) for s in h["series"])
+        o.append('<section class="wrap intro house"><p class="eyebrow"><a href="../index.html#domy">Všechny domy</a> / %s</p>'
                  '<h1 style="margin-top:16px">Dům %s</h1><p class="lead">%s</p>' % (series_links, esc(h["title"]), esc(h["desc"])))
-        rr = render_of(h)                                 # F142: pohled nahoře, půdorys dole
-        if rr:
-            o.append('<figure class="render"><img src="../%s" alt="Vizualizace domu %s od zahrady" width="1600" height="900" fetchpriority="high">'
-                     '<figcaption>Vizualizace z&nbsp;3D modelu postaveného podle výkresu: %s. Materiály jsou ilustrační, '
-                     'fasádu a&nbsp;krytinu vybíráte s&nbsp;architektem.</figcaption></figure>' % (rr[0][0], esc(h["title"]), rr[1]))
+        original = original_of(h)
         meta = [("Plocha podle názvu", "%d m²" % h["m2"])]
         if h.get("persons"):
             meta.append(("Obyvatelé", h["persons"][0].upper() + h["persons"][1:]))
-        p = h.get("plan") or {}
-        if p.get("kind") == "svg":
-            if p.get("beds"):
-                meta.append(("Postele v půdorysu", str(p["beds"])))
-            if p.get("rooms"):
-                meta.append(("Místnosti", str(len(p["rooms"]))))
         o.append('<div class="meta">%s</div>' % "".join('<div><small>%s</small><b>%s</b></div>' % (a, esc(b)) for a, b in meta))
         links = []
         if h["slug"] == "182j47" and SHOW_3D:
@@ -529,25 +522,12 @@ def pages(cat=None):
         if (h.get("text") or "").strip():                 # delší popis domu z redakčního systému, odstavce po prázdném řádku
             o.append('<div class="about">%s</div>' % "".join("<p>%s</p>" % nbsp(esc(t.strip())).replace("\n", "<br>")
                                                          for t in re.split(r"\n\s*\n", h["text"]) if t.strip()))
-        low = []
-        if p.get("kind") == "svg":
-            svg = re.sub(r"<\?xml[^>]*>", "", open(os.path.join(H, p["big"])).read())
-            low.append('<figure class="plan">%s<figcaption>Půdorys se zařízením, nakreslený z&nbsp;původního výkresu. '
-                     'Plochy místností jsou z&nbsp;kót výkresu.</figcaption></figure>' % svg)
-        elif p.get("kind") == "img":
-            low.append('<figure class="plan"><img src="../%s" alt="Původní výkres domu %s" width="%d" height="%d">'
-                     '<figcaption>Původní výkres domu.</figcaption></figure>' % (p["big"], esc(h["title"]), p["w"], p["h"]))
-        if p.get("kind") == "svg" and p.get("rooms"):    # F141: jen seznam místností, obrázek střechy na stránce domu není
-            rooms = "".join('<li>%s<span>%s m²</span></li>' % (esc(r["name"][0].upper() + r["name"][1:]), ("%.1f" % r["area"]).replace(".", ","))
-                            for r in sorted(p.get("rooms") or [], key=lambda r: -r["area"]))
-            low.append('<div class="two"><div><h3 style="margin-bottom:18px">%s</h3><ul class="rooms">%s</ul></div><div></div></div>'
-                     % (tx("dum.mistnosti", "Místnosti", "Stránka domu", "h3"), rooms))
-        extra = [(f, "Vizualizace domu %s ve dne" % h["title"]) for f in (rr[0][1:] if rr else [])]
-        pics = extra + [(f, "Dům %s, foto nebo vizualizace %d" % (h["title"], k + 1)) for k, f in enumerate(h.get("photo_files") or [])]
+        pics = original["photos"]
         if pics:
             o.append('<div class="photos">%s</div>' % "".join(
-                '<figure><img src="../%s" alt="%s" loading="lazy"></figure>' % (f, esc(a)) for f, a in pics))
-        o += low
+                '<figure><img src="../%s" alt="Dům %s – obrázek z původní galerie" loading="lazy"></figure>' % (esc(f), esc(h["title"])) for f in pics))
+        for f in original["plans"]:
+            o.append('<figure class="plan"><img src="../%s" alt="Původní výkres domu %s" loading="lazy"><figcaption>Původní výkres domu.</figcaption></figure>' % (esc(f), esc(h["title"])))
         o.append('<div class="cta"><h2>%s</h2><a class="btn" href="../index.html#kontakt">%s <span class="ar">→</span></a></div>'
                  % (tx("dum.cta", "Tento dům upravíme pro váš pozemek", "Stránka domu", "h2"), tx("dum.cta_tlacitko", "Napsat architektovi", "Stránka domu")))
         o.append('<nav class="pager" aria-label="Další domy řady">%s%s</nav></section>' % (

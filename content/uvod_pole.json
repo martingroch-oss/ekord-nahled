@@ -32,21 +32,27 @@
  },
  {
   "key": "domy.p1",
-  "section": "Všechny domy",
+  "section": "Katalog domů",
   "tag": "p",
-  "default": "Vybrané návrhy"
+  "default": "Katalog domů"
  },
  {
   "key": "domy.h21",
-  "section": "Všechny domy",
+  "section": "Katalog domů",
   "tag": "h2",
   "default": "Najděte svůj typ domu"
  },
  {
   "key": "domy.p2",
-  "section": "Všechny domy",
+  "section": "Katalog domů",
   "tag": "p",
-  "default": "Od kompaktního přízemního domu až po velkorysé vícegenerační bydlení. Každý návrh lze upravit."
+  "default": "Prohlédněte si všechny řady domů EKORD. Každý návrh lze upravit pro váš pozemek."
+ },
+ {
+  "key": "domy.p3",
+  "section": "Katalog domů",
+  "tag": "p",
+  "default": "Žádný dům neodpovídá výběru. Zkuste jinou řadu nebo název."
  },
  {
   "key": "den.p1",
@@ -437,11 +443,5 @@
   "section": "Stránka domu",
   "tag": "p",
   "default": "Napsat architektovi"
- },
- {
-  "key": "dum.mistnosti",
-  "section": "Stránka domu",
-  "tag": "h3",
-  "default": "Místnosti"
  }
 ]

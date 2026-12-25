@@ -6,7 +6,7 @@
   },
   {
    "text": "Katalog domů",
-   "href": "domy.html"
+   "href": "#domy"
   },
   {
    "text": "Konstrukce",
@@ -34,7 +34,7 @@
   },
   {
    "text": "Katalog domů",
-   "href": "domy.html"
+   "href": "index.html#domy"
   },
   {
    "text": "Kontakt",
@@ -45,7 +45,7 @@
  "odkazy": [
   {
    "href": "#domy",
-   "label": "Všechny domy"
+   "label": "Katalog domů"
   },
   {
    "href": "#den",
