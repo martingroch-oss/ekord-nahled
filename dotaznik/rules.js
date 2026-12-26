@@ -1,4 +1,4 @@
-const rulesEdition='2026-12-26a';
+const rulesEdition='2026-12-26b';
 const rules=[
 {id:'P01',title:'Který výkres rozhoduje',text:'Schválené prosincové půdorysy v PDF bereme jako správný podklad pro uspořádání stěn, místností a otvorů. Z původního CAD můžeme převzít přesnější rozměry jen tehdy, když jde o stejnou revizi. Při rozporu nic nedokreslujeme odhadem, ale označíme, co potřebujeme upřesnit.'},
 {id:'P02',title:'Okna, zalomené prosklení a sloupky',text:'Čteme celý tvar okna z půdorysu, včetně zalomení 135° a všech skutečných sloupků. Samostatný nosný sloupek nerozpoznáváme automaticky jen podle čáry rámu. Jestliže zakreslený spoj není jednoznačný, vyžádáme detail.'},
@@ -18,3 +18,12 @@ const rules=[
 {id:'P16',title:'Zalomené a pevné / otvíravé okno (verze 5.11)',text:'U zalomení 135° se podle typových detailů stýkají samostatná trojskla s dřevěnými rámy přes skutečný zalomený spojovací profil, ne prostým průsečíkem čar. Samostatný venkovní sloupek ponecháváme samostatně. Pevná a otvíravá část mohou mít různě odsazené profily; zachováváme jejich kreslenou geometrii.',source:'https://www.ekord.cz/media/images/Galerie-verze5Y/2.Konstrucni-reseni/detaily-horizontalniho-rezu/5-11h7.pdf',sourceName:'Detail H7; další příklady H10, H12–H15'},
 {id:'P17',title:'Posuvné a otevíravé dveře, vestavby (verze 5.11)',text:'U vnitřních prosklených příček může být ocelový sloup v obkladovém čtverci otočeném 45°. Posuvné pouzdro může využít zadní stěnu věšákové sestavy nebo kuchyňské linky; není to plná nosná příčka. Vestavba může z jedné strany nahradit zdvojenou příčku, nikoliv skutečnou jednoduchou příčku. Dveřní detail H16 uvádí 50 mm rám a nejméně 100 mm stěny od rohu. Použít po ověření konkrétní situace.',source:'https://www.ekord.cz/media/images/Galerie-verze5Y/2.Konstrucni-reseni/detaily-horizontalniho-rezu/5-11h19.pdf',sourceName:'Detail H19; další příklady H11, H16, H18, H20'}
 ];
+
+const ruleGroups=[
+{title:'Podklady, půdorys a přesnost',ids:['P01','P13']},
+{title:'Okna, dveře, rámy a sloupky',ids:['P02','P03','P04','P05','P15','P16','P17']},
+{title:'Desky, střechy a schodiště',ids:['P06','P07','P08','P14']},
+{title:'Interiér a vybavení',ids:['P09','P10']},
+{title:'Materiály a zobrazení',ids:['P11','P12']}
+];
+const martinRules=new Set(['P01','P04','P05','P07','P08','P09','P10','P11','P12']);
