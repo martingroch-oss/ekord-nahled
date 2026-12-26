@@ -5,7 +5,7 @@ const deferred=new Set(['DEC08-Q21','DEC08-Q22']);
 const resolved=new Map();
 const active=q=>!deferred.has(q.id)&&!resolved.has(q.id);
 const activeQuestions=all.filter(active);
-const priorityIds=['3D-26','3D-27','DEC08-Q23','3D-20','3D-01','3D-02','3D-04','3D-05','3D-06','3D-07','3D-09','3D-10','3D-11','3D-14','3D-24','3D-25','R4-01','R4-02','R4-03','R4-04','R4-10','DEC08-Q39','DEC08-Q45','DEC08-Q49'];
+const priorityIds=['3D-23','3D-28','3D-26','3D-27','DEC08-Q23','3D-20','3D-01','3D-02','3D-04','3D-05','3D-06','3D-07','3D-09','3D-10','3D-11','3D-14','3D-24','3D-25','R4-01','R4-02','R4-03','R4-04','R4-10','DEC08-Q39','DEC08-Q45','DEC08-Q49'];
 const prioritySet=new Set(priorityIds);
 const viewSections=[{id:'priority',title:'Nejdůležitější otevřené otázky',questions:priorityIds.map(id=>all.find(q=>q.id===id)).filter(q=>q&&active(q))},...sections.map(s=>({...s,questions:s.questions.filter(q=>!prioritySet.has(q.id))}))];
 const commentIds=[...sections.map(s=>s.id),...rules.map(r=>r.id),'other','priority'];
