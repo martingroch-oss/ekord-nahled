@@ -1,4 +1,4 @@
-const rulesEdition='2026-12-26e';
+const rulesEdition='2026-12-26f';
 const rules=[
 {id:'P01',title:'Který výkres rozhoduje',text:'Schválené prosincové půdorysy v PDF bereme jako správný podklad pro uspořádání stěn, místností a otvorů. Z původního CAD můžeme převzít přesnější rozměry jen tehdy, když jde o stejnou revizi. Při rozporu nic nedokreslujeme odhadem, ale označíme, co potřebujeme upřesnit.'},
 {id:'P02',title:'Okna, zalomené prosklení a sloupky',text:'Čteme celý tvar okna z půdorysu, včetně zalomení 135° a všech skutečných sloupků. Samostatný nosný sloupek nerozpoznáváme automaticky jen podle čáry rámu. Jestliže zakreslený spoj není jednoznačný, vyžádáme detail.'},
@@ -25,7 +25,8 @@ const rules=[
 {id:'P23',title:'Výhled a přesah terasy v domě 158j813',text:'Popis domu 158j813 zdůrazňuje francouzská okna, výhled po zahradní úhlopříčce a velký přesah střechy chránící část terasy. Je to vodítko k významu skutečné geometrie; přesný rozsah a výšku přebíráme z doloženého půdorysu a řezu.',kind:'editorial',source:'https://www.ceskestavby.cz/clanky/domem-mesice-brezna-2021-se-stal-unikatni-pasivni-bungalov-ekord-158j813-28996.html',sourceName:'Popis domu 158j813'},
 {id:'P24',title:'Vestavba nesmí uzavřít průchod',text:'U vstupní skříně 158j813 první pokus s nepřesným odsazením nebyl správný. Druhý pokus zvětšil korpus až ke třem stěnám a zablokoval průchod šatnou; Martin ho odmítl. Správný postup zachovává původní tvar a hloubku a ověřuje pouze potřebný posun, volný průchod, orientaci a pohyb dveří. Poučení: automaticky nevyplňovat všechny mezery mezi vestavbou a stěnou.'},
 {id:'P25',title:'Mezera nebo posuvná kapsa není chybějící nábytek',text:'U vstupních vestaveb 200kYZ je ve zdrojovém půdorysu skutečná trojúhelníková kapsa přibližně 351 × 107 mm. Její funkce zatím není určena. Detail H19 dokládá, že posuvné pouzdro může využívat zadní stěnu věšákové sestavy nebo kuchyňské linky. Nejasnou kapsu ponechat, nikdy ji bez důkazu nevyplňovat.',source:'https://www.ekord.cz/media/images/Galerie-verze5Y/2.Konstrucni-reseni/detaily-horizontalniho-rezu/5-11h19.pdf',sourceName:'Typový detail H19 (5.11)'},
-{id:'P26',title:'Podbití, římsové čelo a okap jsou různé části',text:'Světlé podbití není automaticky materiálem svislého římsového čela. Původní fotografie 158j813 dokládají šedé až tmavé čelo mezi světlým podbitím a tmavým okapem. U 200kYZ a 241 je také doloženo tmavé čelo, přesný odstín se však může lišit. Řešení volíme podle skutečné varianty V5/V6 a původního pohledu; neobarvujeme všechny části střechy jedním odstínem.'}
+{id:'P26',title:'Podbití, římsové čelo a okap jsou různé části',text:'Světlé podbití není automaticky materiálem svislého římsového čela. Původní fotografie 158j813 dokládají šedé až tmavé čelo mezi světlým podbitím a tmavým okapem. U 200kYZ a 241 je také doloženo tmavé čelo, přesný odstín se však může lišit. Řešení volíme podle skutečné varianty V5/V6 a původního pohledu; neobarvujeme všechny části střechy jedním odstínem.'},
+{id:'P27',title:'Povinná obrazová kontrola každého domu',text:'Než určíme vzhled jednotlivých částí domu, vyhledáme původní fotografie skutečné realizace nebo původní schválené vizualizace před našimi dodatečnými AI úpravami. Ověříme přesnou variantu a revizi, porovnáme snímky s pohledy a řezy a určíme místní materiály a barvy jednotlivých ploch, včetně svislého římsového čela, vodorovného podbití a okapu. Barvu ani materiál nikdy nepřenášíme plošně na jiné části nebo domy. Pokud podklad chybí nebo si odporuje, ponecháme údaj neověřený (HOLD). Fotografie vysvětluje vzhled, nikoliv přesné rozměry CAD.'}
 ];
 
 const ruleGroups=[
@@ -33,6 +34,6 @@ const ruleGroups=[
 {title:'Okna, dveře, rámy a sloupky',ids:['P02','P03','P04','P05','P15','P16','P17','P21']},
 {title:'Desky, střechy a schodiště',ids:['P06','P07','P08','P14','P20','P22','P23','P26']},
 {title:'Interiér a vybavení',ids:['P09','P10','P24','P25']},
-{title:'Materiály a zobrazení',ids:['P11','P12']}
+{title:'Materiály a zobrazení',ids:['P11','P12','P27']}
 ];
-const martinRules=new Set(['P01','P04','P05','P07','P08','P09','P10','P11','P12','P24','P25','P26']);
+const martinRules=new Set(['P01','P04','P05','P07','P08','P09','P10','P11','P12','P24','P25','P26','P27']);
