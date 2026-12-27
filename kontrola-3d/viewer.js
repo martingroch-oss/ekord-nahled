@@ -269,3 +269,78 @@ share.onclick=async()=>{
 }
 window.addEventListener('hashchange',openFragment)
 openFragment()
+
+function windowGuide(data){
+ const panel=$('#okna'),house=$('#mapHouse'),group=$('#mapPick'),zoomBtn=$('#mapZoom')
+ const layers=[$('#mapPlan'),$('#mapFront')]
+ const views=[...panel.querySelectorAll('.mapView')]
+ let index=0,detail=false
+ const format=x=>100*x+'%'
+ for(const key of Object.keys(data))house.add(new Option(key,key))
+ for(const [side,v] of views.entries()){
+  const pic=new Image()
+  pic.alt=''
+  v.append(pic,document.createElement('span'))
+  v.onclick=()=>{
+   const step=layers[side].selectedIndex
+   const model=data[house.value]
+   const key=model.files[side][step]
+   byPath.get(key).click()
+   if(!detail)return
+   const [x,y]=model.points[index][side]
+   size(4)
+   pan.scrollLeft=x*frame.offsetWidth-pan.clientWidth/2
+   pan.scrollTop=y*frame.offsetHeight-pan.clientHeight/2
+  }
+ }
+ function paint(){
+  if(!panel.open)return
+  const model=data[house.value],p=model.points[index]
+  for(const [i,b] of [...group.children].entries())b.setAttribute('aria-pressed',String(index===i))
+  zoomBtn.setAttribute('aria-pressed',String(detail))
+  zoomBtn.textContent=detail?'Celek':'Detail'
+  $('#mapName').textContent=(index+1)+' / '+model.points.length+'  ·  '+p[2]
+  $('#mapCaution').textContent=model.caption+' Značka vychází z polohy profilu ve výšce 1,1 m v modelu. Shodu s výkresem je třeba ověřit. Retuš je ilustrace.'
+  for(const [side,v] of views.entries()){
+   const key=model.files[side][layers[side].selectedIndex]
+   const [x,y]=p[side], mag=detail?4:1
+   const dx=Math.max(1-mag,Math.min(0,.5-x*mag))
+   const dy=Math.max(1-mag,Math.min(0,.5-y*mag))
+   const img=v.firstChild,mark=v.lastChild,src=byPath.get(key).querySelector('img')
+   v.style.aspectRatio=src.getAttribute('width')+'/'+src.getAttribute('height')
+   if(img.getAttribute('src')!==key)img.src=key
+   Object.assign(img.style,{width:format(mag),left:format(dx),top:format(dy)})
+   Object.assign(mark.style,{left:format(x*mag+dx),top:format(y*mag+dy)})
+  }
+ }
+ function resetGuide(){
+  index=0
+  const model=data[house.value]
+  layers[1].options[1].textContent='Blender R'+model.rev
+  layers[1].options[0].textContent=model.cad
+  group.replaceChildren()
+  model.points.forEach((p,i)=>{
+   const b=document.createElement('button')
+   b.textContent=i+1
+   b.setAttribute('aria-label',(i+1)+' · '+p[2])
+   b.type='button'
+   b.onclick=()=>{index=i;paint()}
+   group.append(b)
+  })
+  paint()
+ }
+ house.onchange=resetGuide
+ for(const layer of layers)layer.onchange=paint
+ zoomBtn.onclick=()=>{detail=!detail;paint()}
+ panel.ontoggle=paint
+ panel.hidden=false
+ resetGuide()
+ function locate(){
+  if(location.hash!=='#okna')return
+  panel.open=true
+  panel.scrollIntoView()
+ }
+ window.addEventListener('hashchange',locate)
+ locate()
+}
+windowGuide({"182j47": {"rev": "82", "files": [["182j47/original.png", "182j47/prekresleni.png", "182j47/shora.jpg"], ["182j47/r82-model.png", "182j47/r82.jpg", "182j47/retus82.jpg"]], "cad": "FreeCAD + R31", "points": [[[0.2620441, 0.8294391], [0.1667468, 0.6300061], "E10 · roh levého okna"], [[0.407758, 0.6978337], [0.337288, 0.6337936], "E09 · přímý sloupek velkého okna"], [[0.7479662, 0.7965957], [0.6468564, 0.6124325], "E08 · levý roh nad suterénem"], [[0.8584602, 0.6978337], [0.7818783, 0.6160182], "E07 · pravý roh nad suterénem"]], "caption": "Srovnáváme přízemí. Pohled na spodní podlaží závisí na pracovním profilu svahu."}, "232j67": {"rev": "81", "files": [["232j67/original.png", "232j67/prekresleni.png", "232j67/shora.jpg"], ["232j67/r81-model.png", "232j67/r81.jpg", "232j67/retus81.jpg"]], "cad": "FreeCAD + R31", "points": [[[0.2725579, 0.8074325], [0.260767, 0.5407237], "Levé křídlo · spoj u dveří"], [[0.483107, 0.5630968], [0.4771657, 0.5304971], "Obývací pokoj · první zalomení"], [[0.5210421, 0.6202176], [0.5077278, 0.5327504], "Obývací pokoj · druhé zalomení"]], "caption": "U posledních dvou bodů sledujte oba konce stejného šikmého pole. Přesný tvar spoje zatím není ověřený."}, "158j813": {"rev": "76", "files": [["158j813/original.png", "158j813/prekresleni.png", "158j813/shora.jpg"], ["158j813/ramy.png", "158j813/r76.jpg", "158j813/retus76.jpg"]], "cad": "FreeCAD R27", "points": [[[0.2889262, 0.8151445], [0.1871528, 0.6516196], "E01 · levé okno"], [[0.4710385, 0.7122266], [0.3905663, 0.6517492], "E02 · první zalomení"], [[0.5160727, 0.6469167], [0.4543528, 0.651444], "E02 · druhé zalomení"], [[0.7196409, 0.7643047], [0.6226867, 0.6537614], "E03 · spoj uprostřed pravého křídla"], [[0.8392839, 0.6626251], [0.779449, 0.6535145], "E04 · krajní okno vpravo"]], "caption": "V průmětu původního modelu R27 nejsou žaluzie z pozdější vizualizace. Polohu zaměřujeme podle rámu."}})
