@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s)
 const dlg=$('dialog'), frame=$('.frame'), pan=$('.pan'), range=$('input')
 const items=[...document.querySelectorAll('.preview')]
 const stage=$('#stage')
-let sectionId=''
+let sectionId='',displayed=''
 function updateStage(a,b){
  const section=a.closest('section')
  if(section.id!==sectionId){
@@ -38,10 +38,21 @@ function updateStage(a,b){
 }
 stage.onchange=()=>{
  const key=stage.value
+ // A shared image keeps the same registration when switching comparison pairs.
+ const keep=dlg.open&&key.includes('|')&&displayed.includes('|')&&
+   key.split('|').some(k=>displayed.split('|').includes(k))
+ const snapshot=keep?{zoom,x:pan.scrollLeft,y:pan.scrollTop,fade:dlg.classList.contains('fading'),amount:range.value}:null
  if(key.includes('|')){
   const btn=[...document.querySelectorAll('[data-pair]')].find(el=>el.dataset.pair===key)
   btn.click()
  }else show(items.findIndex(el=>el.getAttribute('href')===key))
+ if(snapshot){
+  size(snapshot.zoom)
+  pan.scrollLeft=snapshot.x
+  pan.scrollTop=snapshot.y
+  range.value=snapshot.amount
+  fading(snapshot.fade)
+ }
 }
 
 let pos=0,zoom=1,ratio=1
@@ -64,6 +75,7 @@ function show(index,second,names){
  $('#under').src=second?second.href:a.href
  $('#under').alt=(second||a).querySelector('img').alt
  updateStage(a,second)
+ displayed=stage.value
  const ai=[a,second].some(el=>el&&el.getAttribute('href').includes('/retus'))
  $('#tit').textContent=a.dataset.name.split(' · ')[0]+' · HOLD'+(ai?' · AI ilustrace':'')
  if(second){
