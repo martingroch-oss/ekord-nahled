@@ -124,3 +124,5 @@ section,figure{scroll-margin-top:90px}
  nav small{display:none}
  section,figure{scroll-margin-top:94px}
 }
+@media(max-width:1090px){nav .brand{display:none}nav>div{justify-content:space-between;gap:0 6px}}
+@media(max-width:740px){nav>div{gap:0}}
