@@ -106,3 +106,10 @@ section,figure{scroll-margin-top:90px}
 .compare .frame:not(.zoomed){cursor:ew-resize;touch-action:pan-y}
 .frame.zoomed{cursor:grab}
 .frame.zoomed:active{cursor:grabbing}
+@media(max-width:800px){.brand small{display:none}}
+@media(max-width:610px){
+nav>div{display:grid;grid-template-columns:repeat(3,1fr);gap:0 10px}
+nav a{min-height:44px;font-size:14px;justify-content:center}
+nav .brand{display:none}
+section,figure{scroll-margin-top:90px}
+}
