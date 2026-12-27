@@ -22,7 +22,7 @@ function updateStage(a,b){
    const title=fig.querySelector('h3').textContent,badge=fig.querySelector('.badge').textContent
    const name=number+' · '+title+' · '+badge
    const base=/^0[12345]$/.test(number)&&!seen.has(number)
-   const garden=/\/(r\d+|retus\d+)\.jpg$/.test(item.href)
+   const garden=item.href.endsWith("/shora.jpg")||/\/(r\d+|retus\d+)\.jpg$/.test(item.href)
    const dest=base||garden?main:details
    dest.append(new Option(name,item.getAttribute('href')))
    seen.add(number)
@@ -75,10 +75,24 @@ function show(index,second,names){
   const captions=(names||(a.href.endsWith('.png')?'Originál|Překreslení':'Render|Retuš')).split('|')
   labels.forEach((label,i)=>label.textContent=captions[i])
  }
+ fading(false)
  if(!dlg.open)dlg.showModal()
  size(1)
 }
-range.oninput=()=>frame.style.setProperty('--cut',range.value+'%')
+const blend=$('#blend')
+function fading(on){
+ dlg.classList.toggle('fading',on)
+ blend.setAttribute('aria-pressed',String(on))
+ range.setAttribute('aria-label',on?'Průhlednost překryvu':'Rozdělení snímků')
+ range.oninput()
+}
+blend.onclick=()=>fading(!dlg.classList.contains('fading'))
+range.oninput=()=>{
+ frame.style.setProperty('--cut',range.value+'%')
+ frame.style.setProperty('--amount',String(Number(range.value)/100))
+ const [a,b]=Array.from(dlg.querySelectorAll('.split span'),el=>el.textContent)
+ range.setAttribute('aria-valuetext',a+' '+range.value+' %, '+b+' '+(100-Number(range.value))+' %')
+}
 items.forEach((a,i)=>a.onclick=e=>{
  if(e.ctrlKey||e.metaKey||!dlg.showModal)return
  e.preventDefault()

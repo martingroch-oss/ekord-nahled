@@ -174,3 +174,15 @@ nav.many.hasSelect>.compact{display:flex;align-items:center;gap:6px}
  .route>div{grid-template-columns:repeat(2,minmax(0,1fr))}
  .route>div a,.route .all{font-size:14px}
 }
+
+.route>div .topview{grid-column:1/-1;color:var(--ink);background:#f1f7f4;font-weight:650}
+.ortho{flex-wrap:wrap}
+.ortho span{flex:1 1 350px}
+@media(max-width:820px){.ortho span{flex:auto}}
+#blend{display:none}
+.compare .controls #blend{display:block;font:600 14px/1 system-ui,sans-serif;min-height:44px;padding:0 12px}
+#blend[aria-pressed=true]{color:#102d29;background:#f2bc86}
+.compare.fading #over{clip-path:none;opacity:var(--amount)}
+.compare.fading .frame i{display:none}
+@media(max-height:500px){.compare .controls{display:flex}}
+@media(max-height:380px) and (min-width:500px){.toolbar strong{width:auto}.compare .controls{padding-top:0}.toolbar,.split{padding:1px 6px}}
