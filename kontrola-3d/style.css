@@ -109,3 +109,18 @@ nav a.active{color:#ffcb98}
  .jump:first-of-type{margin-top:12px}
  .jump+.jump{margin-top:4px;padding-top:4px;border-top:1px solid var(--line)}
 }
+
+nav>.compact{display:none}
+nav .compact a{font-size:14px;letter-spacing:.07em;font-weight:750;margin-right:auto}
+nav .compact button,nav .compact select{font:600 16px system-ui,sans-serif;line-height:1;height:44px;background:var(--ink);color:white;border:1px solid #76928e;border-radius:6px;cursor:pointer;padding:0 6px}
+nav .compact select{min-width:0;width:min(42vw,220px)}
+nav .compact button{width:44px;font-size:26px;padding-bottom:4px}
+nav .compact button:disabled{opacity:.42;cursor:default}
+@media(max-width:1210px){
+ nav.hasSelect>.houseList{display:none}
+ nav.hasSelect>.compact{display:flex;align-items:center;gap:4px;padding-block:6px}
+ nav.hasSelect .compact a{min-height:44px}
+ section,figure{scroll-margin-top:64px}
+}
+nav.many.hasSelect>.houseList{display:none}
+nav.many.hasSelect>.compact{display:flex;align-items:center;gap:6px}

@@ -67,10 +67,29 @@ dlg.onkeydown=e=>{
 frame.ondblclick=()=>size(zoom>1?1:2)
 window.addEventListener('resize',()=>{if(dlg.open)size()})
 const links=[...document.querySelectorAll('nav a[href^="#dum-"]')]
+const chooser=$('#choose'),backHouse=$('#backHouse'),nextHouse=$('#nextHouse')
+for(const a of links)chooser.add(new Option(a.textContent,a.hash))
+function jumpHouse(i){
+ const dest=chooser.options[i].value
+ if(location.hash!==dest)location.hash=dest
+ else $(dest).scrollIntoView()
+}
+chooser.onchange=()=>jumpHouse(chooser.selectedIndex)
+backHouse.onclick=()=>jumpHouse(chooser.selectedIndex-1)
+nextHouse.onclick=()=>jumpHouse(chooser.selectedIndex+1)
+$('nav').classList.add('hasSelect')
+$('nav').classList.toggle('many',links.length>12)
 function mark(){
  let id=''
  for(const a of links)if($(a.hash).getBoundingClientRect().top<=150)id=a.hash
- links.forEach(a=>a.classList.toggle('active',a.hash===id))
+ links.forEach(a=>{a.classList.toggle('active',a.hash===id)
+  if(a.hash===id)a.setAttribute('aria-current','location')
+  else a.removeAttribute('aria-current')
+ })
+ const idx=links.findIndex(a=>a.hash===id)+1
+ if(chooser.selectedIndex!==idx)chooser.selectedIndex=idx
+ backHouse.disabled=idx===0
+ nextHouse.disabled=idx===links.length
 }
 window.addEventListener('scroll',mark,{passive:true})
 mark()
