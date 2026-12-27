@@ -160,3 +160,14 @@ frame.onpointerdown=e=>{
 }
 frame.onpointermove=track
 frame.onlostpointercapture=()=>{drag=null}
+
+document.querySelectorAll('[data-open]').forEach(a=>{
+ a.onclick=e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!dlg.showModal)return
+  const key=a.dataset.open
+  const target=key.includes('|')?[...document.querySelectorAll('[data-pair]')].find(btn=>btn.dataset.pair===key):items.find(item=>item.getAttribute('href')===key)
+  if(!target)return
+  e.preventDefault()
+  target.click()
+ }
+})
