@@ -8,7 +8,7 @@ function size(factor=zoom){
  const y=(pan.scrollTop+pan.clientHeight/2)/Math.max(frame.offsetHeight,pan.clientHeight)
  zoom=Math.max(1,Math.min(6,factor))
  const w=Math.min(pan.clientWidth,pan.clientHeight*ratio)*zoom
- frame.style.width=w+'px'
+ frame.classList.toggle('zoomed',zoom>1);frame.style.width=w+'px'
  frame.style.height=w/ratio+'px'
  pan.scrollLeft=x*w-pan.clientWidth/2
  pan.scrollTop=y*w/ratio-pan.clientHeight/2
@@ -74,3 +74,25 @@ function mark(){
 }
 window.addEventListener('scroll',mark,{passive:true})
 mark()
+let drag
+function track(e){
+ if(!drag||drag.id!==e.pointerId)return
+ if(drag.split){
+  const box=frame.getBoundingClientRect()
+  range.value=Math.round(100*(e.clientX-box.left)/box.width)
+  range.oninput()
+ }else{
+  pan.scrollLeft=drag.x-e.clientX
+  pan.scrollTop=drag.y-e.clientY
+ }
+}
+frame.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return
+ const split=zoom===1&&dlg.classList.contains('compare')
+ if(!split&&(zoom===1||e.pointerType==='touch'))return
+ drag={id:e.pointerId,x:pan.scrollLeft+e.clientX,y:pan.scrollTop+e.clientY,split}
+ frame.setPointerCapture(e.pointerId)
+ track(e)
+}
+frame.onpointermove=track
+frame.onlostpointercapture=()=>{drag=null}
