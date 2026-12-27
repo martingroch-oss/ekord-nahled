@@ -1,0 +1,76 @@
+'use strict'
+const $=s=>document.querySelector(s)
+const dlg=$('dialog'), frame=$('.frame'), pan=$('.pan'), range=$('input')
+const items=[...document.querySelectorAll('.preview')]
+let pos=0,zoom=1,ratio=1
+function size(factor=zoom){
+ const x=(pan.scrollLeft+pan.clientWidth/2)/Math.max(frame.offsetWidth,pan.clientWidth)
+ const y=(pan.scrollTop+pan.clientHeight/2)/Math.max(frame.offsetHeight,pan.clientHeight)
+ zoom=Math.max(1,Math.min(6,factor))
+ const w=Math.min(pan.clientWidth,pan.clientHeight*ratio)*zoom
+ frame.style.width=w+'px'
+ frame.style.height=w/ratio+'px'
+ pan.scrollLeft=x*w-pan.clientWidth/2
+ pan.scrollTop=y*w/ratio-pan.clientHeight/2
+ $('#reset').textContent=Math.round(100*zoom)+' %'
+}
+function show(index,second){
+ pos=(index+items.length)%items.length
+ const a=items[pos], pic=a.querySelector('img')
+ ratio=pic.width/pic.height || Number(pic.getAttribute('width'))/Number(pic.getAttribute('height'))
+ dlg.classList.toggle('compare',!!second)
+ $('#under').src=second?second.href:a.href
+ $('#under').alt=(second||a).querySelector('img').alt
+ $('#tit').textContent=a.dataset.name+(second?' / '+second.dataset.name.split(' · ')[1]:'')
+ if(second){
+  $('#over').src=a.href
+  $('#over').alt=pic.alt
+  range.value=50
+  range.oninput()
+  const labels=$('.split').querySelectorAll('span')
+  labels[0].textContent=a.href.endsWith('.png')?'Originál':'Render'
+  labels[1].textContent=a.href.endsWith('.png')?'Překreslení':'Retuš'
+ }
+ if(!dlg.open)dlg.showModal()
+ size(1)
+}
+range.oninput=()=>frame.style.setProperty('--cut',range.value+'%')
+items.forEach((a,i)=>a.onclick=e=>{
+ if(e.ctrlKey||e.metaKey||!dlg.showModal)return
+ e.preventDefault()
+ show(i)
+})
+document.querySelectorAll('[data-pair]').forEach(btn=>btn.onclick=()=>{
+ const [a,b]=btn.dataset.pair.split('|').map(path=>items.find(el=>el.getAttribute('href')===path))
+ show(items.indexOf(a),b)
+})
+$('#minus').onclick=()=>size(zoom/1.5)
+$('#plus').onclick=()=>size(zoom*1.5)
+$('#reset').onclick=()=>size(1)
+$('#prev').onclick=()=>show(pos-1)
+$('#next').onclick=()=>show(pos+1)
+$('#close').onclick=()=>dlg.close()
+if(!dlg.requestFullscreen)$('#full').hidden=true
+$('#full').onclick=async()=>{
+ try{if(document.fullscreenElement)await document.exitFullscreen()
+ else await document.documentElement.requestFullscreen()}catch{$("#full").hidden=true}
+}
+dlg.onclose=()=>{if(document.fullscreenElement)document.exitFullscreen()}
+dlg.onkeydown=e=>{
+ if(e.key==='+')size(zoom*1.5)
+ if(e.key==='-')size(zoom/1.5)
+ if(!dlg.classList.contains('compare')&&zoom===1){
+  if(e.key==='ArrowRight')show(pos+1)
+  if(e.key==='ArrowLeft')show(pos-1)
+ }
+}
+frame.ondblclick=()=>size(zoom>1?1:2)
+window.addEventListener('resize',()=>{if(dlg.open)size()})
+const links=[...document.querySelectorAll('nav a[href^="#dum-"]')]
+function mark(){
+ let id=''
+ for(const a of links)if($(a.hash).getBoundingClientRect().top<=150)id=a.hash
+ links.forEach(a=>a.classList.toggle('active',a.hash===id))
+}
+window.addEventListener('scroll',mark,{passive:true})
+mark()

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Od výkresu k vizualizaci | EKORD</title><link rel="stylesheet" href="style.css"><script defer src="viewer.js"></script></head>
+<body id="zacatek"><nav><div><a class="brand" href="#zacatek">EKORD <small> / Kontrola 3D</small></a><a href="#dum-182j47">182j47</a><a href="#dum-232j67">232j67</a></div></nav>
+<main><div class="intro"><div class="eyebrow">Pracovní studie &nbsp; / &nbsp; <time datetime="2026-12-27T02:27+01:00">27. 12. 2026 · 02:27 SEČ</time></div>
+<h1>Od výkresu k vizualizaci</h1>
+<p>Porovnejte půdorys s modelem a sledujte, co se změnilo při renderování a retuši. Kliknutím zvětšíte kterýkoli obrázek.</p>
+<details><summary>Co znamená HOLD a jak číst srovnání</summary><p>HOLD označuje neuzavřené otázky. Rozhodují původní výkresy včetně řezů a pohledů. Překreslení je projekce modelu s doplněnou kresbou dlažby a střechy. Čísla ploch vyjadřují výpočet v rovině výkresu.</p><p>Svah, les za domem i orientace jsou návrhem prostředí. Fotografie stejného typu sloužily k volbě povrchů, jejich přesná revize není doložena. Vizualizace nejsou fotografie ani stavební dokumentace.</p></details></div>
+<section id="dum-182j47">
+<header><div><div class="eyebrow">Dům 01 / Dům ve svahu</div><h2>182j47</h2></div>
+<div class="note"><b>HOLD</b> Střecha je pracovní hypotéza. Suterén je orientační, jeho hloubka ani uložení desky nad ním nejsou potvrzené.</div></header>
+<div class="grid">
+<figure id="182j47-original"><figcaption><span class="num">01</span><h3>Původní výkres</h3><span class="badge">Prosinec 2026</span></figcaption>
+<a class="preview" href="182j47/original.png" data-name="182j47 · Původní výkres" aria-label="Zvětšit 182j47 – Původní výkres"><img width="2100" height="1410" src="182j47/original.png" alt="182j47 – Půdorys s červenými stěnami a šedou výplní." loading="eager"><span aria-hidden="true">⤢</span></a>
+<p>Výřez původního půdorysu přízemí. Tento list je výchozím podkladem pro kontrolu geometrie.</p></figure>
+<figure id="182j47-prekresleni"><figcaption><span class="num">02</span><h3>Překreslený půdorys</h3><span class="badge">Model + R31</span></figcaption>
+<a class="preview" href="182j47/prekresleni.png" data-name="182j47 · Překreslený půdorys" aria-label="Zvětšit 182j47 – Překreslený půdorys"><img width="2100" height="1410" src="182j47/prekresleni.png" alt="182j47 – Stěny, otvory, vybavení a pochozí plocha." loading="eager"><span aria-hidden="true">⤢</span></a>
+<p>Pohled shora na model s obrysy z výkresu. Šedá pochozí plocha má <strong>78,865 m²</strong>. Tenká rezavá čára vyznačuje střechu.</p></figure>
+<div class="pair"><button data-pair="182j47/original.png|182j47/prekresleni.png">Porovnat půdorysy posuvníkem ↔</button><span>Plocha po odečtu překryvu. Na pravém křídle sledujte hranu terasy nad spodními okny.</span></div>
+<figure id="182j47-freecad"><figcaption><span class="num">03</span><h3>Geometrie ve FreeCADu</h3><span class="badge">Bez střechy</span></figcaption>
+<a class="preview" href="182j47/freecad.png" data-name="182j47 · Geometrie ve FreeCADu" aria-label="Zvětšit 182j47 – Geometrie ve FreeCADu"><img width="2100" height="1211" src="182j47/freecad.png" alt="182j47 – Šikmý pohled do otevřeného modelu přízemí." loading="lazy"><span aria-hidden="true">⤢</span></a>
+<p>Projekce těles přímo ze souboru FreeCAD. Ověřeno 480 těles podle objemu a rozměrů. Střecha je pro tento pohled skrytá. Barvy rozlišují části modelu.</p></figure>
+<figure id="182j47-blender"><figcaption><span class="num">04</span><h3>První render v Blenderu</h3><span class="badge">Pilot · 26. 12.</span></figcaption>
+<a class="preview" href="182j47/blender.jpg" data-name="182j47 · První render v Blenderu" aria-label="Zvětšit 182j47 – První render v Blenderu"><img width="1760" height="1197" src="182j47/blender.jpg" alt="182j47 – Cihlová fasáda a spodní podlaží na pravé straně." loading="lazy"><span aria-hidden="true">⤢</span></a>
+<p>Zahradní strana v první modelové studii. Záběr se od pozdějšího renderu liší. Terén a pochozí plochy se dále upravovaly.</p></figure>
+<figure id="182j47-r32"><figcaption><span class="num">04b</span><h3>Render s terénem</h3><span class="badge">Blender R32</span></figcaption>
+<a class="preview" href="182j47/r32.jpg" data-name="182j47 · Render s terénem" aria-label="Zvětšit 182j47 – Render s terénem"><img width="2048" height="1024" src="182j47/r32.jpg" alt="182j47 – Cihlová fasáda a spodní podlaží na pravé straně. Terén a les za domem." loading="lazy"><span aria-hidden="true">⤢</span></a>
+<p>Bez retuše. Půdorys dlažby odpovídá R31. Výška, tloušťka a provedení desky zůstávají otevřené. Krytina a další materiály jsou orientační.</p></figure>
+<figure id="182j47-retus"><figcaption><span class="num">05</span><h3>Retuš okolí</h3><span class="badge">AI · ilustrace</span></figcaption>
+<a class="preview" href="182j47/retus.jpg" data-name="182j47 · Retuš okolí" aria-label="Zvětšit 182j47 – Retuš okolí"><img width="2048" height="1024" src="182j47/retus.jpg" alt="182j47 – Cihlová fasáda a spodní podlaží na pravé straně. Ilustrační krajina po retuši." loading="lazy"><span aria-hidden="true">⤢</span></a>
+<p>AI upravila zeleň a oblohu. Dům a dlažbu jsme převzali z renderu R32. Jde o ilustraci. Podle retuše nelze schvalovat geometrii.</p></figure>
+<div class="pair"><button data-pair="182j47/r32.jpg|182j47/retus.jpg">Porovnat před a po retuši ↔</button><span>Stejná kamera a stejný výřez. Posuvníkem zkontrolujete i okraje střechy a terasy.</span></div>
+</div></section><section id="dum-232j67">
+<header><div><div class="eyebrow">Dům 02 / Dům s garáží</div><h2>232j67</h2></div>
+<div class="note"><b>HOLD</b> Vstupní díl dlažby a návaznost na garáž vyžadují kontrolu. Detaily oken a střechy zatím nemají úplné potvrzení.</div></header>
+<div class="grid">
+<figure id="232j67-original"><figcaption><span class="num">01</span><h3>Původní výkres</h3><span class="badge">Prosinec 2026</span></figcaption>
+<a class="preview" href="232j67/original.png" data-name="232j67 · Původní výkres" aria-label="Zvětšit 232j67 – Původní výkres"><img width="2100" height="1370" src="232j67/original.png" alt="232j67 – Půdorys s červenými stěnami a šedou výplní." loading="lazy"><span aria-hidden="true">⤢</span></a>
+<p>Výřez původního půdorysu přízemí. Tento list je výchozím podkladem pro kontrolu geometrie.</p></figure>
+<figure id="232j67-prekresleni"><figcaption><span class="num">02</span><h3>Překreslený půdorys</h3><span class="badge">Model + R31</span></figcaption>
+<a class="preview" href="232j67/prekresleni.png" data-name="232j67 · Překreslený půdorys" aria-label="Zvětšit 232j67 – Překreslený půdorys"><img width="2100" height="1370" src="232j67/prekresleni.png" alt="232j67 – Stěny, otvory, vybavení a pochozí plocha." loading="lazy"><span aria-hidden="true">⤢</span></a>
+<p>Pohled shora na model s obrysy z výkresu. Šedá pochozí plocha má <strong>90,023 m²</strong>. Tenká rezavá čára vyznačuje střechu.</p></figure>
+<div class="pair"><button data-pair="232j67/original.png|232j67/prekresleni.png">Porovnat půdorysy posuvníkem ↔</button><span>Sledujte napojení u garáže vpravo. Původní model obsahoval širší pás terasy.</span></div>
+<figure id="232j67-freecad"><figcaption><span class="num">03</span><h3>Geometrie ve FreeCADu</h3><span class="badge">Bez střechy</span></figcaption>
+<a class="preview" href="232j67/freecad.png" data-name="232j67 · Geometrie ve FreeCADu" aria-label="Zvětšit 232j67 – Geometrie ve FreeCADu"><img width="2100" height="1192" src="232j67/freecad.png" alt="232j67 – Šikmý pohled do otevřeného modelu přízemí." loading="lazy"><span aria-hidden="true">⤢</span></a>
+<p>Projekce těles přímo ze souboru FreeCAD. Ověřeno 430 těles podle objemu a rozměrů. Střecha je pro tento pohled skrytá. Barvy rozlišují části modelu.</p></figure>
+<figure id="232j67-blender"><figcaption><span class="num">04</span><h3>První render v Blenderu</h3><span class="badge">Pilot · 26. 12.</span></figcaption>
+<a class="preview" href="232j67/blender.jpg" data-name="232j67 · První render v Blenderu" aria-label="Zvětšit 232j67 – První render v Blenderu"><img width="1600" height="800" src="232j67/blender.jpg" alt="232j67 – Světlá omítka a zalomené prosklení do zahrady." loading="lazy"><span aria-hidden="true">⤢</span></a>
+<p>Zahradní strana v první modelové studii. Záběr se od pozdějšího renderu liší. Terén a pochozí plochy se dále upravovaly.</p></figure>
+<figure id="232j67-r32"><figcaption><span class="num">04b</span><h3>Render s terénem</h3><span class="badge">Blender R32</span></figcaption>
+<a class="preview" href="232j67/r32.jpg" data-name="232j67 · Render s terénem" aria-label="Zvětšit 232j67 – Render s terénem"><img width="2048" height="1024" src="232j67/r32.jpg" alt="232j67 – Světlá omítka a zalomené prosklení do zahrady. Terén a les za domem." loading="lazy"><span aria-hidden="true">⤢</span></a>
+<p>Bez retuše. Půdorys dlažby odpovídá R31. Výška, tloušťka a provedení desky zůstávají otevřené. Krytina a další materiály jsou orientační.</p></figure>
+<figure id="232j67-retus"><figcaption><span class="num">05</span><h3>Retuš okolí</h3><span class="badge">AI · ilustrace</span></figcaption>
+<a class="preview" href="232j67/retus.jpg" data-name="232j67 · Retuš okolí" aria-label="Zvětšit 232j67 – Retuš okolí"><img width="2048" height="1024" src="232j67/retus.jpg" alt="232j67 – Světlá omítka a zalomené prosklení do zahrady. Ilustrační krajina po retuši." loading="lazy"><span aria-hidden="true">⤢</span></a>
+<p>AI upravila zeleň a oblohu. Dům a dlažbu jsme převzali z renderu R32. Jde o ilustraci. Podle retuše nelze schvalovat geometrii.</p></figure>
+<div class="pair"><button data-pair="232j67/r32.jpg|232j67/retus.jpg">Porovnat před a po retuši ↔</button><span>Stejná kamera a stejný výřez. Posuvníkem zkontrolujete i okraje střechy a terasy.</span></div>
+</div></section>
+<footer>EKORD &nbsp; / &nbsp; Pracovní srovnání <a href="#zacatek">Zpět nahoru ↑</a></footer></main>
+<dialog aria-labelledby="tit"><div class="toolbar"><strong id="tit"></strong><button id="minus" aria-label="Oddálit">−</button><button id="reset">100 %</button><button id="plus" aria-label="Přiblížit">+</button><button id="full" aria-label="Celá obrazovka">⛶</button><button id="close" aria-label="Zavřít">×</button></div>
+<div class="pan"><div class="frame"><img id="under" alt=""><img id="over" alt=""><i></i></div></div>
+<div class="controls"><button id="prev" aria-label="Předchozí obrázek">←</button><span id="hint">Detail přiblížíte tlačítkem +</span><button id="next" aria-label="Další obrázek">→</button></div>
+<div class="split"><span></span><input aria-label="Rozdělení snímků" type="range" min="0" max="100" value="50"><span></span></div>
+</dialog></body></html>
