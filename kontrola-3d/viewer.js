@@ -14,7 +14,7 @@ function size(factor=zoom){
  pan.scrollTop=y*w/ratio-pan.clientHeight/2
  $('#reset').textContent=Math.round(100*zoom)+' %'
 }
-function show(index,second){
+function show(index,second,names){
  pos=(index+items.length)%items.length
  const a=items[pos], pic=a.querySelector('img')
  ratio=Number(pic.getAttribute('width'))/Number(pic.getAttribute('height'))
@@ -28,8 +28,8 @@ function show(index,second){
   range.value=50
   range.oninput()
   const labels=$('.split').querySelectorAll('span')
-  labels[0].textContent=a.href.endsWith('.png')?'Originál':'Render'
-  labels[1].textContent=a.href.endsWith('.png')?'Překreslení':'Retuš'
+  const captions=(names||(a.href.endsWith('.png')?'Originál|Překreslení':'Render|Retuš')).split('|')
+  labels.forEach((label,i)=>label.textContent=captions[i])
  }
  if(!dlg.open)dlg.showModal()
  size(1)
@@ -42,7 +42,7 @@ items.forEach((a,i)=>a.onclick=e=>{
 })
 document.querySelectorAll('[data-pair]').forEach(btn=>btn.onclick=()=>{
  const [a,b]=btn.dataset.pair.split('|').map(path=>items.find(el=>el.getAttribute('href')===path))
- show(items.indexOf(a),b)
+ show(items.indexOf(a),b,btn.dataset.labels)
 })
 $('#minus').onclick=()=>size(zoom/1.5)
 $('#plus').onclick=()=>size(zoom*1.5)
