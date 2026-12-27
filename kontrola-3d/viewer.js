@@ -17,7 +17,7 @@ function size(factor=zoom){
 function show(index,second){
  pos=(index+items.length)%items.length
  const a=items[pos], pic=a.querySelector('img')
- ratio=pic.width/pic.height || Number(pic.getAttribute('width'))/Number(pic.getAttribute('height'))
+ ratio=Number(pic.getAttribute('width'))/Number(pic.getAttribute('height'))
  dlg.classList.toggle('compare',!!second)
  $('#under').src=second?second.href:a.href
  $('#under').alt=(second||a).querySelector('img').alt
