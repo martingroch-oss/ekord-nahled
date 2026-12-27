@@ -186,3 +186,22 @@ nav.many.hasSelect>.compact{display:flex;align-items:center;gap:6px}
 .compare.fading .frame i{display:none}
 @media(max-height:500px){.compare .controls{display:flex}}
 @media(max-height:380px) and (min-width:500px){.toolbar strong{width:auto}.compare .controls{padding-top:0}.toolbar,.split{padding:1px 6px}}
+
+#phases{display:flex;align-self:center;gap:4px;padding:0 10px 6px;max-width:100%}
+#phases button,#share{font:600 14px/1.1 system-ui,sans-serif;padding:0 15px}
+#phases button[aria-pressed=true]{color:#102a27;background:#f8bc84}
+#phases small{display:none;font:inherit}
+#share{min-width:74px;padding:0 8px}
+dialog button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+@media(max-width:900px){
+ #phases{padding-inline:2px;gap:1px}
+ #phases button{padding:0 6px}
+ #phases span{display:none}
+ #phases small{display:inline}
+}
+@media(max-width:460px){
+ #phases button{padding:0;font-size:12px}
+ #share{min-width:56px;padding:0;font-size:12px}
+ .toolbar{padding-inline:3px;gap:5px}
+}
+@media(max-height:500px){#phases{display:none}}
