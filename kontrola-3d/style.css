@@ -134,3 +134,15 @@ nav.many.hasSelect>.compact{display:flex;align-items:center;gap:6px}
 .quick .jump{margin:8px 0 0;font-weight:500;font-size:15px}
 .quick .jump a{min-height:38px;display:flex;align-items:center}
 .quick .jump a:focus-visible,nav a:focus-visible,nav button:focus-visible,nav select:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+
+.intro p.howto{font-size:15px;margin-top:8px;line-height:1.45}
+#stage{box-sizing:border-box;min-width:0;width:min(100%,560px);height:44px;background:#22413f;color:white;font:500 16px system-ui,sans-serif;border:1px solid #76928e;border-radius:6px;padding:0 6px;text-overflow:ellipsis}
+#stage:focus-visible{outline:2px solid white;outline-offset:2px}
+.compare .controls{display:flex;padding-bottom:0}
+.compare .controls button{display:none}
+.pan{min-height:0}
+@media(max-height:500px){
+ .toolbar,.controls,.split{padding:3px 6px}
+ .toolbar strong{width:auto;font-size:12px}
+ .compare .controls{display:none}
+}

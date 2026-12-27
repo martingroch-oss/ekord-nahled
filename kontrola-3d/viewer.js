@@ -2,6 +2,48 @@
 const $=s=>document.querySelector(s)
 const dlg=$('dialog'), frame=$('.frame'), pan=$('.pan'), range=$('input')
 const items=[...document.querySelectorAll('.preview')]
+const stage=$('#stage')
+let sectionId=''
+function updateStage(a,b){
+ const section=a.closest('section')
+ if(section.id!==sectionId){
+  sectionId=section.id
+  stage.replaceChildren()
+  const group=title=>{
+   const g=document.createElement('optgroup')
+   g.label=title
+   stage.append(g)
+   return g
+  }
+  const main=group('Výkres a model'),pairs=group('Porovnání posuvníkem'),details=group('Další pohledy a detaily')
+  const seen=new Set()
+  for(const item of section.querySelectorAll('.preview')){
+   const fig=item.closest('figure'),number=fig.querySelector('.num').textContent
+   const title=fig.querySelector('h3').textContent,badge=fig.querySelector('.badge').textContent
+   const name=number+' · '+title+' · '+badge
+   const base=/^0[12345]$/.test(number)&&!seen.has(number)
+   const garden=/\/(r\d+|retus\d+)\.jpg$/.test(item.href)
+   const dest=base||garden?main:details
+   dest.append(new Option(name,item.getAttribute('href')))
+   seen.add(number)
+  }
+  for(const pair of section.querySelectorAll('[data-pair]')){
+   pairs.append(new Option(pair.textContent.replace(' ↔',''),pair.dataset.pair))
+  }
+  if(!details.children.length)details.remove()
+ }
+ const key=a.getAttribute('href')+(b?'|'+b.getAttribute('href'):'')
+ stage.value=key
+ stage.setAttribute('aria-label','Záběry a porovnání domu '+section.id.slice(4))
+}
+stage.onchange=()=>{
+ const key=stage.value
+ if(key.includes('|')){
+  const btn=[...document.querySelectorAll('[data-pair]')].find(el=>el.dataset.pair===key)
+  btn.click()
+ }else show(items.findIndex(el=>el.getAttribute('href')===key))
+}
+
 let pos=0,zoom=1,ratio=1
 function size(factor=zoom){
  const x=(pan.scrollLeft+pan.clientWidth/2)/Math.max(frame.offsetWidth,pan.clientWidth)
@@ -21,7 +63,9 @@ function show(index,second,names){
  dlg.classList.toggle('compare',!!second)
  $('#under').src=second?second.href:a.href
  $('#under').alt=(second||a).querySelector('img').alt
- $('#tit').textContent=a.dataset.name+(second?' / '+second.dataset.name.split(' · ')[1]:'')
+ updateStage(a,second)
+ const ai=[a,second].some(el=>el&&el.getAttribute('href').includes('/retus'))
+ $('#tit').textContent=a.dataset.name.split(' · ')[0]+' · HOLD'+(ai?' · AI ilustrace':'')
  if(second){
   $('#over').src=a.href
   $('#over').alt=pic.alt
@@ -57,6 +101,7 @@ $('#full').onclick=async()=>{
 }
 dlg.onclose=()=>{if(document.fullscreenElement)document.exitFullscreen()}
 dlg.onkeydown=e=>{
+ if(e.target===stage||e.target===range)return
  if(e.key==='+')size(zoom*1.5)
  if(e.key==='-')size(zoom/1.5)
  if(!dlg.classList.contains('compare')&&zoom===1){
